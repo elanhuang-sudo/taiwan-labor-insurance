@@ -138,16 +138,80 @@ def fetch(url, timeout=30):
                 pass
 
 
+# 公告本體一定會出現的「生效」字樣
+EFFECTIVE_HINTS = (
+    "適用", "實施", "施行", "生效", "調整為", "修正為", "自116年", "自115年",
+)
+
+# 典型「頁面不存在 / 錯誤」特徵
+ERROR_HINTS = (
+    "找不到頁面", "頁面不存在", "系統發生錯誤", "404", "Not Found",
+    "您所查詢的網頁", "資料不存在",
+)
+
+# 公告列表頁（如下載專區）用「表格 / 連結標題」呈現年度的結構特徵
+STRUCTURE_HINTS = ("<td", "<li", 'title="', "<tr", "download")
+
+
+def is_error_page(text):
+    """判斷抓回來的是不是錯誤頁（健保署會回 200 但內容是錯誤頁）"""
+    if len(text) < 3000:
+        return True
+    head = text[:3000]
+    return any(h in head for h in ERROR_HINTS)
+
+
+def strip_news(text):
+    """剝除新聞列表區塊。
+
+    健保署等網站的側欄／頁尾有 <ul class="newsList"> 新聞列表，
+    標題可能剛好含「115年至116年…」，會被誤判成公告。
+    """
+    # 1. 移除 newsList 整個 ul
+    text = re.sub(r'<ul[^>]*class="[^"]*newsList[^"]*"[^>]*>.*?</ul>', " ",
+                  text, flags=re.S | re.I)
+    # 2. 移除含 <time> 標籤的 li（其他形式的新聞列表）
+    text = re.sub(r"<li[^>]*>(?:(?!</li>).)*?<time[^>]*>.*?</time>.*?</li>", " ",
+                  text, flags=re.S | re.I)
+    return text
+
+
 def count_year(text, year):
-    """計算某年度出現次數。只認「NNN年」或「NNN年度」，避免誤抓金額。"""
-    pats = [
-        rf"{year}\s*年度",
-        rf"{year}\s*年",
-        rf"{year}\.\s*0?1\.\s*0?1",   # 健保頁的 116.01.01 寫法
-    ]
+    """計算「真正的公告」出現次數。
+
+    只認「NNN年／NNN年度」，且上下文必須符合：
+      a. 有生效字樣，或
+      b. 緊鄰表格／下載連結結構（公告列表頁的寫法）
+
+    這樣可以排除：
+      ・側欄新聞標題「115年與116年健保費率…」
+      ・金額數字（如 116,000）
+    """
+    if not text:
+        return 0
+
+    body = strip_news(text)
     total = 0
-    for p in pats:
-        total += len(re.findall(p, text))
+
+    for m in re.finditer(rf"{year}\s*(?:年度|年)", body):
+        s = max(0, m.start() - 70)
+        e = min(len(body), m.end() + 70)
+        ctx = body[s:e]
+
+        has_effective = any(h in ctx for h in EFFECTIVE_HINTS)
+        has_structure = any(h in ctx for h in STRUCTURE_HINTS)
+
+        if has_effective or has_structure:
+            total += 1
+
+    # 健保頁另一種寫法：116.01.01
+    for m in re.finditer(rf"{year}\.\s*0?1\.\s*0?1", body):
+        s = max(0, m.start() - 70)
+        e = min(len(body), m.end() + 70)
+        ctx = body[s:e]
+        if any(h in ctx for h in EFFECTIVE_HINTS) or "生效" in ctx:
+            total += 1
+
     return total
 
 
@@ -197,7 +261,7 @@ def load_state():
             return json.load(io.open(STATE_FILE, encoding="utf-8"))
         except Exception:
             pass
-    return {"notified": {}, "last_run": None}
+    return {"notified": {}, "fail_streak": {}, "last_run": None}
 
 
 def save_state(st):
@@ -264,18 +328,38 @@ def main():
     state = load_state()
     if "notified" not in state:
         state["notified"] = {}
+    if "fail_streak" not in state:
+        state["fail_streak"] = {}
 
     newly = []      # 這次新發現的
     still = []      # 之前已通知過、現在還在
     missing = []    # 抓取失敗
     notyet = []     # 還沒有新年度的
 
+    # 連續失敗計數（存在 state["fail_streak"]）
+    if "fail_streak" not in state:
+        state["fail_streak"] = {}
+
     for s in SOURCES:
         code, text = fetch(s["url"])
         if code is None:
             missing.append((s, text))
-            print(f"  ?  {s['name']}：抓取失敗（{text}）")
-            log(f"{now}\t{s['key']}\tFAIL\t{text}")
+            streak = state["fail_streak"].get(s["key"], 0) + 1
+            state["fail_streak"][s["key"]] = streak
+            print(f"  ?  {s['name']}：抓取失敗（{text}）〔連續 {streak} 週〕")
+            log(f"{now}\t{s['key']}\tFAIL\tstreak={streak}\t{text}")
+            continue
+        # 成功就歸零
+        if state["fail_streak"].get(s["key"]):
+            state["fail_streak"][s["key"]] = 0
+
+        # 健保署錯誤頁也會回 200，內容要另外驗
+        if is_error_page(text):
+            streak = state["fail_streak"].get(s["key"], 0) + 1
+            state["fail_streak"][s["key"]] = streak
+            missing.append((s, "回傳錯誤頁（HTTP 200 但內容非目標頁）"))
+            print(f"  ?  {s['name']}：回傳錯誤頁〔連續 {streak} 週〕")
+            log(f"{now}\t{s['key']}\tERRORPAGE\tstreak={streak}")
             continue
 
         n_cur = count_year(text, cur)
@@ -291,20 +375,24 @@ def main():
                 still.append(s)
                 print(f"  ●  {s['name']}：已有 {nxt} 年資料（{n_nxt} 處）〔已通知過〕")
             else:
+                # 注意：這裡只記錄「待通知」，不寫 state。
+                # 要等 TG 發送成功後才寫，否則發送失敗就永久漏通知。
                 newly.append((s, n_nxt))
-                state["notified"][s["key"]] = now
                 print(f"  ★  {s['name']}：出現 {nxt} 年資料（{n_nxt} 處）")
         else:
             notyet.append(s)
             print(f"  ─  {s['name']}：尚無 {nxt} 年（目前看到 {cur} 年 {n_cur} 處）")
 
     state["last_run"] = now
-    if not dry:
-        save_state(state)
 
     print("-" * 60)
     print(f"新發現 {len(newly)} 項／已通知過 {len(still)} 項／"
           f"尚無 {len(notyet)} 項／失敗 {len(missing)} 項")
+
+    # 連續失敗 3 週以上的來源（排程可能壞了）
+    chronic = [(s, state["fail_streak"].get(s["key"], 0))
+               for s in SOURCES
+               if state["fail_streak"].get(s["key"], 0) >= 3]
 
     # ---------- 組通知 ----------
     if newly:
@@ -323,18 +411,51 @@ def main():
             lines.append("尚未公布：")
             for s in notyet:
                 lines.append(f"・{s['name']}")
+        if chronic:
+            lines.append("")
+            lines.append("⚠️ 以下來源已連續失敗，請檢查：")
+            for s, n in chronic:
+                lines.append(f"・{s['name']}（連續 {n} 週）")
         lines.append("")
         lines.append("→ 確認資料無誤後再更新 tool.kscpb.com，不要直接改。")
         ok = send_tg("\n".join(lines), dry=dry)
-        print("\nTG 通知：" + ("已送出" if ok else "發送失敗"))
+
+        if ok:
+            # 只有真的送出才記錄，避免發送失敗後永久漏通知
+            for s, _cnt in newly:
+                state["notified"][s["key"]] = now
+            if not dry:
+                save_state(state)
+            print("\nTG 通知：已送出，已記錄 notified")
+        else:
+            if not dry:
+                save_state(state)   # 仍更新 last_run，但不寫 notified
+            print("\nTG 通知：發送失敗，下週會重試（notified 未寫入）")
     elif missing and len(missing) == len(SOURCES):
         # 全部失敗時也通知（可能是網路問題或被擋）
         txt = (f"⚠️ 年度資料檢查失敗\n\n所有來源都抓不到：\n" +
                "\n".join(f"・{s['name']}：{err}" for s, err in missing) +
                f"\n\n時間：{now}")
-        send_tg(txt, dry=dry)
-        print("\nTG 通知：已送出（全部失敗）")
+        ok = send_tg(txt, dry=dry)
+        if not dry:
+            save_state(state)
+        print("\nTG 通知：" + ("已送出（全部失敗）" if ok else "發送失敗"))
+    elif chronic:
+        # 沒有新資料，但有來源連續失敗 → 值得提醒一次
+        lines = [f"⚠️ 年度資料檢查異常", ""]
+        lines.append("以下來源已連續多週抓取失敗，排程可能壞了：")
+        for s, n in chronic:
+            lines.append(f"・{s['name']}（連續 {n} 週）")
+            lines.append(f"  {s['url']}")
+        lines.append("")
+        lines.append(f"檢查時間：{now}")
+        ok = send_tg("\n".join(lines), dry=dry)
+        if not dry:
+            save_state(state)
+        print("\nTG 通知：" + ("已送出（連續失敗告警）" if ok else "發送失敗"))
     else:
+        if not dry:
+            save_state(state)
         print("\n沒有新發現，不發通知（避免每週打擾）")
 
     return 0
