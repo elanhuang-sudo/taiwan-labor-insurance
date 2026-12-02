@@ -48,6 +48,21 @@
     background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
     padding:5px 12px;border-radius:999px;margin-bottom:12px;
   }
+  /* 年度切換（小開關） */
+  .yearbar{
+    display:inline-flex;align-items:center;gap:6px;margin:0 0 12px 8px;
+    background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:3px;vertical-align:top;
+  }
+  .yearbar .lb{font-size:11px;font-weight:700;color:#a5b4b0;padding:0 4px 0 7px;letter-spacing:.04em}
+  .yb{
+    border:0;background:transparent;color:#cbd5e1;font-family:inherit;
+    font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;cursor:pointer;transition:.15s;
+    white-space:nowrap;
+  }
+  .yb:hover{background:rgba(255,255,255,.12);color:#fff}
+  .yb.on{background:#5eead4;color:#134e4a;box-shadow:0 2px 8px rgba(94,234,212,.3)}
+  @media print{.yearbar{display:none!important}}
   header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;position:relative;z-index:2}
   header.hero p{margin:10px 0 0;color:#cbd5e1;font-size:14.5px;max-width:58ch;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
   .btn-print{
@@ -263,7 +278,11 @@
   <header class="hero">
     <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
     <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
-    <div class="year-tag">115 年度 ・ 費率 2.11%</div>
+    <div class="year-tag" id="yearTag">116 年度 ・ 費率 2.11%</div><div class="yearbar" role="group" aria-label="年度切換">
+      <span class="lb">年度</span>
+      <button class="yb" id="yb115" type="button">115</button>
+      <button class="yb on" id="yb116" type="button">116</button>
+    </div>
     <h1>二代健保補充保費試算</h1>
     <p>補充保費分兩邊算：<b>單位</b>是薪資總額超過投保金額的差額，<b>個人</b>是五項所得就源扣取。選好身分與所得類型，立即算出應繳金額。租金請用租金專頁。</p>
   </header>
@@ -538,7 +557,12 @@
 
   var RATE = 0.0211;
   var CAP = 10000000;        // 單次上限 1,000 萬
-  var BASE_WAGE = 29500;     // 115 年基本工資
+
+  /* 年度基本工資（兼職薪資的扣取下限就是它）
+     115 年 29,500；116 年 30,900（依勞保投保薪資分級表第 1 級） */
+  var BASE_WAGES = { 115: 29500, 116: 30900 };
+  var YEAR = 116;                              // 目前選取年度
+  var BASE_WAGE = BASE_WAGES[YEAR];            // 兼職薪資下限
 
   var nf = new Intl.NumberFormat("zh-TW");
   var money = function(n){ return nf.format(Math.round(n)); };
@@ -548,7 +572,7 @@
      union: 職業工會投保時是否免扣 */
   var TYPES = [
     { id: "bonus",    name: "獎金",       desc: "超過投保金額 4 倍部分", min: 0,        union: false, custom: true },
-    { id: "parttime", name: "兼職薪資",   desc: "達 29,500 即扣", min: BASE_WAGE, union: true },
+    { id: "parttime", name: "兼職薪資",   desc: "達基本工資即扣", min: BASE_WAGES[YEAR], union: true },
     { id: "practice", name: "執行業務",   desc: "下限 20,000",           min: 20000,    union: true },
     { id: "dividend", name: "股利",       desc: "下限 20,000",           min: 20000,    union: false },
     { id: "interest", name: "利息",       desc: "下限 20,000",           min: 20000,    union: false }
@@ -589,7 +613,10 @@
     barKeep: document.getElementById("barKeep"),
     barKeepK: document.getElementById("barKeepK"),
     results: document.querySelector(".results"),
-    sticky: document.querySelector(".sticky")
+    sticky: document.querySelector(".sticky"),
+    yb115: document.getElementById("yb115"),
+    yb116: document.getElementById("yb116"),
+    yearTag: document.getElementById("yearTag")
   };
 
   var state = {
@@ -947,6 +974,24 @@
     });
   }
 
+  /* 切換年度：只有「兼職薪資」的下限（基本工資）會變 */
+  function setYear(y){
+    YEAR = y;
+    BASE_WAGE = BASE_WAGES[YEAR];
+    for (var i = 0; i < TYPES.length; i++){
+      if (TYPES[i].id === "parttime"){
+        TYPES[i].min = BASE_WAGE;
+        TYPES[i].desc = "達 " + nf.format(BASE_WAGE) + " 即扣";
+      }
+    }
+    el.yb115.classList.toggle("on", y === 115);
+    el.yb116.classList.toggle("on", y === 116);
+    el.yearTag.textContent = y + " 年度 ・ 費率 2.11%";
+    buildTypes();      // 重新繪製類型卡（desc 會顯示新下限）
+    syncTypeUI();
+    render();
+  }
+
   function setSide(s){
     state.side = s;
     el.tabUnit.classList.toggle("on", s === "unit");
@@ -1021,6 +1066,8 @@
   }
 
   /* ---------- 事件 ---------- */
+  el.yb115.addEventListener("click", function(){ setYear(115); });
+  el.yb116.addEventListener("click", function(){ setYear(116); });
   el.tabUnit.addEventListener("click", function(){ setSide("unit"); });
   el.tabPerson.addEventListener("click", function(){ setSide("person"); });
   el.payrollTotal.addEventListener("input", render);
@@ -1036,6 +1083,7 @@
   buildTypes();
   syncTypeUI();
   setSide("unit");
+  setYear(116);
 })();
 </script>
 </body>

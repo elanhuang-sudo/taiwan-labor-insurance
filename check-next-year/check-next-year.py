@@ -76,6 +76,16 @@ SOURCES = [
         "url": "https://www.ntbna.gov.tw/multiplehtml/b77824d42c5f462c8cce3fb775057cb0",
         "org": "財政部北區國稅局",
     },
+    {
+        # 年度公告：遺產稅、贈與稅的免稅額、扣除額與課稅級距
+        # 每年 11～12 月由財政部公告次年適用金額
+        "key": "mof-estate",
+        "name": "遺產稅與贈與稅年度金額",
+        "url": ("https://www.mof.gov.tw/singlehtml/"
+                "384fb3077bb349ea973e7fc6f13b6974"
+                "?cntId=1ecba4d5f4a84ea3a8f4ab49b0898247"),
+        "org": "財政部賦稅署",
+    },
 ]
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

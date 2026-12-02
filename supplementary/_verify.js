@@ -7,11 +7,14 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 // 抽出常數
 const RATE = 0.0211;
 const CAP = 10000000;
-const BASE_WAGE = 29500;
+
+// 年度基本工資（兼職薪資扣取下限）——與頁面一致
+const BASE_WAGES = { 115: 29500, 116: 30900 };
 
 // 從頁面抽 TYPES
 const tm = html.match(/var TYPES = \[([\s\S]*?)\n  \];/);
 if (!tm) { console.error("✗ 找不到 TYPES"); process.exit(1); }
+let YEAR = 116;                         // 目前測試年度
 const TYPES = eval("[" + tm[1] + "]");
 
 console.log("=== 所得類型清單 ===");
@@ -69,14 +72,30 @@ check("100萬 − 55萬 = 45萬", r.diff, 450000);
 check("  保費 450,000 × 2.11%", r.fee, 9495);
 console.log();
 
-console.log("=== 二、兼職薪資：下限是基本工資 29,500（不是 20,000）===");
-check("25,000 未達 29,500 → 免扣", calcPerson(25000, "parttime", false).fee, 0);
-check("29,499 免扣", calcPerson(29499, "parttime", false).fee, 0);
-check("29,500 達下限 → 622", calcPerson(29500, "parttime", false).fee, 622);
-check("40,000 → 844", calcPerson(40000, "parttime", false).fee, 844);
+console.log("=== 二、兼職薪資：下限是基本工資（不是 20,000）===");
+
+// 115 年：基本工資 29,500
+YEAR = 115;
+let PT = TYPES.find(t => t.id === "parttime");
+PT.min = BASE_WAGES[115];
+check("115 年 下限 = 29,500", PT.min, 29500);
+check("115：25,000 未達下限 → 免扣", calcPerson(25000, "parttime", false).fee, 0);
+check("115：29,499 免扣", calcPerson(29499, "parttime", false).fee, 0);
+check("115：29,500 達下限 → 622", calcPerson(29500, "parttime", false).fee, 622);
+check("115：40,000 → 844", calcPerson(40000, "parttime", false).fee, 844);
 // 陷阱驗證：兼職 25,000 看起來超過 2 萬，但因為下限是基本工資所以免扣
 r = calcPerson(25000, "parttime", false);
-check("  25,000 belowMin 為 true", r.belowMin, true);
+check("  115：25,000 belowMin 為 true", r.belowMin, true);
+
+// 116 年：基本工資 30,900
+YEAR = 116;
+PT.min = BASE_WAGES[116];
+check("116 年 下限 = 30,900", PT.min, 30900);
+check("116：30,000 未達 30,900 → 免扣（115 年要扣，116 年免扣）",
+      calcPerson(30000, "parttime", false).fee, 0);
+check("116：30,899 免扣", calcPerson(30899, "parttime", false).fee, 0);
+check("116：30,900 達下限 → 652", calcPerson(30900, "parttime", false).fee, 652);
+check("116：35,000 → 739", calcPerson(35000, "parttime", false).fee, 739);
 console.log();
 
 console.log("=== 三、執行業務：下限 20,000 ===");
@@ -131,7 +150,22 @@ check("超過 1,000 萬上限 → 以 1,000 萬計", r.base, CAP);
 check("  保費 211,000", r.fee, 211000);
 console.log();
 
-console.log("=== 七、上限 1,000 萬 ===");
+console.log("=== 七、116 年度：其他項目維持不變 ===");
+YEAR = 116;
+// 執行業務、股利、利息的下限仍是 20,000（非基本工資）
+["practice", "dividend", "interest"].forEach(id => {
+  const tt = TYPES.find(x => x.id === id);
+  check("  " + tt.name + " 下限仍為 20,000", tt.min, 20000);
+  check("  " + tt.name + " 20,000 → 422", calcPerson(20000, id, false).fee, 422);
+  check("  " + tt.name + " 19,999 免扣", calcPerson(19999, id, false).fee, 0);
+});
+// 費率仍是 2.11%
+check("  費率 2.11% 不變", RATE, 0.0211);
+// 上限仍是 1,000 萬
+check("  上限 1,000 萬不變", CAP, 10000000);
+console.log();
+
+console.log("=== 八、上限 1,000 萬 ===");
 check("執行業務 2,000 萬 → 以 1,000 萬計", calcPerson(20000000, "practice", false).base, CAP);
 check("  保費 211,000", calcPerson(20000000, "practice", false).fee, 211000);
 console.log();

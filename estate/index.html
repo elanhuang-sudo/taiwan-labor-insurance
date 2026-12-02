@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>遺產稅與贈與稅試算（115／116 年度）｜tool.kscpb.com</title>
+<meta name="description" content="遺產稅與贈與稅試算。115 年度（2026）與 116 年度（2027）可切換：116 年起遺產稅免稅額 1,492 萬元、贈與稅免稅額 273 萬元。含配偶、直系血親卑親屬、父母、身心障礙、喪葬費等扣除額與累進稅率。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#0e7490;
+    --est:#7c2d12; --est-bg:#fff7ed;
+    --gift:#6d28d9; --gift-bg:#f5f3ff;
+    --tax:#b91c1c;
+    --ok:#047857;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:24px 16px 40px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#3b1d0f 55%,#7c2d12 100%);
+    color:#fff;border-radius:var(--radius);padding:26px 26px 24px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(251,191,36,.28),transparent 65%);
+  }
+  .backwrap{margin-bottom:12px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#e7d3c4;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;position:relative;z-index:2}
+  header.hero p{margin:8px 0 0;color:#e7d3c4;font-size:14.5px;max-width:58ch;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+
+  /* ---------- 年度切換（小開關） ---------- */
+  .yearbar{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;position:relative;z-index:2;
+    background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:4px;
+  }
+  .yearbar .lb{font-size:11.5px;font-weight:700;color:#c9b5a6;padding:0 4px 0 8px;letter-spacing:.04em}
+  .yb{
+    border:0;background:transparent;color:#e7d3c4;font-family:inherit;
+    font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.15s;
+    white-space:nowrap;
+  }
+  .yb:hover{background:rgba(255,255,255,.12);color:#fff}
+  .yb.on{background:#fbbf24;color:#422006;box-shadow:0 2px 8px rgba(251,191,36,.35)}
+  .yb .sub{display:block;font-size:9.5px;font-weight:700;opacity:.75;letter-spacing:.02em}
+
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--est),#b45309)}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+
+  /* ---------- 稅目分頁 ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .tab{
+    border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:15px 17px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:.15s;position:relative;
+  }
+  .tab:hover{border-color:#fcd34d;background:#fffbeb}
+  .tab.on.est{border-color:var(--est);background:var(--est-bg);box-shadow:0 0 0 4px rgba(124,45,18,.10)}
+  .tab.on.gift{border-color:var(--gift);background:var(--gift-bg);box-shadow:0 0 0 4px rgba(109,40,217,.10)}
+  .tab .t{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .tab.on.est .t{color:var(--est)}
+  .tab.on.gift .t{color:var(--gift)}
+  .tab .d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .tab .badge{
+    position:absolute;right:12px;top:12px;font-size:10px;font-weight:800;
+    background:var(--est);color:#fff;padding:1px 6px;border-radius:999px;opacity:0;transition:.15s;
+  }
+  .tab.on .badge{opacity:1}
+  .tab.gift.on .badge{background:var(--gift)}
+
+  /* ---------- 輸入 ---------- */
+  .field{display:grid;gap:8px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .money{
+    display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;
+    padding:6px 14px;background:#f8fafc;transition:.15s;min-width:0;
+  }
+  .money:focus-within{border-color:#b45309;background:#fff;box-shadow:0 0 0 4px rgba(180,83,9,.12)}
+  .money .cur{font-size:16px;color:var(--muted);font-weight:700}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(23px,4.2vw,30px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:6px 0;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .row2 > *{min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+  .chip.on{background:#b45309;border-color:#b45309;color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+
+  /* ---------- 扣項勾選 ---------- */
+  .deducts{display:grid;gap:10px;margin-top:6px}
+  .drow{
+    display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#f8fafc;transition:.15s;
+  }
+  .drow.on{border-color:#fdba74;background:var(--est-bg)}
+  .drow .chk{width:18px;height:18px;accent-color:#b45309;cursor:pointer;flex:0 0 18px}
+  .drow .lb{font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1.45}
+  .drow .lb small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+  .drow .amt{font-size:13px;font-weight:800;color:#92400e;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .drow .num{
+    width:64px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:center;
+    font-family:inherit;font-size:13px;font-weight:700;font-family:inherit;
+    font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);
+  }
+  .drow .num:disabled{opacity:.4;background:#f1f5f9}
+  .drow .qty{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}
+
+  /* ---------- 結果 ---------- */
+  .results{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.tax{background:linear-gradient(180deg,#fef2f2,#fff 62%)}
+  .res.tax::before{background:var(--tax)}
+  .res.net{background:linear-gradient(180deg,#f0fdf4,#fff 62%)}
+  .res.net::before{background:var(--ok)}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.tax .who h3{color:var(--tax)}
+  .res.net .who h3{color:var(--ok)}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(28px,5.4vw,40px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.tax .amt{color:var(--tax)}
+  .res.net .amt{color:var(--ok)}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  /* ---------- 表格 ---------- */
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#fdba74;background:#fffbeb;color:#92400e}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .zero{color:#cbd5e1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;background:#fef3c7;color:#92400e}
+  .tag.new{background:#fde68a;color:#78350f}
+  .tag.na{background:#f1f5f9;color:#94a3b8}
+
+  .warn{
+    margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #b45309;
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#78350f;line-height:1.75;
+  }
+  .warn b{color:#92400e}
+
+  details{margin-top:18px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul{margin:0 0 8px;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+  details .body .lim{
+    list-style:none;margin:0 0 10px;padding:12px 16px;border-radius:10px;
+    background:var(--est-bg);border:1px solid #fed7aa;font-variant-numeric:tabular-nums;line-height:2;
+  }
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  /* ---------- 固定列 ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#fca5a5}
+  .sticky .it.b .v{color:#86efac}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:780px){
+    .results,.row2,.tabs{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+    .yearbar{margin-top:12px}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+    .drow{grid-template-columns:auto 1fr;gap:8px}
+    .drow .ext{grid-column:2;justify-self:start}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.tab .badge,.btn-print,.btn-copy,.backwrap,.yearbar{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    .tab{display:none}
+    .tab.on{display:block;border-color:#94a3b8}
+    details .body{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <h1>遺產稅與贈與稅試算</h1>
+    <p>依財政部公告的免稅額、扣除額與累進稅率試算。可切換 115 年度（2026）與 116 年度（2027）。</p>
+
+    <div class="yearbar" role="group" aria-label="年度切換">
+      <span class="lb">年度</span>
+      <button class="yb" id="yb115" type="button">115<span class="sub">2026</span></button>
+      <button class="yb on" id="yb116" type="button">116<span class="sub">2027</span></button>
+    </div>
+  </header>
+
+  <!-- 稅目 -->
+  <section class="card pad">
+    <h2 class="sec">步驟 1 ・ 選稅目</h2>
+    <div class="tabs">
+      <button class="tab est on" id="tabEst" type="button">
+        <span class="badge">已選</span>
+        <span class="t">遺產稅</span>
+        <span class="d">被繼承人死亡時的遺產總額，扣除免稅額與各項扣除額後課稅</span>
+      </button>
+      <button class="tab gift" id="tabGift" type="button">
+        <span class="badge">已選</span>
+        <span class="t">贈與稅</span>
+        <span class="d">每人每年的贈與免稅額，超過部分按累進稅率課稅</span>
+      </button>
+    </div>
+
+    <!-- ========== 遺產稅 ========== -->
+    <div id="estSection">
+      <h2 class="sec" style="margin-top:22px">步驟 2 ・ 遺產總額</h2>
+      <div class="field">
+        <label for="estateTotal">遺產總額</label>
+        <div class="money">
+          <span class="cur">NT$</span>
+          <input id="estateTotal" type="number" inputmode="numeric" min="0" step="1" value="20000000" autocomplete="off" />
+        </div>
+      </div>
+      <div class="chips" id="estChips"></div>
+
+      <h2 class="sec" style="margin-top:22px">步驟 3 ・ 扣除額與不計入項目 <span class="hint">勾選才計入</span></h2>
+      <div class="deducts" id="estDeducts"></div>
+      <p class="note" id="estNote"></p>
+    </div>
+
+    <!-- ========== 贈與稅 ========== -->
+    <div id="giftSection" style="display:none">
+      <h2 class="sec" style="margin-top:22px">步驟 2 ・ 贈與金額</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="giftTotal">本次贈與總額</label>
+          <div class="money">
+            <span class="cur">NT$</span>
+            <input id="giftTotal" type="number" inputmode="numeric" min="0" step="1" value="5000000" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="giftUsed">同年度已贈與金額</label>
+          <div class="money">
+            <span class="cur">NT$</span>
+            <input id="giftUsed" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+      <div class="chips" id="giftChips"></div>
+      <p class="note" id="giftNote"></p>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="results" aria-live="polite">
+    <div class="res tax">
+      <div class="who">
+        <h3 id="taxTitle">應納遺產稅</h3>
+        <span class="sub" id="taxSub">依累進稅率</span>
+      </div>
+      <div class="amt" id="taxAmt">—<small>元</small></div>
+      <div class="brk" id="taxBrk"></div>
+    </div>
+
+    <div class="res net">
+      <div class="who">
+        <h3 id="netTitle">課稅淨額</h3>
+        <span class="sub" id="netSub">總額 − 免稅額 − 扣除額</span>
+      </div>
+      <div class="amt" id="netAmt">—<small>元</small></div>
+      <div class="brk" id="netBrk"></div>
+    </div>
+  </section>
+
+  <!-- 明細 -->
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>金額（元）</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+  </section>
+
+  <!-- 年度金額一覽 -->
+  <section class="card pad">
+    <h2 class="sec" id="refTitle">年度金額一覽</h2>
+    <div class="tbl-wrap">
+      <table id="refTable">
+        <thead><tr><th>項目</th><th>115 年度<br><span class="rate">2026</span></th><th>116 年度<br><span class="rate">2027</span></th><th>變化</th></tr></thead>
+        <tbody id="refBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="refNote"></p>
+  </section>
+
+  <!-- 說明 -->
+  <details>
+    <summary>
+      <span>計算方式、法源與注意事項</span>
+      <span class="arw">▾</span>
+    </summary>
+    <div class="body">
+      <h4>一、遺產稅怎麼算</h4>
+      <p>三步驟：</p>
+      <ol class="lim" style="list-style:decimal;padding-left:2.2em">
+        <li>遺產總額 − 不計入遺產總額之金額 − 免稅額 − 各項扣除額 ＝ <b>課稅遺產淨額</b></li>
+        <li>課稅遺產淨額 × 稅率 − 累進差額 ＝ 應納稅額</li>
+        <li>應納稅額再減去可扣抵的稅額（如國外已納稅額），才是實際要繳的錢</li>
+      </ol>
+      <p>本頁計算到第 2 步。</p>
+
+      <h4>二、贈與稅怎麼算</h4>
+      <p>每人「每年」有一組贈與免稅額，同年度多次贈與會累計：</p>
+      <ul>
+        <li>可用的免稅額 ＝ 年度免稅額 − 同年度已使用的贈與金額</li>
+        <li>贈與淨額 ＝ 本次贈與總額 − 可用的免稅額（不足免稅額時為 0）</li>
+        <li>贈與淨額 × 稅率 − 累進差額 ＝ 應納贈與稅</li>
+      </ul>
+      <p>所以<b>同一年度分次贈與，要把先前的金額填進來</b>，否則會低估稅額。</p>
+
+      <h4>三、116 年度只調了「免稅額」</h4>
+      <p>依遺產及贈與稅法第 12 條之 1，免稅額與扣除額每遇 CPI 累計上漲達 10% 才調整。
+      116 年度的情況是：</p>
+      <ul>
+        <li><b>免稅額</b>：上次調整 111 年，CPI 累計上漲 <b>11.91%</b> → <b>調高</b>
+          <ul>
+            <li>遺產稅 1,333 萬 → <b>1,492 萬</b>（+159 萬）</li>
+            <li>贈與稅 244 萬 → <b>273 萬</b>（+29 萬）</li>
+          </ul>
+        </li>
+        <li><b>各項扣除額與不計入遺產總額之金額</b>：上次調整 113 年，未達標準 → <b>不調整</b></li>
+        <li><b>課稅級距</b>：上次調整 114 年，未達標準 → <b>不調整</b></li>
+      </ul>
+      <p>所以 116 年只有免稅額變動，扣除額與級距都與 115 年相同。</p>
+
+      <h4>四、注意事項</h4>
+      <ul>
+        <li>本頁<b>不含</b>「夫妻剩餘財產差額分配請求權」扣除，那是實務上最大的節稅項目，金額需個案計算。</li>
+        <li>不計入遺產總額的項目還有很多（如公設保留地、農業用地、捐贈等），本頁只列最常見的兩項。</li>
+        <li>贈與稅另有「配偶相互贈與」、「子女婚嫁」等不計入贈與總額的規定，不在本頁範圍。</li>
+        <li>本頁僅供概算，實際申報應由專業人員依個案認定。</li>
+      </ul>
+
+      <h4>五、法源</h4>
+      <ul>
+        <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340072" target="_blank" rel="noopener noreferrer">遺產及贈與稅法</a>第 12 條之 1（免稅額與扣除額之調整）、第 13 條（遺產稅率）、第 19 條（贈與稅率）</li>
+        <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1ecba4d5f4a84ea3a8f4ab49b0898247" target="_blank" rel="noopener noreferrer">財政部：公告 116 年發生之繼承或贈與案件適用金額</a>（2025-12-01）</li>
+        <li><a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031225/ch04/type3/gov30/num11/Eg.pdf" target="_blank" rel="noopener noreferrer">行政院公報：115 年發生之繼承或贈與案件適用金額</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁為試算工具，結果僅供參考，不構成稅務建議。實際應納稅額以稽徵機關核定為準。
+  </footer>
+</div>
+
+<!-- 手機固定列 -->
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k" id="barTaxK">應納遺產稅</span><span class="v" id="barTax">—</span></div>
+  <div class="lvbox" id="barLv">—</div>
+  <div class="it b"><span class="k">課稅淨額</span><span class="v" id="barNet">—</span></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     年度資料（財政部公告）
+     116 年度只調整免稅額；扣除額與課稅級距依公告不調整。
+     ========================================================= */
+  var YEARS = {
+    115: {
+      label: "115 年度（2026）",
+      est: {
+        exemption: 13330000,     // 1,333 萬
+        dailyUse: 1000000,       // 日常生活必需器具 100 萬
+        tools: 560000,           // 職業上工具 56 萬
+        spouse: 5530000,         // 配偶 553 萬
+        child: 560000,           // 直系血親卑親屬 每人 56 萬
+        childMinor: 560000,      // 未成年每年加扣 56 萬
+        parents: 1380000,        // 父母 每人 138 萬
+        disabled: 6930000,       // 重度以上身心障礙 每人 693 萬
+        siblings: 560000,        // 受扶養兄弟姊妹祖父母 每人 56 萬
+        funeral: 1380000,        // 喪葬費 138 萬
+        brackets: [
+          { upTo: 56210000,  rate: 0.10, deduct: 0 },
+          { upTo: 112420000, rate: 0.15, deduct: 2810500 },
+          { upTo: Infinity,  rate: 0.20, deduct: 8431500 }
+        ]
+      },
+      gift: {
+        exemption: 2440000,      // 244 萬
+        brackets: [
+          { upTo: 28110000, rate: 0.10, deduct: 0 },
+          { upTo: 56210000, rate: 0.15, deduct: 1405500 },
+          { upTo: Infinity, rate: 0.20, deduct: 4216000 }
+        ]
+      }
+    },
+    116: {
+      label: "116 年度（2027）",
+      est: {
+        exemption: 14920000,     // 1,492 萬（+159 萬）
+        dailyUse: 1000000,
+        tools: 560000,
+        spouse: 5530000,
+        child: 560000,
+        childMinor: 560000,
+        parents: 1380000,
+        disabled: 6930000,
+        siblings: 560000,
+        funeral: 1380000,
+        brackets: [
+          { upTo: 56210000,  rate: 0.10, deduct: 0 },
+          { upTo: 112420000, rate: 0.15, deduct: 2810500 },
+          { upTo: Infinity,  rate: 0.20, deduct: 8431500 }
+        ]
+      },
+      gift: {
+        exemption: 2730000,      // 273 萬（+29 萬）
+        brackets: [
+          { upTo: 28110000, rate: 0.10, deduct: 0 },
+          { upTo: 56210000, rate: 0.15, deduct: 1405500 },
+          { upTo: Infinity, rate: 0.20, deduct: 4216000 }
+        ]
+      }
+    }
+  };
+
+  var nf = new Intl.NumberFormat("zh-TW");
+  var money = function(n){ return nf.format(Math.round(n)); };
+  var wan = function(n){ return nf.format(n / 10000) + " 萬"; };
+
+  var el = {
+    yb115: document.getElementById("yb115"),
+    yb116: document.getElementById("yb116"),
+    tabEst: document.getElementById("tabEst"),
+    tabGift: document.getElementById("tabGift"),
+    estSection: document.getElementById("estSection"),
+    giftSection: document.getElementById("giftSection"),
+    estateTotal: document.getElementById("estateTotal"),
+    estChips: document.getElementById("estChips"),
+    estDeducts: document.getElementById("estDeducts"),
+    estNote: document.getElementById("estNote"),
+    giftTotal: document.getElementById("giftTotal"),
+    giftUsed: document.getElementById("giftUsed"),
+    giftChips: document.getElementById("giftChips"),
+    giftNote: document.getElementById("giftNote"),
+    taxTitle: document.getElementById("taxTitle"),
+    taxSub: document.getElementById("taxSub"),
+    taxAmt: document.getElementById("taxAmt"),
+    taxBrk: document.getElementById("taxBrk"),
+    netTitle: document.getElementById("netTitle"),
+    netSub: document.getElementById("netSub"),
+    netAmt: document.getElementById("netAmt"),
+    netBrk: document.getElementById("netBrk"),
+    detailHead: document.getElementById("detailHead"),
+    detailBody: document.getElementById("detailBody"),
+    warnBox: document.getElementById("warnBox"),
+    copyBtn: document.getElementById("copyBtn"),
+    refBody: document.getElementById("refBody"),
+    refNote: document.getElementById("refNote"),
+    barTaxK: document.getElementById("barTaxK"),
+    barTax: document.getElementById("barTax"),
+    barLv: document.getElementById("barLv"),
+    barNet: document.getElementById("barNet")
+  };
+
+  /* 扣除項定義（勾選 + 人數） */
+  var DEDUCTS = [
+    { key: "spouse",   name: "配偶扣除額",              sub: "被繼承人遺有配偶（未拋棄繼承）", qty: false },
+    { key: "child",    name: "直系血親卑親屬扣除額",    sub: "每人 56 萬；未成年每年再加扣 56 萬", qty: true, qtyLabel: "人數", minor: true },
+    { key: "parents",  name: "父母扣除額",              sub: "每人 138 萬", qty: true, qtyLabel: "人數" },
+    { key: "disabled", name: "重度以上身心障礙扣除額",  sub: "每人 693 萬", qty: true, qtyLabel: "人數" },
+    { key: "siblings", name: "受扶養兄弟姊妹、祖父母",  sub: "每人 56 萬；未成年每年再加扣 56 萬", qty: true, qtyLabel: "人數", minor: true },
+    { key: "funeral",  name: "喪葬費扣除額",            sub: "定額 138 萬（核實認列仍以此為上限）", qty: false },
+    { key: "dailyUse", name: "日常生活必需器具（不計入）", sub: "100 萬以下部分不計入遺產總額", qty: false, isExclude: true },
+    { key: "tools",    name: "職業上之工具（不計入）",  sub: "56 萬以下部分不計入遺產總額", qty: false, isExclude: true }
+  ];
+
+  var state = {
+    year: 116,
+    kind: "est",           // est | gift
+    picks: {},             // key -> {on:bool, qty:number, minorYears:number}
+    last: null
+  };
+  DEDUCTS.forEach(function(d){
+    state.picks[d.key] = { on: false, qty: 1, minorYears: 0 };
+  });
+
+  var EST_CHIPS = [10000000, 20000000, 30000000, 50000000, 100000000];
+  var GIFT_CHIPS = [2440000, 2730000, 5000000, 10000000, 30000000];
+
+  /* ---------- 稅額計算 ---------- */
+  function taxBy(net, brackets){
+    if (net <= 0) return { tax: 0, rate: 0, deduct: 0, idx: -1 };
+    for (var i = 0; i < brackets.length; i++){
+      if (net <= brackets[i].upTo){
+        var t = net * brackets[i].rate - brackets[i].deduct;
+        return { tax: Math.max(0, Math.round(t)), rate: brackets[i].rate, deduct: brackets[i].deduct, idx: i };
+      }
+    }
+    var last = brackets[brackets.length - 1];
+    return { tax: Math.max(0, Math.round(net * last.rate - last.deduct)), rate: last.rate, deduct: last.deduct, idx: brackets.length - 1 };
+  }
+
+  /* ---------- 遺產稅 ---------- */
+  function calcEstate(total, Y){
+    var d = Y.est;
+    var exclusions = 0;   // 不計入遺產總額
+    var deductions = 0;   // 扣除額
+    var lines = [];
+
+    DEDUCTS.forEach(function(def){
+      var p = state.picks[def.key];
+      if (!p.on) return;
+      var amt = 0;
+      if (def.key === "spouse")         amt = d.spouse;
+      else if (def.key === "funeral")   amt = d.funeral;
+      else if (def.key === "dailyUse")  amt = d.dailyUse;
+      else if (def.key === "tools")     amt = d.tools;
+      else if (def.key === "child"){
+        amt = d.child * p.qty + d.childMinor * (p.minorYears || 0);
+      } else if (def.key === "parents"){
+        amt = d.parents * p.qty;
+      } else if (def.key === "disabled"){
+        amt = d.disabled * p.qty;
+      } else if (def.key === "siblings"){
+        amt = d.siblings * p.qty + d.childMinor * (p.minorYears || 0);
+      }
+
+      if (def.isExclude) exclusions += amt;
+      else deductions += amt;
+      lines.push({ name: def.name, amt: amt, exclude: !!def.isExclude });
+    });
+
+    var afterExclude = Math.max(0, total - exclusions);
+    var net = Math.max(0, afterExclude - d.exemption - deductions);
+    var t = taxBy(net, d.brackets);
+
+    return {
+      kind: "est", year: state.year,
+      total: total, exclusions: exclusions, deductions: deductions,
+      exemption: d.exemption, afterExclude: afterExclude, net: net,
+      tax: t.tax, rate: t.rate, deduct: t.deduct, idx: t.idx,
+      lines: lines, brackets: d.brackets
+    };
+  }
+
+  /* ---------- 贈與稅 ---------- */
+  function calcGift(total, used, Y){
+    var d = Y.gift;
+    var remain = Math.max(0, d.exemption - used);
+    var net = Math.max(0, total - remain);
+    var t = taxBy(net, d.brackets);
+    return {
+      kind: "gift", year: state.year,
+      total: total, used: used, remain: remain,
+      exemption: d.exemption, net: net,
+      tax: t.tax, rate: t.rate, deduct: t.deduct, idx: t.idx,
+      brackets: d.brackets
+    };
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render(){
+    var Y = YEARS[state.year];
+    if (state.kind === "est") renderEstate(Y);
+    else renderGift(Y);
+    renderRef(Y);
+  }
+
+  function renderEstate(Y){
+    var total = parseFloat(el.estateTotal.value) || 0;
+    var r = calcEstate(total, Y);
+    state.last = r;
+
+    el.taxTitle.textContent = "應納遺產稅";
+    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
+    el.netTitle.textContent = "課稅遺產淨額";
+    el.netSub.textContent = "總額 − 不計入 − 免稅額 − 扣除額";
+    el.barTaxK.textContent = "應納遺產稅";
+
+    el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
+    el.netAmt.innerHTML = money(r.net) + "<small>元</small>";
+
+    el.taxBrk.innerHTML =
+        "<div><span>適用稅率</span><span>" + Math.round(r.rate * 100) + "%</span></div>"
+      + "<div><span>累進差額</span><span>" + (r.deduct ? "− " + money(r.deduct) : "0") + "</span></div>"
+      + "<div><span>級距</span><span>" + bracketLabel(r.idx) + "</span></div>";
+
+    el.netBrk.innerHTML =
+        "<div><span>遺產總額</span><span>" + money(r.total) + "</span></div>"
+      + "<div><span>不計入項目</span><span>" + (r.exclusions ? "− " + money(r.exclusions) : "0") + "</span></div>"
+      + "<div><span>免稅額</span><span>− " + money(r.exemption) + "</span></div>"
+      + "<div><span>扣除額合計</span><span>" + (r.deductions ? "− " + money(r.deductions) : "0") + "</span></div>";
+
+    // 明細
+    var rows = "";
+    rows += row("遺產總額", "", money(r.total), "—");
+    r.lines.forEach(function(l){
+      rows += row(l.name + (l.exclude ? '<span class="tag na">不計入</span>' : ""), "",
+                   money(l.amt), l.exclude ? "自總額中減除" : "扣除額");
+    });
+    if (r.exclusions) rows += row("不計入遺產總額合計", "", money(r.exclusions), "—");
+    rows += row("免稅額", Y.label, money(r.exemption), r.year === 116 ? '<span class="tag new">116 年調高</span>' : "—");
+    rows += row("扣除額合計", "", money(r.deductions), "—");
+    rows += row("課稅遺產淨額", "總額 − 不計入 − 免稅額 − 扣除額", money(r.net), "計稅基礎");
+    rows += row("應納遺產稅", "淨額 × " + Math.round(r.rate * 100) + "% − 累進差額", money(r.tax),
+                r.tax ? "稅率 " + Math.round(r.rate * 100) + "%" : "未達課稅門檻", true);
+    el.detailBody.innerHTML = rows;
+    el.detailHead.textContent = Y.label + " ・ 遺產總額 " + money(r.total) + " 元";
+
+    // 提示
+    var tips = [];
+    if (r.net <= 0){
+      tips.push("遺產總額扣除不計入項目、免稅額與各項扣除額後為 <b>0</b>，<b>免課遺產稅</b>。");
+      tips.push("免稅門檻約 <b>" + money(r.exemption + r.deductions + r.exclusions) + " 元</b>（依目前勾選的項目）。");
+    } else {
+      tips.push("課稅遺產淨額 <b>" + money(r.net) + " 元</b>，適用 <b>" + Math.round(r.rate * 100) + "%</b>，應納 <b>" + money(r.tax) + " 元</b>。");
+    }
+    el.estNote.innerHTML = tips.join(" ");
+    el.estNote.style.display = tips.length ? "" : "none";
+
+    // 警示
+    var warns = [];
+    warns.push("本頁<b>不含夫妻剩餘財產差額分配請求權</b>，那是實務上最大的節稅項目，需個案計算。");
+    if (r.total > r.exemption + r.deductions && r.deductions < r.total * 0.1){
+      warns.push("扣除額佔遺產總額比例偏低，可確認是否還有其他可扣除項目（如未償債務、稅捐、公設保留地等）。");
+    }
+    setWarn(warns);
+
+    el.barTax.textContent = money(r.tax);
+    el.barLv.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
+    el.barNet.textContent = money(r.net);
+  }
+
+  function renderGift(Y){
+    var total = parseFloat(el.giftTotal.value) || 0;
+    var used = parseFloat(el.giftUsed.value) || 0;
+    var r = calcGift(total, used, Y);
+    state.last = r;
+
+    el.taxTitle.textContent = "應納贈與稅";
+    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
+    el.netTitle.textContent = "課稅贈與淨額";
+    el.netSub.textContent = "贈與 − 可用免稅額";
+    el.barTaxK.textContent = "應納贈與稅";
+
+    el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
+    el.netAmt.innerHTML = money(r.net) + "<small>元</small>";
+
+    el.taxBrk.innerHTML =
+        "<div><span>適用稅率</span><span>" + Math.round(r.rate * 100) + "%</span></div>"
+      + "<div><span>累進差額</span><span>" + (r.deduct ? "− " + money(r.deduct) : "0") + "</span></div>"
+      + "<div><span>級距</span><span>" + bracketLabel(r.idx) + "</span></div>";
+
+    el.netBrk.innerHTML =
+        "<div><span>年度免稅額</span><span>" + money(r.exemption) + "</span></div>"
+      + "<div><span>同年度已贈與</span><span>" + (r.used ? "− " + money(r.used) : "0") + "</span></div>"
+      + "<div><span>可用免稅額</span><span>" + money(r.remain) + "</span></div>"
+      + "<div><span>本次贈與</span><span>" + money(r.total) + "</span></div>";
+
+    var rows = "";
+    rows += row("年度贈與免稅額", Y.label, money(r.exemption), r.year === 116 ? '<span class="tag new">116 年調高</span>' : "—");
+    rows += row("同年度已贈與金額", "先前已使用的免稅額度", money(r.used), "—");
+    rows += row("可用免稅額", "免稅額 − 已贈與", money(r.remain), "—");
+    rows += row("本次贈與總額", "", money(r.total), "—");
+    rows += row("課稅贈與淨額", "本次贈與 − 可用免稅額", money(r.net), "計稅基礎");
+    rows += row("應納贈與稅", "淨額 × " + Math.round(r.rate * 100) + "% − 累進差額", money(r.tax),
+                r.tax ? "稅率 " + Math.round(r.rate * 100) + "%" : "未超過免稅額，免稅", true);
+    el.detailBody.innerHTML = rows;
+    el.detailHead.textContent = Y.label + " ・ 本次贈與 " + money(r.total) + " 元";
+
+    var tips = [];
+    if (r.net <= 0){
+      tips.push("本次贈與 <b>" + money(r.total) + " 元</b> 未超過可用免稅額 <b>" + money(r.remain) + " 元</b>，<b>免課贈與稅</b>。");
+      if (r.remain - r.total > 0){
+        tips.push("本年度還可再贈與 <b>" + money(r.remain - r.total) + " 元</b>。");
+      }
+    } else {
+      tips.push("課稅贈與淨額 <b>" + money(r.net) + " 元</b>，適用 <b>" + Math.round(r.rate * 100) + "%</b>，應納 <b>" + money(r.tax) + " 元</b>。");
+    }
+    el.giftNote.innerHTML = tips.join(" ");
+    el.giftNote.style.display = tips.length ? "" : "none";
+
+    var warns = [];
+    warns.push("同年度<b>分次贈與會累計</b>，請務必填「同年度已贈與金額」，否則會低估稅額。");
+    warns.push("配偶相互贈與、子女婚嫁（每人 100 萬內）等<b>不計入贈與總額</b>，本頁未納入。");
+    setWarn(warns);
+
+    el.barTax.textContent = money(r.tax);
+    el.barLv.textContent = "免稅額 " + wan(r.exemption);
+    el.barNet.textContent = money(r.net);
+  }
+
+  function bracketLabel(idx){
+    if (idx < 0) return "未達課稅門檻";
+    return "第 " + (idx + 1) + " 級";
+  }
+
+  function row(name, sub, val, note, bold){
+    return "<tr" + (bold ? ' class="total"' : "") + ">"
+      + "<td>" + name + (sub ? '<span class="rate">' + sub + "</span>" : "") + "</td>"
+      + "<td>" + val + "</td>"
+      + "<td>" + note + "</td></tr>";
+  }
+
+  function setWarn(warns){
+    if (warns.length){
+      el.warnBox.innerHTML = warns.map(function(w){ return "・" + w; }).join("<br>");
+      el.warnBox.style.display = "";
+    } else {
+      el.warnBox.style.display = "none";
+    }
+  }
+
+  /* ---------- 年度金額一覽 ---------- */
+  function renderRef(Y){
+    var a = YEARS[115], b = YEARS[116];
+    var rows = [
+      ["遺產稅免稅額", a.est.exemption, b.est.exemption],
+      ["贈與稅免稅額（每人每年）", a.gift.exemption, b.gift.exemption],
+      ["配偶扣除額", a.est.spouse, b.est.spouse],
+      ["直系血親卑親屬（每人）", a.est.child, b.est.child],
+      ["父母（每人）", a.est.parents, b.est.parents],
+      ["重度身心障礙（每人）", a.est.disabled, b.est.disabled],
+      ["受扶養兄弟姊妹祖父母（每人）", a.est.siblings, b.est.siblings],
+      ["喪葬費", a.est.funeral, b.est.funeral],
+      ["日常生活必需器具（不計入）", a.est.dailyUse, b.est.dailyUse],
+      ["職業上之工具（不計入）", a.est.tools, b.est.tools]
+    ];
+    var html = "";
+    rows.forEach(function(r){
+      var changed = r[1] !== r[2];
+      var delta = r[2] - r[1];
+      var mark = changed
+        ? '<b style="color:#b45309">+' + money(delta) + "</b>"
+        : '<span style="color:#94a3b8">不變</span>';
+      html += "<tr>"
+        + "<td>" + r[0] + "</td>"
+        + "<td>" + money(r[1]) + "</td>"
+        + "<td" + (changed ? ' style="font-weight:800;color:#92400e"' : "") + ">" + money(r[2]) + "</td>"
+        + "<td>" + mark + "</td>"
+        + "</tr>";
+    });
+    el.refBody.innerHTML = html;
+    el.refNote.innerHTML = "116 年度<b>只調整免稅額</b>（CPI 較上次調整累計上漲 11.91%）；"
+      + "各項扣除額（上次調整 113 年）與課稅級距（上次調整 114 年）未達調整標準，<b>均不調整</b>。";
+  }
+
+  /* ---------- 扣除項 UI ---------- */
+  function buildDeducts(){
+    el.estDeducts.innerHTML = "";
+    DEDUCTS.forEach(function(def){
+      var wrap = document.createElement("div");
+      wrap.className = "drow";
+      wrap.dataset.key = def.key;
+
+      var chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.className = "chk";
+      chk.id = "d_" + def.key;
+      chk.addEventListener("change", function(){
+        state.picks[def.key].on = chk.checked;
+        wrap.classList.toggle("on", chk.checked);
+        syncQty();
+        render();
+      });
+
+      var lb = document.createElement("label");
+      lb.className = "lb";
+      lb.htmlFor = "d_" + def.key;
+      lb.innerHTML = def.name + "<small>" + def.sub + "</small>";
+
+      var ext = document.createElement("div");
+      ext.className = "ext";
+      ext.style.display = "flex";
+      ext.style.alignItems = "center";
+      ext.style.gap = "8px";
+
+      if (def.qty){
+        var qtyWrap = document.createElement("div");
+        qtyWrap.className = "qty";
+
+        var lbl = document.createElement("span");
+        lbl.textContent = def.qtyLabel + "：";
+        qtyWrap.appendChild(lbl);
+
+        var num = document.createElement("input");
+        num.type = "number";
+        num.className = "num qtyNum";
+        num.min = "1";
+        num.step = "1";
+        num.value = "1";
+        num.disabled = true;
+        num.addEventListener("input", function(){
+          state.picks[def.key].qty = Math.max(1, parseInt(num.value, 10) || 1);
+          render();
+        });
+        qtyWrap.appendChild(num);
+        ext.appendChild(qtyWrap);
+
+        if (def.minor){
+          var mWrap = document.createElement("div");
+          mWrap.className = "qty";
+          var m = document.createElement("span");
+          m.textContent = "未成年加扣年數：";
+          mWrap.appendChild(m);
+          var mnum = document.createElement("input");
+          mnum.type = "number";
+          mnum.className = "num minorNum";
+          mnum.min = "0";
+          mnum.step = "1";
+          mnum.value = "0";
+          mnum.disabled = true;
+          mnum.addEventListener("input", function(){
+            state.picks[def.key].minorYears = Math.max(0, parseInt(mnum.value, 10) || 0);
+            render();
+          });
+          mWrap.appendChild(mnum);
+          ext.appendChild(mWrap);
+        }
+      }
+
+      wrap.appendChild(chk);
+      wrap.appendChild(lb);
+      wrap.appendChild(ext);
+      el.estDeducts.appendChild(wrap);
+    });
+    syncQty();
+  }
+
+  function syncQty(){
+    Array.prototype.forEach.call(el.estDeducts.children, function(wrap){
+      var key = wrap.dataset.key;
+      var on = state.picks[key].on;
+      wrap.classList.toggle("on", on);
+      Array.prototype.forEach.call(wrap.querySelectorAll(".qtyNum, .minorNum"), function(n){
+        n.disabled = !on;
+      });
+    });
+  }
+
+  /* ---------- chips ---------- */
+  function rebuildChips(box, list, target){
+    box.innerHTML = "";
+    list.forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.v = v;
+      b.textContent = nf.format(v);
+      b.addEventListener("click", function(){
+        target.value = v;
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- 年度切換 ---------- */
+  function setYear(y){
+    state.year = y;
+    el.yb115.classList.toggle("on", y === 115);
+    el.yb116.classList.toggle("on", y === 116);
+    render();
+  }
+
+  /* ---------- 稅目切換 ---------- */
+  function setKind(k){
+    state.kind = k;
+    el.tabEst.classList.toggle("on", k === "est");
+    el.tabGift.classList.toggle("on", k === "gift");
+    el.estSection.style.display = (k === "est") ? "" : "none";
+    el.giftSection.style.display = (k === "gift") ? "" : "none";
+    render();
+  }
+
+  /* ---------- 複製 ---------- */
+  function copyResult(){
+    var r = state.last;
+    if (!r) return;
+    var Y = YEARS[state.year];
+    var lines = ["【" + (r.kind === "est" ? "遺產稅" : "贈與稅") + "試算】" + Y.label, ""];
+    if (r.kind === "est"){
+      lines.push("遺產總額：" + money(r.total) + " 元");
+      if (r.exclusions) lines.push("不計入項目合計：" + money(r.exclusions) + " 元");
+      lines.push("免稅額：" + money(r.exemption) + " 元");
+      lines.push("扣除額合計：" + money(r.deductions) + " 元");
+      lines.push("課稅遺產淨額：" + money(r.net) + " 元");
+      lines.push("適用稅率：" + Math.round(r.rate * 100) + "%");
+      lines.push("累進差額：" + money(r.deduct) + " 元");
+      lines.push("應納遺產稅：" + money(r.tax) + " 元");
+    } else {
+      lines.push("年度贈與免稅額：" + money(r.exemption) + " 元");
+      lines.push("同年度已贈與：" + money(r.used) + " 元");
+      lines.push("可用免稅額：" + money(r.remain) + " 元");
+      lines.push("本次贈與總額：" + money(r.total) + " 元");
+      lines.push("課稅贈與淨額：" + money(r.net) + " 元");
+      lines.push("適用稅率：" + Math.round(r.rate * 100) + "%");
+      lines.push("累進差額：" + money(r.deduct) + " 元");
+      lines.push("應納贈與稅：" + money(r.tax) + " 元");
+    }
+    lines.push("");
+    lines.push("※ 不含夫妻剩餘財產差額分配請求權等個案項目，僅供概算。");
+    lines.push("※ 資料來源：財政部公告之免稅額、扣除額及課稅級距。");
+
+    var text = lines.join("\n");
+    var done = function(){
+      var b = el.copyBtn;
+      b.textContent = "已複製 ✓";
+      b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){
+        b.textContent = "複製試算結果";
+        b.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 事件 ---------- */
+  el.yb115.addEventListener("click", function(){ setYear(115); });
+  el.yb116.addEventListener("click", function(){ setYear(116); });
+  el.tabEst.addEventListener("click", function(){ setKind("est"); });
+  el.tabGift.addEventListener("click", function(){ setKind("gift"); });
+  el.estateTotal.addEventListener("input", render);
+  el.giftTotal.addEventListener("input", render);
+  el.giftUsed.addEventListener("input", render);
+  el.copyBtn.addEventListener("click", copyResult);
+
+  /* ---------- 啟動 ---------- */
+  buildDeducts();
+  rebuildChips(el.estChips, EST_CHIPS, el.estateTotal);
+  rebuildChips(el.giftChips, GIFT_CHIPS, el.giftTotal);
+  setKind("est");
+  setYear(116);
+})();
+</script>
+</body>
+</html>
