@@ -59,22 +59,41 @@ SOURCES = [
         "org": "勞動部勞工保險局",
     },
     {
+        # 去年（115 年度）於 2025-12-11 發布，標題寫「(115.1.1生效)」。
+        # 116 年度必定發布：基本工資調到 30,900，健保投保金額下限須跟著調。
         "key": "nhi-share",
         "name": "健保保險費負擔金額表(三)",
         "url": "https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html",
         "org": "衛生福利部中央健康保險署",
+        "expect": "12 月中旬（去年 12/11）",
     },
     {
+        # 去年於 2025-12-12 發布，標題寫「(115.01.01生效)」。
         "key": "nhi-grade",
         "name": "健保投保金額分級表",
         "url": "https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html",
         "org": "衛生福利部中央健康保險署",
+        "expect": "12 月中旬（去年 12/12）",
     },
     {
         "key": "ntbna-wht",
         "name": "薪資所得扣繳稅額表",
         "url": "https://www.ntbna.gov.tw/multiplehtml/b77824d42c5f462c8cce3fb775057cb0",
         "org": "財政部北區國稅局",
+        # 116 年度綜所稅免稅額/標扣/薪扣/級距全部不調整（CPI 僅漲 1.87% < 3%），
+        # 扣繳稅額表只由這些金額決定 → 116 年度數字與 115 年度相同。
+        # 所以這一項「即使沒發布新檔也不影響更新」，不用空等。
+        "note": "116 年度與 115 年度相同（免稅額、扣除額、級距均未調整）",
+        "optional": True,
+    },
+    {
+        # 這份公告是「扣繳稅額表是否需要更新」的權威依據
+        "key": "mof-income-tax",
+        "name": "綜合所得稅年度免稅額與扣除額公告",
+        "url": ("https://www.mof.gov.tw/singlehtml/"
+                "384fb3077bb349ea973e7fc6f13b6974"
+                "?cntId=96d53b8c8d8b4d16954e5d2ffb460107"),
+        "org": "財政部賦稅署",
     },
     {
         # 年度公告：遺產稅、贈與稅的免稅額、扣除額與課稅級距
@@ -391,7 +410,13 @@ def main():
                 print(f"  ★  {s['name']}：出現 {nxt} 年資料（{n_nxt} 處）")
         else:
             notyet.append(s)
-            print(f"  ─  {s['name']}：尚無 {nxt} 年（目前看到 {cur} 年 {n_cur} 處）")
+            extra = ""
+            if s.get("expect"):
+                extra = f"，預期 {s['expect']}"
+            if s.get("optional"):
+                extra += "〔不影響更新〕"
+            print(f"  ─  {s['name']}：尚無 {nxt} 年"
+                  f"（目前看到 {cur} 年 {n_cur} 處{extra}）")
 
     state["last_run"] = now
 
@@ -420,7 +445,14 @@ def main():
             lines.append("")
             lines.append("尚未公布：")
             for s in notyet:
-                lines.append(f"・{s['name']}")
+                tag = ""
+                if s.get("expect"):
+                    tag += f"（預期 {s['expect']}）"
+                if s.get("optional"):
+                    tag += "〔不影響更新〕"
+                lines.append(f"・{s['name']}{tag}")
+                if s.get("note"):
+                    lines.append(f"  ※ {s['note']}")
         if chronic:
             lines.append("")
             lines.append("⚠️ 以下來源已連續失敗，請檢查：")
