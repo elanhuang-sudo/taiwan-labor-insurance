@@ -19,8 +19,11 @@ const THRESHOLD_MONTHLY = 40020;
 const THRESHOLD_PARTTIME = 90501;
 
 // 非居住者：各類所得扣繳率標準第 3 條
-const NR_BASE_WAGE = 29500;
-const NR_THRESHOLD = NR_BASE_WAGE * 1.5;   // 44,250
+// 年度基本工資：非居住者 6%/18% 門檻 = 基本工資 × 1.5
+const BASE_WAGES = { 115: 29500, 116: 30900 };
+let YEAR = 116;
+let NR_BASE_WAGE = BASE_WAGES[YEAR];
+let NR_THRESHOLD = NR_BASE_WAGE * 1.5;   // 116: 46,350
 const NR_LOW = 0.06;
 const NR_HIGH = 0.18;
 
@@ -149,15 +152,40 @@ check("  90,501 稅額 2,020", lookupTable(90501, 0).amt, 2020);
 console.log();
 console.log("=== 非居住者：6% / 18% 門檻 ===");
 // 門檻 = 29,500 × 1.5 = 44,250
-check("NR 門檻值", NR_THRESHOLD, 44250);
-check("NR 29,500 → 6%（1,770）", calc(29500, "x", 0, "nonResident").tax, 1770);
-check("NR 44,250（剛好門檻）→ 6%（2,655）", calc(44250, "x", 0, "nonResident").tax, 2655);
-check("NR 44,251（超過 1 元）→ 18%（7,965）", calc(44251, "x", 0, "nonResident").tax, 7965);
+// ---- 116 年度：基本工資 30,900 → 門檻 46,350 ----
+YEAR = 116;
+NR_BASE_WAGE = BASE_WAGES[116];
+NR_THRESHOLD = NR_BASE_WAGE * 1.5;
+check("116 基本工資", NR_BASE_WAGE, 30900);
+check("116 門檻 = 30,900 × 1.5", NR_THRESHOLD, 46350);
+check("116：46,350（剛好門檻）→ 6%（2,781）", calc(46350, "x", 0, "nonResident").tax, 2781);
+check("116：46,351（超過 1 元）→ 18%（8,343）", calc(46351, "x", 0, "nonResident").tax, 8343);
+check("116：45,000 → 6%（2,700）", calc(45000, "x", 0, "nonResident").tax, 2700);
+check("116：50,000 → 18%（9,000）", calc(50000, "x", 0, "nonResident").tax, 9000);
+
+// ---- 115 年度：基本工資 29,500 → 門檻 44,250 ----
+YEAR = 115;
+NR_BASE_WAGE = BASE_WAGES[115];
+NR_THRESHOLD = NR_BASE_WAGE * 1.5;
+check("115 門檻 = 29,500 × 1.5", NR_THRESHOLD, 44250);
+check("115：44,250（剛好門檻）→ 6%（2,655）", calc(44250, "x", 0, "nonResident").tax, 2655);
+check("115：44,251（超過 1 元）→ 18%（7,965）", calc(44251, "x", 0, "nonResident").tax, 7965);
+check("115：29,500 → 6%（1,770）", calc(29500, "x", 0, "nonResident").tax, 1770);
 check("NR 30,000 → 6%（1,800）", calc(30000, "x", 0, "nonResident").tax, 1800);
 check("NR 50,000 → 18%（9,000）", calc(50000, "x", 0, "nonResident").tax, 9000);
 check("NR 100,000 → 18%（18,000）", calc(100000, "x", 0, "nonResident").tax, 18000);
 check("NR 20,000 → 6%（1,200）", calc(20000, "x", 0, "nonResident").tax, 1200);
 check("NR 0 → 0", calc(0, "x", 0, "nonResident").tax, 0);
+console.log();
+
+console.log("=== 居住者：116 年度稅額表與 115 年度相同 ===");
+// 依財政部 2026-12-01 公告，116 年度免稅額/標扣/薪扣/級距均未調整，
+// 故居住者查表金額兩年一致（本頁 TABLE 只有一份，兩年度共用）
+check("  116 年 90,501 → 2,020（起扣點）", calc(90501, "filled", 0, "resident").tax, 2020);
+check("  116 年 90,001 → 0（未達起扣點）", calc(90001, "filled", 0, "resident").tax, 0);
+check("  116 年 100,001 → 2,500", calc(100001, "filled", 0, "resident").tax, 2500);
+check("  5% 方法起扣點 40,020（不隨年度變）", calc(40020, "notFilled", 0, "resident").tax, 2001);
+check("  5% 方法 40,001 → 2,000（≤2000 免扣）", calc(40001, "notFilled", 0, "resident").tax, 0);
 // 非居住者沒有 2,000 免扣門檻（就算稅額很小也要扣）
 r = calc(10000, "x", 0, "nonResident");
 check("NR 10,000 → 600（無免扣門檻）", r.tax, 600);

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>薪資所得扣繳稅額試算（居住者／非居住者）｜tool.kscpb.com</title>
-<meta name="description" content="115 年度薪資所得扣繳試算。居住者依財政部官方「薪資所得扣繳稅額表」查表；非居住者依基本工資 1.5 倍門檻判斷 6% 或 18%。並提供免稅額申報表下載。" />
+<meta name="description" content="115／116 年度薪資所得扣繳試算。居住者依財政部官方「薪資所得扣繳稅額表」查表；非居住者依基本工資 1.5 倍門檻判斷 6% 或 18%（115 年 44,250／116 年 46,350）。並提供免稅額申報表下載。" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
 <style>
   :root{
@@ -44,6 +44,21 @@
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
   }
   .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  /* 年度切換（小開關） */
+  .yearbar{
+    display:inline-flex;align-items:center;gap:6px;margin:0 0 12px 8px;
+    background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:3px;vertical-align:top;
+  }
+  .yearbar .lb{font-size:11px;font-weight:700;color:#c7d2fe;padding:0 4px 0 7px;letter-spacing:.04em}
+  .yb{
+    border:0;background:transparent;color:#cbd5e1;font-family:inherit;
+    font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;cursor:pointer;transition:.15s;
+    white-space:nowrap;
+  }
+  .yb:hover{background:rgba(255,255,255,.12);color:#fff}
+  .yb.on{background:#a5b4fc;color:#1e1b4b;box-shadow:0 2px 8px rgba(165,180,252,.3)}
+  @media print{.yearbar{display:none!important}}
   .year-tag{
     display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
     background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
@@ -280,7 +295,11 @@
   <header class="hero">
     <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
     <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
-    <div class="year-tag">115 年度 ・ 居住者查表／非居住者 6% 或 18%</div>
+    <div class="year-tag" id="yearTag">116 年度 ・ 居住者查表／非居住者 6% 或 18%</div><div class="yearbar" role="group" aria-label="年度切換">
+      <span class="lb">年度</span>
+      <button class="yb" id="yb115" type="button">115</button>
+      <button class="yb on" id="yb116" type="button">116</button>
+    </div>
     <h1>薪資所得扣繳稅額試算</h1>
     <p>每月發薪水要扣多少所得稅？先選居住者或非居住者，再依身分選擇扣繳方式，立即算出應扣繳稅額與實領金額。</p>
   </header>
@@ -441,14 +460,44 @@
         <li><b>未填／免填申報表</b>：按全月給付總額扣取 <b>5%</b>。每月應扣繳稅額不超過 2,000 元者免予扣繳 → 起扣點 <b>40,020 元</b>。</li>
         <li><b>兼職所得／非每月給付之薪資</b>：按每次給付額扣取 <b>5%</b>。每次給付未達薪資所得扣繳稅額表「無配偶及受扶養親屬者之起扣點」者免扣 → 起扣點 <b>90,501 元</b>。</li>
       </ul>
+      <p style="font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin:10px 0 0">
+        <b>116 年度這兩個起扣點都不變</b>：40,020 元只由「5% × 2,000 元免扣門檻」決定；
+        90,501 元由「免稅額＋標準扣除額＋薪資所得特別扣除額」算出，而 116 年度這三項均未調整。
+      </p>
+
+      <h4>為什麼 116 年度的扣繳稅額表與 115 年度相同</h4>
+      <p>依財政部函發布的「薪資所得扣繳稅額表說明」，本表之編製方式為：</p>
+      <ul>
+        <li>免稅額：本人、配偶及受扶養親屬<b>每人各按 101,000 元</b>計算</li>
+        <li>扣除額：按<b>有配偶者之標準扣除額 272,000 元</b>及<b>薪資所得特別扣除額每人 227,000 元</b>計算</li>
+        <li>計算式：月薪 × 12 −（免稅額＋標準扣除額＋薪資所得特別扣除額）
+          ＝ 估計全年應稅薪資所得；再 × 該級距稅率 − 累進差額；÷ 12 ＝ 每月應扣繳稅額</li>
+      </ul>
+      <p>以 0 扶養為例，扣除額合計 ＝ 101,000 ＋ 272,000 ＋ 227,000 ＝ <b>600,000 元</b>；
+      當月薪 × 12 − 600,000 ＝ 480,000（剛好達到 5% × 24,000 元）時，每月應扣 2,000 元，
+      再多 1 元就開始扣繳，這就是<b>起扣點 90,501 元</b>的由來。</p>
+      <p>116 年度依財政部公告，因 CPI 僅上漲 <b>1.87%</b>（未達 3% 調整標準），
+      <b>免稅額、標準扣除額、薪資所得特別扣除額、課稅級距全部不調整</b>，
+      編表所需四個輸入都沒有變動 → <b>116 年度的扣繳稅額表數字與 115 年度相同</b>。</p>
+      <p style="font-size:13px;color:var(--muted)">
+        註：本頁「居住者」的表格金額兩年相同；但「非居住者」的 6%／18% 門檻是
+        「基本工資 × 1.5」，會隨基本工資調整（115 年 44,250 元 → 116 年 46,350 元）。
+      </p>
 
       <h4>二、非居住者：一律按給付額扣，看金額決定 6% 或 18%</h4>
       <p>依《各類所得扣繳率標準》第 3 條第 1 項第 2 款：非居住者之薪資按給付額扣取 <b>18%</b>；
       但全月薪資給付總額在行政院核定每月基本工資 <b>1.5 倍以下</b>者，按給付額扣取 <b>6%</b>。</p>
+      <table style="margin:8px 0 12px">
+        <thead><tr><th>年度</th><th>每月基本工資</th><th>1.5 倍門檻</th><th>≤ 門檻</th><th>&gt; 門檻</th></tr></thead>
+        <tbody>
+          <tr><td>115 年（2026）</td><td>29,500</td><td><b>44,250</b></td><td>6%</td><td>18%</td></tr>
+          <tr><td>116 年（2027）</td><td>30,900</td><td><b>46,350</b></td><td>6%</td><td>18%</td></tr>
+        </tbody>
+      </table>
       <ul>
-        <li>115 年每月基本工資 <b>29,500 元</b> → 1.5 倍 = <b>44,250 元</b>。</li>
-        <li>全月給付總額 <b>≤ 44,250 元</b> → 扣 <b>6%</b>。</li>
-        <li>全月給付總額 <b>&gt; 44,250 元</b> → 扣 <b>18%</b>。</li>
+        <li>門檻是「<b>基本工資 × 1.5</b>」算出來的，所以基本工資調升時<b>門檻會跟著變</b>。</li>
+        <li><b>這對外籍員工影響很大</b>：116 年月薪 44,251～46,350 元的外籍員工，
+            原本（115 年）要扣 18%，116 年起只需扣 6%。</li>
         <li>非居住者<b>不適用</b>免稅額申報表與扶養親屬人數，也<b>沒有</b> 2,000 元免扣門檻。</li>
       </ul>
 
@@ -547,8 +596,17 @@
      全月給付總額 ≤ 基本工資 × 1.5 → 6%
      超過                      → 18%
      115 年基本工資 29,500 × 1.5 = 44,250 */
-  var NR_BASE_WAGE = 29500;
-  var NR_THRESHOLD = NR_BASE_WAGE * 1.5;   // 44,250
+  /* 年度基本工資。
+     115 年 29,500 → 非居住者門檻 44,250
+     116 年 30,900 → 非居住者門檻 46,350（基本工資調升，門檻跟著變）
+
+     注意：居住者的「薪資所得扣繳稅額表」116 年度與 115 年度相同
+     （免稅額、標準扣除額、薪資特別扣除額、課稅級距均未調整），
+     但非居住者的 6%/18% 門檻是「基本工資 × 1.5」，會變。 */
+  var BASE_WAGES = { 115: 29500, 116: 30900 };
+  var YEAR = 116;
+  var NR_BASE_WAGE = BASE_WAGES[YEAR];
+  var NR_THRESHOLD = NR_BASE_WAGE * 1.5;   // 116: 46,350
   var NR_LOW = 0.06;
   var NR_HIGH = 0.18;
 
@@ -556,6 +614,9 @@
   var money = function(n){ return nf.format(Math.round(n)); };
 
   var el = {
+    yb115: document.getElementById("yb115"),
+    yb116: document.getElementById("yb116"),
+    yearTag: document.getElementById("yearTag"),
     salary: document.getElementById("salary"),
     salaryLabel: document.getElementById("salaryLabel"),
     dep: document.getElementById("dep"),
@@ -585,7 +646,18 @@
 
   var state = { identity: "resident", mode: "filled", last: null };
   var CHIPS_RESIDENT = [40000, 50000, 60000, 80000, 100000, 150000, 200000];
-  var CHIPS_NR = [30000, 38000, 40000, 44250, 50000, 60000, 80000];
+  var CHIPS_NR = [30000, 38000, 40000, 44250, 46350, 50000, 80000];
+
+  /* 切換年度：只有非居住者門檻會變（居住者稅額表兩年相同） */
+  function setYear(y){
+    YEAR = y;
+    NR_BASE_WAGE = BASE_WAGES[YEAR];
+    NR_THRESHOLD = NR_BASE_WAGE * 1.5;
+    el.yb115.classList.toggle("on", y === 115);
+    el.yb116.classList.toggle("on", y === 116);
+    el.yearTag.textContent = y + " 年度 ・ 居住者查表／非居住者 6% 或 18%";
+    render();
+  }
 
   /* ---- 查表：二分搜尋最大 low <= salary ---- */
   function lookupTable(salary, dep){
@@ -921,6 +993,8 @@
     }
   }
 
+  el.yb115.addEventListener("click", function(){ setYear(115); });
+  el.yb116.addEventListener("click", function(){ setYear(116); });
   el.idResident.addEventListener("click", function(){ setIdentity("resident"); });
   el.idNonResident.addEventListener("click", function(){ setIdentity("nonResident"); });
   el.mFilled.addEventListener("click", function(){ setMode("filled"); });
@@ -929,6 +1003,9 @@
   el.salary.addEventListener("input", render);
   el.dep.addEventListener("change", render);
   el.copyBtn.addEventListener("click", copyResult);
+
+  /* 啟動：預設 116 年度（同時把 NR 門檻設為 46,350） */
+  setYear(116);
 
   setMode("filled");
   setIdentity("resident");
