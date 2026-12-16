@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>綜合所得稅申報指南與試算（115／116 年度）｜tool.kscpb.com</title>
+<meta name="description" content="綜合所得稅申報指南與試算。依財政部公告的免稅額、扣除額與課稅級距計算，可切換 115 年度（116 年 5 月申報）與 116 年度（117 年 5 月申報）。含扶養親屬、標準／列舉扣除額、特別扣除額與基本生活費差額。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#4338ca;
+    --acc:#1d4ed8; --acc-bg:#eff6ff;
+    --tax:#b91c1c;
+    --ok:#047857;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:24px 16px 40px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);
+    color:#fff;border-radius:var(--radius);padding:26px 26px 24px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(147,197,253,.30),transparent 65%);
+  }
+  .backwrap{margin-bottom:12px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#c7d2fe;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;position:relative;z-index:2}
+  header.hero p{margin:10px 0 0;color:#c7d2fe;font-size:14.5px;max-width:62ch;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+
+  /* ---------- 年度切換 ---------- */
+  .year-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;position:relative;z-index:2;
+  }
+  .yearbar{
+    display:inline-flex;align-items:center;gap:6px;margin:0 0 12px 8px;
+    background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:3px;vertical-align:top;position:relative;z-index:2;
+  }
+  .yearbar .lb{font-size:11px;font-weight:700;color:#bfdbfe;padding:0 4px 0 7px;letter-spacing:.04em}
+  .yb{
+    border:0;background:transparent;color:#cbd5e1;font-family:inherit;
+    font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;cursor:pointer;transition:.15s;
+    white-space:nowrap;
+  }
+  .yb:hover{background:rgba(255,255,255,.12);color:#fff}
+  .yb.on{background:#93c5fd;color:#1e3a8a;box-shadow:0 2px 8px rgba(147,197,253,.3)}
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+  h3.subhead{font-size:13.5px;margin:20px 0 10px;color:var(--ink-2);font-weight:800;display:flex;align-items:center;gap:7px}
+  h3.subhead::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  h3.subhead:first-of-type{margin-top:0}
+  .quickfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .fact{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#f8fafc;min-width:0}
+  .fact .k{display:block;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+  .fact .v{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-top:3px;line-height:1.45}
+
+  /* ---------- 輸入 ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid > *{min-width:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid3 > *{min-width:0}
+  .field{display:grid;gap:7px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.45}
+  .field label small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+  .money{
+    display:flex;align-items:center;gap:9px;border:2px solid var(--line);border-radius:13px;
+    padding:5px 13px;background:#f8fafc;transition:.15s;min-width:0;
+  }
+  .money:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .money .cur{font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(20px,3.6vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:5px 0;
+  }
+  .money.count input{font-size:20px;text-align:right}
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  .segwrap{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .seg{
+    border:2px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:12px;
+    padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .seg:hover{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+  .seg.on{border-color:var(--brand);background:var(--acc-bg);color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.08)}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+  .field.disabled{opacity:.45}
+  .field.disabled .money{background:#f1f5f9}
+
+  /* ---------- 結果 ---------- */
+  .results{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.tax{background:linear-gradient(180deg,#fef2f2,#fff 62%)}
+  .res.tax::before{background:var(--tax)}
+  .res.net{background:linear-gradient(180deg,#f0fdf4,#fff 62%)}
+  .res.net::before{background:var(--ok)}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.tax .who h3{color:var(--tax)}
+  .res.net .who h3{color:var(--ok)}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(28px,5.4vw,40px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.tax .amt{color:var(--tax)}
+  .res.net .amt{color:var(--ok)}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  /* ---------- 表格 ---------- */
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;background:#dbeafe;color:#1e40af}
+  .tag.new{background:#fde68a;color:#78350f}
+  .tag.na{background:#f1f5f9;color:#94a3b8}
+
+  .warn{
+    margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #b45309;
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#78350f;line-height:1.75;
+  }
+  .warn b{color:#92400e}
+
+  /* ---------- details ---------- */
+  details{margin-top:14px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:15px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:14px 14px 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul,details .body ol{margin:0 0 8px;padding-left:1.4em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+
+  .steps{margin:0;padding-left:1.5em;font-size:13.5px;color:var(--ink-2);line-height:1.9}
+  .steps li{margin-bottom:4px}
+  .steps b{color:var(--ink)}
+
+  .srcbox{margin-top:14px;padding:12px 16px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.9}
+  .srcbox a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.25)}
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  /* ---------- 固定列 ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#fca5a5}
+  .sticky .it.b .v{color:#86efac}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:860px){
+    .quickfacts{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:780px){
+    .results,.grid,.grid3{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+    .yearbar{margin-left:0;margin-top:4px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.tab .badge,.btn-print,.btn-copy,.backwrap,.yearbar,.quicknav{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    details .body{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <div class="year-tag" id="yearTag">115 年度 ・ 申報期間 116 年 5 月</div><div class="yearbar" role="group" aria-label="年度切換">
+      <span class="lb">年度</span>
+      <button class="yb on" id="yb115" type="button">115</button>
+      <button class="yb" id="yb116" type="button">116</button>
+    </div>
+    <h1>綜合所得稅申報指南與試算</h1>
+    <p>依財政部公告的免稅額、扣除額與課稅級距試算。可切換 115 年度（2026 年所得）與 116 年度（2027 年所得）；兩年度稅率級距與扣除額相同，差別在基本生活費公告進度。</p>
+    <nav class="quicknav" aria-label="頁面導覽">
+      <a href="#calc">試算</a>
+      <a href="#guide">申報指南</a>
+      <a href="#amounts">年度金額</a>
+      <a href="#faq">常見問題</a>
+      <a href="#sources">法源與官方入口</a>
+    </nav>
+  </header>
+
+  <!-- 快速資訊 -->
+  <section class="card pad" style="margin-top:18px">
+    <h2 class="sec">申報前先看 <span class="hint" id="quickHint">115 年度（2026 年所得）</span></h2>
+    <div class="quickfacts">
+      <div class="fact"><span class="k">所得年度</span><span class="v" id="factYear">115 年度（2026 年所得）</span></div>
+      <div class="fact"><span class="k">申報期間</span><span class="v" id="factPeriod">116 年 5 月 1 日～5 月 31 日</span></div>
+      <div class="fact"><span class="k">申報方式</span><span class="v">網路申報・稅額試算・人工申報</span></div>
+      <div class="fact"><span class="k">稅率級距</span><span class="v">5%～40%（5 級）</span></div>
+    </div>
+    <p class="note">
+      依所得稅法第 71 條，綜合所得稅於每年 <b>5 月 1 日至 5 月 31 日</b>辦理結算申報（遇例假日順延，實際以財政部公告為準）。
+      <b>115 年度所得</b>於 116 年 5 月申報；<b>116 年度所得</b>於 117 年 5 月申報。<br>
+      提醒：報稅是申報「<b>上一年度</b>」的所得，不是申報今年度的所得。
+    </p>
+  </section>
+
+  <!-- 試算器 -->
+  <section class="card pad" id="calc">
+    <div class="sechead">
+      <h2 class="sec">綜合所得稅試算 <span class="hint" id="calcYearLabel">115 年度</span></h2>
+      <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
+    </div>
+
+    <h3 class="subhead">步驟 1 ・ 所得</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="salarySelf">本人薪資收入（全年）<small>以全年各月薪資合計填入（含加班費、獎金等應税薪資）</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="salarySelf" type="number" inputmode="numeric" min="0" step="1" value="900000" autocomplete="off" /></div>
+      </div>
+      <div class="field" id="spouseSalaryField">
+        <label for="salarySpouse">配偶薪資收入（全年）<small>限有配偶者填寫</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="salarySpouse" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="salaryDep">扶養親屬薪資收入（全年）<small>受扶養親屬有薪資所得時填寫</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="salaryDep" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="salaryDepCount">有薪資之扶養親屬人數<small>每位薪資特別扣除額最高 227,000</small></label>
+        <div class="money count"><span class="cur">人</span><input id="salaryDepCount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="interest">利息所得<small>含金融機構利息、郵政儲金等</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="interest" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="otherIncome">其他所得（股利、租金、執行業務等）<small>本頁未區分股利 28% 分開計稅</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="otherIncome" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+    <p class="note">
+      薪資特別扣除額：本人、配偶、有薪資之扶養親屬，每人最高 <b>227,000 元</b>（以薪資收入為限）。
+      本頁將「扶養親屬薪資收入」以「有薪資人數 × 227,000 元」計算特別扣除，若個別親屬薪資未達 227,000 元，實際扣除額會較低，請自行調整薪資收入。
+    </p>
+
+    <h3 class="subhead">步驟 2 ・ 申報戶成員</h3>
+    <div class="segwrap">
+      <button class="seg on" id="mSingle" type="button">單身</button>
+      <button class="seg" id="mCouple" type="button">有配偶（合併申報）</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="dependents">扶養親屬人數（不含配偶）<small>依所得稅法第 17 條規定扶養者</small></label>
+        <div class="money count"><span class="cur">人</span><input id="dependents" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="over70">70 歲以上人數<small>本人、配偶或受扶養直系尊親屬；免稅額 151,500 元</small></label>
+        <div class="money count"><span class="cur">人</span><input id="over70" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+    <p class="note" id="exemptionNote"></p>
+
+    <h3 class="subhead">步驟 3 ・ 扣除額</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="itemized">列舉扣除額（選填）<small>捐贈、保險費、醫藥及生育費、購屋借款利息等；未填者用標準扣除額</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="itemized" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="saving">儲蓄投資特別扣除額<small>每戶上限 270,000 元，且不得超過儲蓄投資所得</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="saving" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="disabilityCount">身心障礙人數<small>每人 227,000 元</small></label>
+        <div class="money count"><span class="cur">人</span><input id="disabilityCount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="educationCount">教育學費人數<small>子女就讀大專以上，每人 25,000 元</small></label>
+        <div class="money count"><span class="cur">人</span><input id="educationCount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="preschoolCount">幼兒學前人數<small>6 歲以下子女：第 1 名 150,000 元、第 2 名起每名 225,000 元</small></label>
+        <div class="money count"><span class="cur">人</span><input id="preschoolCount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="longcareCount">長期照顧人數<small>每人 180,000 元，須符合資格且有排富</small></label>
+        <div class="money count"><span class="cur">人</span><input id="longcareCount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="rent">房屋租金支出<small>每戶上限 180,000 元；填在特別扣除，不要重複填列舉</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="rent" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="propertyLoss">財產交易損失（選填）<small>有財產交易損失時填寫</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="propertyLoss" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+    <p class="note" id="deductNote"></p>
+    <div class="warn" id="calcWarn" style="display:none"></div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="results" aria-live="polite">
+    <div class="res tax">
+      <div class="who">
+        <h3>應納稅額（估算）</h3>
+        <span class="sub" id="taxSub">依累進稅率</span>
+      </div>
+      <div class="amt" id="taxAmt">—<small>元</small></div>
+      <div class="brk" id="taxBrk"></div>
+    </div>
+
+    <div class="res net">
+      <div class="who">
+        <h3>綜合所得淨額</h3>
+        <span class="sub" id="netSub">總額 − 免稅額 − 扣除額</span>
+      </div>
+      <div class="amt" id="netAmt">—<small>元</small></div>
+      <div class="brk" id="netBrk"></div>
+    </div>
+  </section>
+
+  <!-- 明細 -->
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn2" type="button">複製試算結果</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>金額（元）</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+  </section>
+
+  <!-- 申報指南 -->
+  <section class="card pad" id="guide">
+    <h2 class="sec">申報指南 <span class="hint" id="guideYearHint">115 年度（116 年 5 月申報）</span></h2>
+
+    <h3 class="subhead">申報期間與年度對照</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>所得年度</th><th>所得期間</th><th>申報期間</th><th>適用金額</th></tr></thead>
+        <tbody>
+          <tr><td>114 年度（2025）</td><td>114/1/1～12/31</td><td>115 年 5 月 1 日～6 月 1 日</td><td>114 年度金額</td></tr>
+          <tr><td><b>115 年度（2026）</b></td><td>115/1/1～12/31</td><td><b>116 年 5 月 1 日～5 月 31 日</b></td><td><b>115 年度金額</b></td></tr>
+          <tr><td><b>116 年度（2027）</b></td><td>116/1/1～12/31</td><td><b>117 年 5 月 1 日～5 月 31 日</b></td><td>116 年度金額（與 115 同）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      所得稅法第 71 條：每年 5 月 1 日至 5 月 31 日辦理結算申報；遇例假日或主管機關公告延長者，依公告為準。
+      115 年度申報期間的最後一日（116/5/31）為星期一，116 年度（117/5/31）為星期三。
+    </p>
+
+    <h3 class="subhead">三種申報方式</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>方式</th><th>說明</th><th>入口</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>網路申報</b>（含手機報稅）</td>
+            <td>透過身分認證登入，系統帶入所得及扣除額資料，可線上繳稅或退稅。手機報稅可用行動電話認證。</td>
+            <td><a href="https://tax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">財政部電子申報繳稅服務網 ↗</a></td>
+          </tr>
+          <tr>
+            <td><b>稅額試算服務</b></td>
+            <td>符合條件者由國稅局主動提供試算通知書；確認即完成申報，或自行更正、改用網路申報。</td>
+            <td><a href="https://tax.nat.gov.tw/alltax.html?id=6" target="_blank" rel="noopener noreferrer">綜合所得稅稅額試算服務 ↗</a></td>
+          </tr>
+          <tr>
+            <td><b>人工申報</b>（含二維條碼）</td>
+            <td>至各地區國稅局臨櫃或郵寄申報書。適合無法使用網路申報者。</td>
+            <td><a href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">財政部稅務入口網 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      網路申報常見認證方式：行動電話認證、戶口名簿戶號＋查詢碼、自然人憑證／行動自然人憑證、電子憑證、健保卡＋註冊密碼。
+      113 年度起手機報稅功能持續升級，實際可用方式以財政部電子申報繳稅服務網公告為準。
+    </p>
+
+    <h3 class="subhead">申報流程</h3>
+    <ol class="steps">
+      <li><b>查調資料：</b>4 月下旬起可查詢所得及扣除額資料；符合稅額試算者可收到（或線上下載）試算通知書。</li>
+      <li><b>選擇申報方式：</b>網路申報、稅額試算確認，或人工申報。</li>
+      <li><b>核對資料：</b>核對所得、免稅額、標準／列舉扣除額、特別扣除額，補登國稅局未帶入的項目（如列舉扣除、租金、長照等）。</li>
+      <li><b>計算稅額：</b>確認應納或應退稅額；可先用本頁或財政部稅務入口網試算。</li>
+      <li><b>繳稅／退稅：</b>線上繳稅、ATM、信用卡、約定帳戶等；退稅可選直撥退稅或憑單退稅。</li>
+      <li><b>檢附證明文件：</b>列舉扣除、特別扣除、扶養親屬等證明文件，依規定上傳或遞送（網路申報可上傳附件，期限依公告）。</li>
+    </ol>
+
+    <h3 class="subhead">申報常見要準備的文件</h3>
+    <ul class="steps">
+      <li>身分證明文件（網路申報以認證方式替代）。</li>
+      <li>各類所得扣繳憑單／股利憑單／利息所得資料（網路申報通常可自動帶入）。</li>
+      <li>列舉扣除額證明：捐贈收據、保險費收據、醫藥及生育費收據、自用住宅購屋借款利息證明等。</li>
+      <li>特別扣除額證明：身心障礙證明、教育學費收據、幼兒學前出生證明、長期照顧證明、租屋契約及租金支出證明等。</li>
+      <li>扶養親屬證明：戶口名簿、在學證明、身心障礙證明、無謀生能力證明等。</li>
+    </ul>
+    <div class="warn">
+      <b>年度提醒：</b>115 年度申報期間為 116 年 5 月（申報 2026 年所得）；申報時請確認試算表與書表標示的是「115 年度」。
+      財政部稅務入口網的線上試算頁會標示適用年度，使用前請先確認是否已更新至當年度。
+    </div>
+  </section>
+
+  <!-- 年度金額 -->
+  <section class="card pad" id="amounts">
+    <h2 class="sec">年度金額一覽 <span class="hint">115／116 年度</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>115 年度<br><span class="rate">116 年 5 月申報</span></th><th>116 年度<br><span class="rate">117 年 5 月申報</span></th><th>變化</th></tr></thead>
+        <tbody>
+          <tr><td>免稅額（一般）</td><td>101,000</td><td>101,000</td><td>不變</td></tr>
+          <tr><td>免稅額（年滿 70 歲）</td><td>151,500</td><td>151,500</td><td>不變</td></tr>
+          <tr><td>標準扣除額（單身）</td><td>136,000</td><td>136,000</td><td>不變</td></tr>
+          <tr><td>標準扣除額（有配偶）</td><td>272,000</td><td>272,000</td><td>不變</td></tr>
+          <tr><td>薪資所得特別扣除額</td><td>227,000</td><td>227,000</td><td>不變</td></tr>
+          <tr><td>身心障礙特別扣除額</td><td>227,000</td><td>227,000</td><td>不變</td></tr>
+          <tr><td>儲蓄投資特別扣除額（每戶上限）</td><td>270,000</td><td>270,000</td><td>不變</td></tr>
+          <tr><td>教育學費特別扣除額（每人）</td><td>25,000</td><td>25,000</td><td>不變</td></tr>
+          <tr><td>幼兒學前特別扣除額（第 1 名／第 2 名起）</td><td>150,000／225,000</td><td>150,000／225,000</td><td>不變</td></tr>
+          <tr><td>長期照顧特別扣除額（每人）</td><td>180,000</td><td>180,000</td><td>不變</td></tr>
+          <tr><td>房屋租金支出特別扣除額（每戶上限）</td><td>180,000</td><td>180,000</td><td>不變</td></tr>
+          <tr><td>基本生活費（每人）</td><td>220,000</td><td><span class="tag na">尚未公告</span></td><td>依 116 年度公告</td></tr>
+          <tr><td>課稅級距</td><td>5 級（5%～40%）</td><td>與 115 年度相同</td><td>不變</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      115 年度金額依財政部 2025-11-27 公告：免稅額由 97,000 調高至 <b>101,000</b>、標準扣除額由 131,000 調高至 <b>136,000</b>（有配偶 272,000）、薪資及身心障礙特別扣除額由 218,000 調高至 <b>227,000</b>、課稅級距同步調整。
+      116 年度依財政部 2026-12-01 公告：CPI 累計上漲 1.87% 未達 3% 標準，免稅額、標準扣除額、薪資及身心障礙特別扣除額、課稅級距<b>均不調整</b>，與 115 年度相同。
+      基本生活費 115 年度為 <b>220,000 元</b>（2026-12-01 公告）；116 年度尚未公告，本頁 116 年度試算未計入基本生活費差額。
+    </p>
+
+    <h3 class="subhead">綜合所得稅速算公式（115、116 年度相同）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>級別</th><th>綜合所得淨額</th><th>稅率</th><th>累進差額</th><th>應納稅額</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0～610,000</td><td>5%</td><td>0</td><td>淨額 × 5% − 0</td></tr>
+          <tr><td>2</td><td>610,001～1,380,000</td><td>12%</td><td>42,700</td><td>淨額 × 12% − 42,700</td></tr>
+          <tr><td>3</td><td>1,380,001～2,770,000</td><td>20%</td><td>153,100</td><td>淨額 × 20% − 153,100</td></tr>
+          <tr><td>4</td><td>2,770,001～5,190,000</td><td>30%</td><td>430,100</td><td>淨額 × 30% − 430,100</td></tr>
+          <tr><td>5</td><td>5,190,001 以上</td><td>40%</td><td>949,100</td><td>淨額 × 40% − 949,100</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section id="faq">
+    <details>
+      <summary><span>扶養親屬的條件是什麼？誰可以列報？</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p>依所得稅法第 17 條，納稅義務人可減除本人、配偶及合於下列規定扶養親屬之免稅額：</p>
+        <ul>
+          <li><b>直系尊親屬</b>（父母、祖父母等）：年滿 60 歲，或無謀生能力，受納稅義務人扶養者。年滿 70 歲者，免稅額增加 50%。</li>
+          <li><b>子女</b>：未滿 20 歲，或滿 20 歲以上而因在校就學、身心障礙或無謀生能力受扶養者。</li>
+          <li><b>兄弟姊妹</b>：未滿 20 歲，或滿 20 歲以上而因在校就學、身心障礙或無謀生能力受扶養者。</li>
+          <li><b>其他親屬或家屬</b>：合於民法規定，未成年或已成年而因在校就學、身心障礙或無謀生能力，確係受納稅義務人扶養者。</li>
+        </ul>
+        <p>同一扶養親屬只能由一位納稅義務人申報，不能重複列報。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>標準扣除額與列舉扣除額怎麼選？房租算哪一種？</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p><b>標準扣除額</b>：單身 136,000 元、有配偶 272,000 元（115、116 年度相同），免檢附憑證。</p>
+        <p><b>列舉扣除額</b>：捐贈、保險費、醫藥及生育費、災害損失、自用住宅購屋借款利息等，須檢附證明文件；列舉金額高於標準扣除額時才划算。</p>
+        <p><b>房屋租金支出</b>：自 114 年度起已從列舉扣除額改列<b>特別扣除額</b>，每戶每年上限 180,000 元，<b>不要重複填在列舉扣除額</b>。本頁已放在特別扣除區。</p>
+        <p>本頁會自動比較標準與列舉，取較高者作為一般扣除額。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>基本生活費差額怎麼算？為什麼我的稅額會再少一點？</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p>依納稅者權利保護法第 4 條及所得稅法規定，基本生活費總額 ＝ 每人基本生活費 × 申報戶人數。115 年度每人為 <b>220,000 元</b>。</p>
+        <p>比較基準 ＝ 免稅額 ＋ 一般扣除額（標準或列舉）＋ 儲蓄投資、身心障礙、教育學費、幼兒學前、長期照顧、房屋租金支出特別扣除額。</p>
+        <p>若<b>基本生活費總額大於比較基準</b>，差額可再從綜合所得總額中減除。計算時，薪資所得特別扣除額與財產交易損失扣除額不列入比較。</p>
+        <p>本頁已自動計算；116 年度基本生活費尚未公告，故 116 年度未計入此差額。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>什麼是排富條款？哪些扣除額會受影響？</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p>幼兒學前、長期照顧及房屋租金支出特別扣除額設有排富條款。納稅義務人符合下列情形之一者，不得扣除：</p>
+        <ul>
+          <li>綜合所得稅適用稅率在 <b>20% 以上</b>。</li>
+          <li>選擇股利及盈餘按 <b>28% 分開計稅</b>。</li>
+          <li>依所得基本稅額條例計算之基本所得額超過 <b>750 萬元</b>。</li>
+        </ul>
+        <p>本頁會自動處理「適用稅率 20% 以上」的情形：若加上該三項扣除後稅率仍達 20% 以上，會自動排除；但本頁未計算股利 28% 分開計稅與基本所得額，請自行留意。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>常見錯誤與年度注意事項</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <ul>
+          <li><b>報錯年度：</b>5 月申報的是「上一年度」所得。115 年度所得於 116 年 5 月申報；116 年度所得於 117 年 5 月申報。</li>
+          <li><b>房租填錯位置：</b>114 年度起房屋租金支出為特別扣除額，不是列舉扣除額，不可重複填列。</li>
+          <li><b>夫妻分開申報：</b>原則上應合併申報；除法定例外，分開申報可能被要求補稅。</li>
+          <li><b>扶養親屬重複申報：</b>同一親屬只能由一位納稅義務人列報，重複會被剔除。</li>
+          <li><b>沒確認試算年度：</b>財政部稅務入口網線上試算頁會標示適用年度，使用前請確認是否為你要申報的年度。</li>
+          <li><b>列舉扣除未附證明：</b>列舉扣除額須檢附證明文件；網路申報上傳附件有期限，請依公告辦理。</li>
+          <li><b>逾期申報：</b>逾期可能加徵滯納金及利息；未申報經稽徵機關調查核定者可能補稅並處罰。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="sources">
+      <summary><span>法源與官方入口</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p><b>官方試算工具：</b><a href="https://www.etax.nat.gov.tw/etwmain/etw158w/15" target="_blank" rel="noopener noreferrer">財政部稅務入口網「綜合所得稅試算」↗</a>
+        （此頁會標示適用年度，使用前請先確認年度是否已更新；本頁可切換 115／116 年度。）</p>
+        <p><b>公告與表單：</b></p>
+        <ul>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" target="_blank" rel="noopener noreferrer">財政部：公告 116 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度每人基本生活所需費用 22 萬元</a></li>
+          <li><a href="https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2" target="_blank" rel="noopener noreferrer">財政部臺北國稅局：適用稅率（累進稅率）</a></li>
+          <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=17&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 17 條</a></li>
+          <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=71&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 71 條（申報期間）</a></li>
+          <li><a href="https://tax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">財政部電子申報繳稅服務網</a></li>
+          <li><a href="https://tax.nat.gov.tw/alltax.html?id=6" target="_blank" rel="noopener noreferrer">綜合所得稅稅額試算服務</a></li>
+        </ul>
+        <p>本頁金額依財政部公告之免稅額、扣除額、課稅級距與基本生活費整理；稅額計算採應納稅額計算至元、角以下無條件捨去。</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁為試算與申報指南，結果僅供參考，不構成稅務建議。實際應納稅額、可扣除項目與申報方式，請以財政部／各地區國稅局公告及稽徵機關核定為準。
+  </footer>
+</div>
+
+<!-- 手機固定列 -->
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k">應納稅額</span><span class="v" id="barTax">—</span></div>
+  <div class="lvbox" id="barLv">—</div>
+  <div class="it b"><span class="k">綜合所得淨額</span><span class="v" id="barNet">—</span></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     年度資料（財政部公告）
+     115 年度：2025-11-27 公告，申報期間 116 年 5 月
+     116 年度：2026-12-01 公告，CPI 累計上漲 1.87% 未達 3%，
+               免稅額／標準扣除額／薪資及身心障礙特別扣除額／
+               課稅級距均與 115 年度相同。
+     115 年度基本生活費：2026-12-01 公告 220,000 元；
+     116 年度基本生活費尚未公告，故 116 年度不計入基本生活費差額。
+     ========================================================= */
+  var YEARS = {
+    115: {
+      label: "115 年度（2026 年所得）",
+      filing: "116 年 5 月 1 日～5 月 31 日",
+      tag: "115 年度 ・ 申報期間 116 年 5 月",
+      exemption: 101000,
+      exemption70: 151500,
+      standardSingle: 136000,
+      standardCouple: 272000,
+      salaryDed: 227000,
+      disabilityDed: 227000,
+      savingCap: 270000,
+      educationDed: 25000,
+      preschoolFirst: 150000,
+      preschoolMore: 225000,
+      longcareDed: 180000,
+      rentCap: 180000,
+      basicLiving: 220000,
+      brackets: [
+        { upTo: 610000, rate: 0.05, deduct: 0 },
+        { upTo: 1380000, rate: 0.12, deduct: 42700 },
+        { upTo: 2770000, rate: 0.20, deduct: 153100 },
+        { upTo: 5190000, rate: 0.30, deduct: 430100 },
+        { upTo: Infinity, rate: 0.40, deduct: 949100 }
+      ]
+    },
+    116: {
+      label: "116 年度（2027 年所得）",
+      filing: "117 年 5 月 1 日～5 月 31 日",
+      tag: "116 年度 ・ 申報期間 117 年 5 月",
+      exemption: 101000,
+      exemption70: 151500,
+      standardSingle: 136000,
+      standardCouple: 272000,
+      salaryDed: 227000,
+      disabilityDed: 227000,
+      savingCap: 270000,
+      educationDed: 25000,
+      preschoolFirst: 150000,
+      preschoolMore: 225000,
+      longcareDed: 180000,
+      rentCap: 180000,
+      basicLiving: null,
+      brackets: [
+        { upTo: 610000, rate: 0.05, deduct: 0 },
+        { upTo: 1380000, rate: 0.12, deduct: 42700 },
+        { upTo: 2770000, rate: 0.20, deduct: 153100 },
+        { upTo: 5190000, rate: 0.30, deduct: 430100 },
+        { upTo: Infinity, rate: 0.40, deduct: 949100 }
+      ]
+    }
+  };
+
+  var nf = new Intl.NumberFormat("zh-TW");
+  var money = function(n){ return nf.format(Math.round(n)); };
+  var num = function(v){ var x = parseFloat(v); return (isFinite(x) && x > 0) ? x : 0; };
+  var int = function(v){ var x = parseInt(v, 10); return (isFinite(x) && x > 0) ? x : 0; };
+
+  var el = {
+    yb115: document.getElementById("yb115"),
+    yb116: document.getElementById("yb116"),
+    yearTag: document.getElementById("yearTag"),
+    quickHint: document.getElementById("quickHint"),
+    factYear: document.getElementById("factYear"),
+    factPeriod: document.getElementById("factPeriod"),
+    calcYearLabel: document.getElementById("calcYearLabel"),
+    guideYearHint: document.getElementById("guideYearHint"),
+    salarySelf: document.getElementById("salarySelf"),
+    salarySpouse: document.getElementById("salarySpouse"),
+    salaryDep: document.getElementById("salaryDep"),
+    salaryDepCount: document.getElementById("salaryDepCount"),
+    interest: document.getElementById("interest"),
+    otherIncome: document.getElementById("otherIncome"),
+    mSingle: document.getElementById("mSingle"),
+    mCouple: document.getElementById("mCouple"),
+    dependents: document.getElementById("dependents"),
+    over70: document.getElementById("over70"),
+    itemized: document.getElementById("itemized"),
+    saving: document.getElementById("saving"),
+    disabilityCount: document.getElementById("disabilityCount"),
+    educationCount: document.getElementById("educationCount"),
+    preschoolCount: document.getElementById("preschoolCount"),
+    longcareCount: document.getElementById("longcareCount"),
+    rent: document.getElementById("rent"),
+    propertyLoss: document.getElementById("propertyLoss"),
+    spouseSalaryField: document.getElementById("spouseSalaryField"),
+    exemptionNote: document.getElementById("exemptionNote"),
+    deductNote: document.getElementById("deductNote"),
+    calcWarn: document.getElementById("calcWarn"),
+    taxSub: document.getElementById("taxSub"),
+    taxAmt: document.getElementById("taxAmt"),
+    taxBrk: document.getElementById("taxBrk"),
+    netSub: document.getElementById("netSub"),
+    netAmt: document.getElementById("netAmt"),
+    netBrk: document.getElementById("netBrk"),
+    detailHead: document.getElementById("detailHead"),
+    detailBody: document.getElementById("detailBody"),
+    warnBox: document.getElementById("warnBox"),
+    copyBtn: document.getElementById("copyBtn"),
+    copyBtn2: document.getElementById("copyBtn2"),
+    barTax: document.getElementById("barTax"),
+    barLv: document.getElementById("barLv"),
+    barNet: document.getElementById("barNet")
+  };
+
+  var state = { year: 115, married: false, last: null };
+
+  function taxBy(net, brackets){
+    if (net <= 0) return { tax: 0, rate: 0, deduct: 0, idx: -1 };
+    for (var i = 0; i < brackets.length; i++){
+      if (net <= brackets[i].upTo){
+        var t = net * brackets[i].rate - brackets[i].deduct;
+        return { tax: Math.max(0, Math.floor(t + 1e-9)), rate: brackets[i].rate, deduct: brackets[i].deduct, idx: i };
+      }
+    }
+    var last = brackets[brackets.length - 1];
+    return { tax: Math.max(0, Math.floor(net * last.rate - last.deduct + 1e-9)), rate: last.rate, deduct: last.deduct, idx: brackets.length - 1 };
+  }
+
+  function bracketLabel(idx){
+    if (idx < 0) return "未達課稅門檻";
+    return "第 " + (idx + 1) + " 級";
+  }
+
+  function calc(Y){
+    var married = state.married;
+    var selfSalary = num(el.salarySelf.value);
+    var spouseSalary = married ? num(el.salarySpouse.value) : 0;
+    var depSalary = num(el.salaryDep.value);
+    var depSalCount = int(el.salaryDepCount.value);
+    var interest = num(el.interest.value);
+    var otherIncome = num(el.otherIncome.value);
+
+    var deps = int(el.dependents.value);
+    var over70Raw = int(el.over70.value);
+    var totalPersons = 1 + (married ? 1 : 0) + deps;
+    var over70 = Math.min(over70Raw, totalPersons);
+    var over70Clamped = over70Raw > totalPersons;
+
+    var exemption = Y.exemption * (totalPersons - over70) + Y.exemption70 * over70;
+
+    var salaryTotal = selfSalary + spouseSalary + depSalary;
+    var depSalCountEff = depSalary > 0 ? Math.max(1, depSalCount) : depSalCount;
+    var depSalaryDed = depSalary > 0 ? Math.min(Y.salaryDed * depSalCountEff, depSalary) : 0;
+    var salaryDed = Math.min(Y.salaryDed, selfSalary)
+                  + (married ? Math.min(Y.salaryDed, spouseSalary) : 0)
+                  + depSalaryDed;
+
+    var gross = salaryTotal + interest + otherIncome;
+
+    var standard = married ? Y.standardCouple : Y.standardSingle;
+    var itemized = num(el.itemized.value);
+    var usingItemized = itemized > standard;
+    var general = Math.max(standard, itemized);
+
+    var savingDed = Math.min(num(el.saving.value), Y.savingCap);
+    var disabilityDed = int(el.disabilityCount.value) * Y.disabilityDed;
+    var educationDed = int(el.educationCount.value) * Y.educationDed;
+    var preschoolCount = int(el.preschoolCount.value);
+    var preschoolDed = preschoolCount > 0 ? Y.preschoolFirst + Y.preschoolMore * (preschoolCount - 1) : 0;
+    var longcareDed = int(el.longcareCount.value) * Y.longcareDed;
+    var rentDed = Math.min(num(el.rent.value), Y.rentCap);
+    var propertyLoss = num(el.propertyLoss.value);
+
+    function compute(allowRich){
+      var pre = allowRich ? preschoolDed : 0;
+      var lc = allowRich ? longcareDed : 0;
+      var rt = allowRich ? rentDed : 0;
+
+      var compare = exemption + general + savingDed + disabilityDed + educationDed + pre + lc + rt;
+      var basicDiff = 0;
+      if (Y.basicLiving){
+        basicDiff = Math.max(0, Y.basicLiving * totalPersons - compare);
+      }
+      var specialTotal = salaryDed + savingDed + disabilityDed + educationDed + pre + lc + rt;
+      var net = Math.max(0, gross - exemption - general - propertyLoss - specialTotal - basicDiff);
+      var t = taxBy(net, Y.brackets);
+      return {
+        net: net, tax: t.tax, rate: t.rate, deduct: t.deduct, idx: t.idx,
+        basicDiff: basicDiff, compare: compare, specialTotal: specialTotal,
+        preschoolDed: pre, longcareDed: lc, rentDed: rt
+      };
+    }
+
+    var r = compute(true);
+    var richExcluded = false;
+    if (r.rate >= 0.20 && (preschoolDed > 0 || longcareDed > 0 || rentDed > 0)){
+      r = compute(false);
+      richExcluded = true;
+    }
+
+    return {
+      year: state.year, married: married, totalPersons: totalPersons,
+      dependents: deps, over70: over70, over70Raw: over70Raw, over70Clamped: over70Clamped,
+      selfSalary: selfSalary, spouseSalary: spouseSalary, depSalary: depSalary,
+      salaryTotal: salaryTotal, salaryDed: salaryDed, depSalCount: depSalCount,
+      depSalCountEff: depSalCountEff,
+      interest: interest, otherIncome: otherIncome, gross: gross,
+      exemption: exemption, standard: standard, itemized: itemized, usingItemized: usingItemized, general: general,
+      savingDed: savingDed, disabilityDed: disabilityDed, educationDed: educationDed,
+      preschoolDed: r.preschoolDed, longcareDed: r.longcareDed, rentDed: r.rentDed,
+      propertyLoss: propertyLoss,
+      basicDiff: r.basicDiff, compare: r.compare, basicLiving: Y.basicLiving,
+      specialTotal: r.specialTotal, net: r.net, rate: r.rate, deduct: r.deduct, idx: r.idx, tax: r.tax,
+      richExcluded: richExcluded
+    };
+  }
+
+  function row(name, sub, val, note, bold){
+    return "<tr" + (bold ? ' class="total"' : "") + ">"
+      + "<td>" + name + (sub ? '<span class="rate">' + sub + "</span>" : "") + "</td>"
+      + "<td>" + val + "</td>"
+      + "<td>" + note + "</td></tr>";
+  }
+
+  function setWarn(box, warns){
+    if (warns.length){
+      box.innerHTML = warns.map(function(w){ return "・" + w; }).join("<br>");
+      box.style.display = "";
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  function render(){
+    var Y = YEARS[state.year];
+    var r = calc(Y);
+    state.last = r;
+
+    el.calcYearLabel.textContent = Y.label;
+    el.guideYearHint.textContent = Y.label + "（" + Y.filing + " 申報）";
+
+    el.taxSub.textContent = "適用稅率 " + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "未達門檻");
+    el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
+    el.taxBrk.innerHTML =
+        "<div><span>綜合所得淨額</span><span>" + money(r.net) + "</span></div>"
+      + "<div><span>適用稅率</span><span>" + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%") + "</span></div>"
+      + "<div><span>累進差額</span><span>" + (r.deduct ? "− " + money(r.deduct) : "0") + "</span></div>";
+
+    el.netAmt.innerHTML = money(r.net) + "<small>元</small>";
+    el.netBrk.innerHTML =
+        "<div><span>綜合所得總額</span><span>" + money(r.gross) + "</span></div>"
+      + "<div><span>免稅額</span><span>" + (r.exemption ? "− " + money(r.exemption) : "0") + "</span></div>"
+      + "<div><span>一般扣除額</span><span>− " + money(r.general) + "</span></div>"
+      + "<div><span>特別扣除額合計</span><span>− " + money(r.specialTotal) + "</span></div>"
+      + "<div><span>基本生活費差額</span><span>" + (r.basicDiff ? "− " + money(r.basicDiff) : "0") + "</span></div>";
+
+    var rows = "";
+    rows += row("薪資收入合計", "本人 + 配偶 + 扶養親屬", money(r.salaryTotal), "—");
+    rows += row("薪資所得特別扣除額", "每人上限 227,000，以薪資收入為限", money(r.salaryDed), "特別扣除額");
+    rows += row("利息所得", "金融機構利息、郵政儲金等", money(r.interest), "—");
+    rows += row("其他所得", "股利、租金、執行業務及其他", money(r.otherIncome), "—");
+    rows += row("綜合所得總額", "薪資收入 + 利息 + 其他所得", money(r.gross), "計稅基礎");
+
+    rows += row("免稅額", "申報戶 " + r.totalPersons + " 人（70 歲以上 " + r.over70 + " 人）", money(r.exemption), "每人 101,000；70 歲以上 151,500");
+    rows += row("標準扣除額", r.married ? "有配偶 272,000" : "單身 136,000", money(r.standard), "免檢附憑證");
+    rows += row("列舉扣除額", "捐贈、保險、醫藥、購屋利息等", money(r.itemized), r.usingItemized ? "採用列舉扣除額" : "未採用");
+    rows += row("一般扣除額（採用）", r.usingItemized ? "列舉扣除額" : "標準扣除額", money(r.general), r.usingItemized ? "列舉較高" : "標準較高");
+    rows += row("儲蓄投資特別扣除額", "每戶上限 270,000", money(r.savingDed), "特別扣除額");
+    rows += row("身心障礙特別扣除額", "每人 227,000", money(r.disabilityDed), "特別扣除額");
+    rows += row("教育學費特別扣除額", "每人 25,000", money(r.educationDed), "特別扣除額");
+    rows += row("幼兒學前特別扣除額", "第 1 名 150,000、第 2 名起 225,000", money(r.preschoolDed), r.richExcluded ? "排富條款排除" : "特別扣除額");
+    rows += row("長期照顧特別扣除額", "每人 180,000", money(r.longcareDed), r.richExcluded ? "排富條款排除" : "特別扣除額");
+    rows += row("房屋租金支出特別扣除額", "每戶上限 180,000", money(r.rentDed), r.richExcluded ? "排富條款排除" : "特別扣除額");
+    rows += row("財產交易損失扣除額", "有財產交易損失時", money(r.propertyLoss), "—");
+    rows += row("基本生活費差額", r.basicLiving ? "每人 " + money(r.basicLiving) + " × " + r.totalPersons + " 人 − 比較基準 " + money(r.compare) : "116 年度尚未公告", money(r.basicDiff), r.basicLiving ? (r.basicDiff > 0 ? "可再減除" : "無差額") : "未計入");
+
+    rows += row("綜合所得淨額", "總額 − 免稅額 − 一般扣除額 − 特別扣除額 − 基本生活費差額", money(r.net), "計稅基礎");
+    rows += row("適用稅率", bracketLabel(r.idx), r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%", "累進稅率");
+    rows += row("累進差額", "", money(r.deduct), "—");
+    rows += row("應納稅額（估算）", "淨額 × 稅率 − 累進差額（角以下捨去）", money(r.tax), r.tax ? "估算" : "免稅", true);
+    el.detailBody.innerHTML = rows;
+    el.detailHead.textContent = Y.label + " ・ 應納稅額 " + money(r.tax) + " 元";
+
+    // 步驟提示
+    el.exemptionNote.innerHTML =
+      "免稅額：申報戶 " + r.totalPersons + " 人（含本人" + (r.married ? "、配偶" : "") + (r.dependents ? "及扶養親屬 " + r.dependents + " 人" : "") + "），其中 70 歲以上 " + r.over70 + " 人 → <b>" + money(r.exemption) + " 元</b>。";
+    if (r.over70Clamped){
+      el.exemptionNote.innerHTML += " 70 歲以上人數已超過申報戶人數，已以申報戶人數計算。";
+    }
+
+    el.deductNote.innerHTML =
+      "一般扣除額採用 <b>" + (r.usingItemized ? "列舉扣除額" : "標準扣除額") + "</b>（" + money(r.general) + " 元）；"
+      + "標準扣除額 " + money(r.standard) + " 元、列舉扣除額 " + money(r.itemized) + " 元，自動取較高者。"
+      + (r.richExcluded ? " <b>幼兒學前／長期照顧／房屋租金支出特別扣除額因適用稅率 20% 以上已排除。</b>" : "");
+
+    var warns = [];
+    if (r.richExcluded){
+      warns.push("適用稅率達 20% 以上，幼兒學前、長期照顧及房屋租金支出特別扣除額不得扣除，已自動排除。");
+    }
+    if (state.year === 116){
+      warns.push("116 年度基本生活費尚未公告，本頁未計入基本生活費差額，估算稅額可能略高。");
+    }
+    if (r.depSalary > 0 && r.depSalCount === 0){
+      warns.push("扶養親屬有薪資收入但人數填 0，已以 1 位有薪資之扶養親屬計算薪資特別扣除額。");
+    }
+    if (r.over70Clamped){
+      warns.push("70 歲以上人數高於申報戶人數，已以申報戶人數計算。");
+    }
+    warns.push("本頁僅試算「應納稅額」，未計入股利及盈餘 28% 分開計稅、基本所得額（最低稅負）、投資抵減、可扣抵稅額與已扣繳稅額；實際應繳（或退）稅額請以國稅局核定為準。");
+    setWarn(el.warnBox, warns);
+    setWarn(el.calcWarn, []);
+
+    el.barTax.textContent = money(r.tax);
+    el.barLv.textContent = "稅率 " + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%");
+    el.barNet.textContent = money(r.net);
+  }
+
+  function setYear(y){
+    state.year = y;
+    var Y = YEARS[y];
+    el.yb115.classList.toggle("on", y === 115);
+    el.yb116.classList.toggle("on", y === 116);
+    el.yearTag.textContent = Y.tag;
+    el.quickHint.textContent = Y.label;
+    el.factYear.textContent = Y.label;
+    el.factPeriod.textContent = Y.filing;
+    render();
+  }
+
+  function setMarried(m){
+    state.married = m;
+    el.mSingle.classList.toggle("on", !m);
+    el.mCouple.classList.toggle("on", m);
+    el.salarySpouse.disabled = !m;
+    el.spouseSalaryField.classList.toggle("disabled", !m);
+    render();
+  }
+
+  function copyResult(){
+    var r = state.last;
+    if (!r) return;
+    var Y = YEARS[state.year];
+    var lines = ["【綜合所得稅試算】" + Y.label];
+    lines.push("");
+    lines.push("所得期間：" + Y.label);
+    lines.push("申報期間：" + Y.filing);
+    lines.push("");
+    lines.push("薪資收入合計：" + money(r.salaryTotal) + " 元");
+    lines.push("利息所得：" + money(r.interest) + " 元");
+    lines.push("其他所得：" + money(r.otherIncome) + " 元");
+    lines.push("綜合所得總額：" + money(r.gross) + " 元");
+    lines.push("免稅額：" + money(r.exemption) + " 元");
+    lines.push("一般扣除額：" + money(r.general) + " 元（" + (r.usingItemized ? "列舉" : "標準") + "）");
+    lines.push("特別扣除額合計：" + money(r.specialTotal) + " 元");
+    lines.push("基本生活費差額：" + money(r.basicDiff) + " 元");
+    lines.push("綜合所得淨額：" + money(r.net) + " 元");
+    lines.push("適用稅率：" + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%"));
+    lines.push("累進差額：" + money(r.deduct) + " 元");
+    lines.push("應納稅額（估算）：" + money(r.tax) + " 元");
+    lines.push("");
+    lines.push("※ 僅供參考，實際以國稅局核定為準。");
+    lines.push("※ 未計入股利 28% 分開計稅、基本所得額（最低稅負）、投資抵減、可扣抵稅額與已扣繳稅額。");
+
+    var text = lines.join("\n");
+    var done = function(btn){
+      btn.textContent = "已複製 ✓";
+      btn.classList.add("done");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){
+        btn.textContent = "複製試算結果";
+        btn.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(btn){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(btn); }
+      catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    var write = function(btn){
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ done(btn); }, function(){ fallback(btn); });
+      } else {
+        fallback(btn);
+      }
+    };
+    write(el.copyBtn);
+    if (el.copyBtn2) write(el.copyBtn2);
+  }
+
+  el.yb115.addEventListener("click", function(){ setYear(115); });
+  el.yb116.addEventListener("click", function(){ setYear(116); });
+  el.mSingle.addEventListener("click", function(){ setMarried(false); });
+  el.mCouple.addEventListener("click", function(){ setMarried(true); });
+  [el.salarySelf, el.salarySpouse, el.salaryDep, el.salaryDepCount, el.interest, el.otherIncome,
+   el.dependents, el.over70, el.itemized, el.saving, el.disabilityCount, el.educationCount,
+   el.preschoolCount, el.longcareCount, el.rent, el.propertyLoss].forEach(function(node){
+    node.addEventListener("input", render);
+  });
+  el.copyBtn.addEventListener("click", function(){ copyResult(); });
+  if (el.copyBtn2) el.copyBtn2.addEventListener("click", function(){ copyResult(); });
+
+  setMarried(false);
+  setYear(115);
+})();
+</script>
+</body>
+</html>
