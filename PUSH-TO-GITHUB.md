@@ -67,6 +67,7 @@ $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token
 # --- 1-2 提交（如果變更還沒 commit）---
 git -C $dir add -A
 git -C $dir -c user.name="elanhuang-sudo" -c user.email="elanhuang@gmail.com" commit -m "說明這次改了什麼"
+# 若沒有變更，commit 會回非 0 並顯示 nothing to commit，可略過這一行直接 push
 
 # --- 1-3 推送 ---
 $env:GIT_TERMINAL_PROMPT = "0"

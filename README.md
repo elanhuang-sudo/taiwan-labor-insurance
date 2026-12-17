@@ -61,7 +61,7 @@ DNS 在 Namecheap → Advanced DNS：
 3. 打開根目錄的 `index.html`，找到 `<!-- 新增工具 -->` 註解下方，
    複製整段 `<a class="tool"> … </a>`，改 `href`、標題、說明、`<span class="path">` 與標籤。
    工具數量會自動更新。
-4. `git add -A` → `git commit -m "新增加班費試算"` → `git push`。
+4. `git add -A` → `git commit -m "新增加班費試算"` → `git push`（本機需用 token 的指令，見 [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md)）。
 
 網址就是 `https://tool.kscpb.com/overtime/`，**DNS 不用再動**。
 
