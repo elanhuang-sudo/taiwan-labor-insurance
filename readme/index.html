@@ -6,9 +6,9 @@
 <title>廣伸稅務記帳士事務所｜LINE 官方帳號使用手冊</title>
 <style>
   :root{
-    --navy:#1B222C; --gold:#AB8C4B; --gold-d:#8A6E33; --bg:#F4F5F7; --card:#fff;
-    --text:#2B323C; --muted:#6B7480; --line:#E3E6EA; --soft:#FAF6EC;
-    --ok:#2E7D5B; --warn:#B26A00; --red:#B3372F;
+    --navy:#0f172a; --gold:#1d4ed8; --gold-d:#1e40af; --bg:#f1f5f9; --card:#fff;
+    --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#eff6ff;
+    --ok:#047857; --warn:#b45309; --red:#b91c1c;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:68px}
@@ -16,13 +16,13 @@
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
     line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
   a{color:var(--gold-d)}
-  header.hero{background:linear-gradient(135deg,#1B222C,#2C3644);color:#fff;text-align:center;padding:44px 20px 38px}
-  header.hero .org{letter-spacing:.2em;color:#D9C48E;font-size:14px}
+  header.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);color:#fff;text-align:center;padding:32px 24px 28px;}
+  header.hero .org{letter-spacing:.2em;color:#93c5fd;font-size:14px}
   header.hero h1{margin:10px 0 8px;font-size:30px;line-height:1.35}
-  header.hero p{margin:0 auto;max-width:560px;color:#D8DDE4;font-size:16px}
-  nav.top{position:sticky;top:0;z-index:20;background:rgba(27,34,44,.96);backdrop-filter:blur(6px);
+  header.hero p{margin:0 auto;max-width:560px;color:#c7d2fe;font-size:16px}
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.96);backdrop-filter:blur(6px);
     text-align:center;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  nav.top a{display:inline-block;color:#E8E4D8;text-decoration:none;padding:14px 14px;font-size:15px}
+  nav.top a{display:inline-block;color:#c7d2fe;text-decoration:none;padding:14px 14px;font-size:15px}
   nav.top a:hover,nav.top a.on{color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
   main{max-width:820px;margin:0 auto;padding:22px 16px 60px}
   section{background:var(--card);border-radius:16px;padding:26px 24px;margin:20px 0;
@@ -42,29 +42,29 @@
   .btn{display:inline-block;background:var(--gold-d);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:.95em;white-space:nowrap}
   .tip,.note,.warn{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
   .tip{background:var(--soft);border-left:4px solid var(--gold)}
-  .note{background:#EEF3F8;border-left:4px solid #5B7FA6}
-  .warn{background:#FFF4E5;border-left:4px solid var(--warn)}
+  .note{background:#eff6ff;border-left:4px solid #1e40af}
+  .warn{background:#fffbeb;border-left:4px solid var(--warn)}
   .tip b:first-child,.note b:first-child,.warn b:first-child{color:var(--navy)}
   table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
   th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-  th{background:#F0F2F5;color:var(--navy);white-space:nowrap}
+  th{background:#f1f5f9;color:var(--navy);white-space:nowrap}
   .tblwrap{overflow-x:auto}
-  code{background:#F0F2F5;border-radius:5px;padding:1px 7px;font-size:.92em;font-family:ui-monospace,Menlo,Consolas,monospace;color:#7A4B00}
-  .chat{background:#E8F0E9;border-radius:14px;padding:12px 16px;margin:10px 0;border:1px solid #CFE0D2;font-size:16px}
+  code{background:#f1f5f9;border-radius:5px;padding:1px 7px;font-size:.92em;font-family:ui-monospace,Menlo,Consolas,monospace;color:#92400e}
+  .chat{background:#ecfdf5;border-radius:14px;padding:12px 16px;margin:10px 0;border:1px solid #bbf7d0;font-size:16px}
   .chat small{display:block;color:var(--muted);margin-bottom:2px}
   /* menu hero image */
-  .menuwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:12px 0;background:#E1E5EA}
+  .menuwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:12px 0;background:#e2e8f0}
   .menuwrap img{display:block;width:100%;height:auto}
   .menuwrap a.hot{position:absolute;width:33.333%;height:50%;display:flex;align-items:flex-end;justify-content:center;
     text-decoration:none;color:transparent;transition:background .15s}
-  .menuwrap a.hot:hover,.menuwrap a.hot:focus{background:rgba(171,140,75,.22);outline:2px solid var(--gold)}
+  .menuwrap a.hot:hover,.menuwrap a.hot:focus{background:rgba(29,78,216,.22);outline:2px solid var(--gold)}
   .menuwrap a.hot::after{content:"看說明 ›";color:#fff;background:var(--gold-d);font-size:13px;border-radius:12px;
     padding:1px 10px;margin-bottom:8px;opacity:0;transition:opacity .15s}
   .menuwrap a.hot:hover::after,.menuwrap a.hot:focus::after{opacity:1}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
   .quick{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;transition:.15s}
-  .quick:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(171,140,75,.18);transform:translateY(-1px)}
+  .quick:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(29,78,216,.18);transform:translateY(-1px)}
   .quick .q{color:var(--muted);font-size:14px}
   .quick .a{font-weight:700;color:var(--navy);font-size:17px}
   .quick .p{color:var(--gold-d);font-size:14px}
@@ -75,10 +75,10 @@
   details[open] summary::after{content:"－"}
   details[open] summary{border-bottom:1px solid var(--line);background:var(--soft);border-radius:10px 10px 0 0}
   details div{padding:10px 16px 14px}
-  .contact{background:linear-gradient(135deg,#1B222C,#2C3644);color:#fff;text-align:center;border:none}
+  .contact{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);color:#fff;text-align:center;border:none}
   .contact h2{color:#fff;justify-content:center}
-  .contact .tel{font-size:30px;font-weight:700;color:#D9C48E;letter-spacing:.04em}
-  .contact a{color:#D9C48E}
+  .contact .tel{font-size:30px;font-weight:700;color:#93c5fd;letter-spacing:.04em}
+  .contact a{color:#93c5fd}
   footer{text-align:center;color:var(--muted);font-size:14px;padding:6px 16px 40px}
   #totop{position:fixed;right:14px;bottom:18px;background:var(--navy);color:#fff;border:none;border-radius:50%;width:44px;height:44px;
     font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
