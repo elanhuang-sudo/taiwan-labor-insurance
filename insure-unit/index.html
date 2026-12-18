@@ -181,7 +181,7 @@
     <div class="q">
       <div class="qt">1. 組織型態</div>
       <div class="opts" data-key="org">
-        <button type="button" class="opt on" data-val="company">公司組織<small>有限公司／股份有限公司</small></button>
+        <button type="button" class="opt" data-val="company">公司組織<small>有限公司／股份有限公司</small></button>
         <button type="button" class="opt" data-val="sole">獨資商業<small>商號／企業社</small></button>
         <button type="button" class="opt" data-val="partners">合夥商業</button>
       </div>
@@ -191,7 +191,7 @@
       <div class="qt">2. 員工人數（不含負責人）</div>
       <div class="opts" data-key="emp">
         <button type="button" class="opt" data-val="0">0 人<small>只有負責人</small></button>
-        <button type="button" class="opt on" data-val="1-4">1–4 人<small>未滿 5 人</small></button>
+        <button type="button" class="opt" data-val="1-4">1–4 人<small>未滿 5 人</small></button>
         <button type="button" class="opt" data-val="5plus">5 人以上</button>
       </div>
     </div>
@@ -199,7 +199,7 @@
     <div class="q">
       <div class="qt">3. 負責人是否已在其他公司任職<small>以受僱者身分投保勞保或健保</small></div>
       <div class="opts" data-key="otherJob">
-        <button type="button" class="opt on" data-val="no">沒有</button>
+        <button type="button" class="opt" data-val="no">沒有</button>
         <button type="button" class="opt" data-val="yes">有</button>
       </div>
     </div>
@@ -207,7 +207,7 @@
     <div class="q">
       <div class="qt">4. 負責人是否實際從事本場工作<small>影響勞保／職災的自願加保資格</small></div>
       <div class="opts" data-key="works">
-        <button type="button" class="opt on" data-val="yes">是</button>
+        <button type="button" class="opt" data-val="yes">是</button>
         <button type="button" class="opt" data-val="no">否</button>
       </div>
     </div>
@@ -521,7 +521,14 @@
 (function(){
   "use strict";
 
-  var state = { org: "company", emp: "1-4", otherJob: "no", works: "yes" };
+  var state = { org: null, emp: null, otherJob: null, works: null };
+  var LABELS = {
+    org: "組織型態",
+    emp: "員工人數",
+    otherJob: "負責人是否在其他公司任職",
+    works: "負責人是否實際從事本場工作"
+  };
+  var ORDER = ["org", "emp", "otherJob", "works"];
 
   var el = {
     verdict: document.getElementById("verdict"),
@@ -679,7 +686,21 @@
     return cards;
   }
 
+  function missingKeys(){
+    return ORDER.filter(function(k){ return !state[k]; });
+  }
+
   function render(){
+    /* 四題都要選，否則不顯示結果（預設都未選） */
+    var miss = missingKeys();
+    if (miss.length){
+      el.verdict.innerHTML = "請先完成上方 4 個選項（尚缺：" +
+        miss.map(function(k){ return LABELS[k]; }).join("、") +
+        "），選完後下方會顯示判斷結果。";
+      el.grid.innerHTML = "";
+      return;
+    }
+
     var cards = compute();
     var e = hasEmp();
 
