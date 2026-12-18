@@ -182,8 +182,8 @@
       <div class="qt">1. 組織型態</div>
       <div class="opts" data-key="org">
         <button type="button" class="opt on" data-val="company">公司組織<small>有限公司／股份有限公司</small></button>
-        <button type="button" class="opt" data-val="sole">獨資行號<small>商號／企業社</small></button>
-        <button type="button" class="opt" data-val="partners">合夥行號</button>
+        <button type="button" class="opt" data-val="sole">獨資商業<small>商號／企業社</small></button>
+        <button type="button" class="opt" data-val="partners">合夥商業</button>
       </div>
     </div>
 
@@ -293,7 +293,7 @@
             <td>自願提繳（最多 6%）</td>
           </tr>
           <tr>
-            <td><b>獨資行號、無員工</b></td>
+            <td><b>獨資商業、無員工</b></td>
             <td>可至職業工會或國保</td>
             <td class="c none">不適用</td>
             <td>無員工不得成立投保單位</td>
@@ -301,7 +301,7 @@
             <td>自願提繳（最多 6%）</td>
           </tr>
           <tr>
-            <td><b>合夥行號</b></td>
+            <td><b>合夥商業</b></td>
             <td>合夥人非勞工；可於工會／國保</td>
             <td class="c none">不適用</td>
             <td>無員工不得成立投保單位</td>
@@ -377,7 +377,7 @@
       <div class="body">
         <p>公司組織（有限公司／股份有限公司）的負責人，若沒有在其他公司以受僱者身分投保，就必須在自己公司成立健保投保單位並投保；
         不能掛在職業工會、區公所，也不能以眷屬身分依附投保（查獲會要求轉出並補繳）。</p>
-        <p>例外：<b>獨資行號</b>負責人若實際從事本業、沒有僱用有酬人員且為職業工會會員，可繼續在職業工會投保。</p>
+        <p>例外：<b>獨資商業</b>負責人若實際從事本業、沒有僱用有酬人員且為職業工會會員，可繼續在職業工會投保。</p>
         <p>若負責人已在其他公司以受僱者身分投保健保，且自己公司沒有員工，可暫緩成立健保投保單位。</p>
       </div>
     </details>
@@ -534,8 +534,8 @@
       if (isCompany()) nhiOwner = ownerHasOtherJob()
         ? "負責人若另有主要工作且在該公司以受僱者身分投保，可在主要工作公司投保；否則應在自己公司投保（負責人不能掛職業工會、區公所或依附眷屬）。"
         : "負責人強制在自己公司投保健保，不能掛職業工會、區公所或依附眷屬。";
-      else if (isSole()) nhiOwner = "獨資行號負責人：若實際從事本業且未僱用有酬人員，可續保職業工會（仍以工會規定為準）；否則以負責人身分投保。";
-      else nhiOwner = "合夥行號：合夥人屬第一類被保險人，以事業單位投保。";
+      else if (isSole()) nhiOwner = "獨資商業負責人：若實際從事本業且未僱用有酬人員，可續保職業工會（仍以工會規定為準）；否則以負責人身分投保。";
+      else nhiOwner = "合夥商業：合夥人屬第一類被保險人，以事業單位投保。";
       nhiBasis = "全民健康保險法；全民健康保險法施行細則第 46 條";
     } else {
       if (isCompany()){
@@ -551,17 +551,17 @@
       } else if (isSole()){
         if (ownerHasOtherJob()){
           nhiBadge = ["可暫緩成立", "badge-owner"];
-          nhiOwner = "負責人已在他公司以受僱者身分投保，且本行號無員工，可暫緩成立。";
+          nhiOwner = "負責人已在他公司以受僱者身分投保，且本商業無員工，可暫緩成立。";
         } else if (ownerWorks()){
           nhiBadge = ["可續保工會", "badge-owner"];
-          nhiOwner = "獨資行號負責人實際從事本業、未僱用有酬人員且為工會會員，可繼續在職業工會投保健保。";
+          nhiOwner = "獨資商業負責人實際從事本業、未僱用有酬人員且為工會會員，可繼續在職業工會投保健保。";
         } else {
           nhiBadge = ["必須成立", "badge-must"];
           nhiOwner = "未實際從事本業者，不得以自營作業身分在工會投保，應以負責人身分辦理投保。";
         }
       } else {
         nhiBadge = ["必須成立", "badge-must"];
-        nhiOwner = "合夥行號負責人／合夥人屬第一類被保險人，以事業單位投保。";
+        nhiOwner = "合夥商業負責人／合夥人屬第一類被保險人，以事業單位投保。";
       }
       nhiEmp = "沒有員工。";
       nhiBasis = "全民健康保險法；施行細則第 46 條";
@@ -601,7 +601,7 @@
     var e = hasEmp();
 
     /* 總結 */
-    var orgName = state.org === "company" ? "公司組織" : (state.org === "sole" ? "獨資行號" : "合夥行號");
+    var orgName = state.org === "company" ? "公司組織" : (state.org === "sole" ? "獨資商業" : "合夥商業");
     var empName = state.emp === "0" ? (isPartners() ? "沒有員工（只有合夥人）" : "沒有員工（只有負責人）") : (state.emp === "1-4" ? "員工 1–4 人（未滿 5 人）" : "員工 5 人以上");
     var summary;
     if (!e){
@@ -611,7 +611,7 @@
         summary = "你的情況是「<strong>" + orgName + "、" + empName + "</strong>」：沒有員工，暫時不需成立勞保、就保、職災、勞退單位；因你已在他公司以受僱者身分投保，<strong>健保投保單位可暫緩成立</strong>。";
       } else if (isSole()){
         summary = ownerWorks()
-          ? "你的情況是「<strong>" + orgName + "、" + empName + "</strong>」：沒有員工，不需成立勞保、就保、職災、勞退單位；<strong>獨資行號負責人</strong>實際從事本業且未僱用有酬人員，<strong>可續保職業工會</strong>（勞保與健保皆是，依工會規定）。"
+          ? "你的情況是「<strong>" + orgName + "、" + empName + "</strong>」：沒有員工，不需成立勞保、就保、職災、勞退單位；<strong>獨資商業負責人</strong>實際從事本業且未僱用有酬人員，<strong>可續保職業工會</strong>（勞保與健保皆是，依工會規定）。"
           : "你的情況是「<strong>" + orgName + "、" + empName + "</strong>」：沒有員工，不需成立勞保、就保、職災、勞退單位；負責人<strong>未實際從事本業</strong>，不得以自營作業身分在工會投保，健保應以負責人身分辦理投保。";
       } else {
         summary = "你的情況是「<strong>" + orgName + "、" + empName + "</strong>」：沒有員工，不需成立勞保、就保、職災、勞退單位；<strong>合夥人</strong>屬第一類被保險人，健保須以事業單位投保。";
