@@ -89,6 +89,18 @@
   .tool .ic.ic7{
     background:linear-gradient(135deg,#ecfdf5,#dcfce7);color:#047857;border-color:#bbf7d0;
   }
+  .tool .ic.ic8{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8;border-color:#c7d2fe;
+  }
+  .tool .ic.ic9{
+    background:linear-gradient(135deg,#ecfeff,#ccfbf1);color:#0e7490;border-color:#99f6e4;
+  }
+  .tool .ic.ic10{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1e40af;border-color:#bfdbfe;
+  }
+  .tool .ic.ic11{
+    background:linear-gradient(135deg,#ecfdf5,#dcfce7);color:#047857;border-color:#bbf7d0;
+  }
   .tool h3{margin:0 0 4px;font-size:17.5px;font-weight:800;letter-spacing:.01em;line-height:1.35}
   .tool .desc{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
   .tool .path{
@@ -137,7 +149,7 @@
   <header class="hero">
     <div class="year-tag">tool.kscpb.com</div>
     <h1>小工具</h1>
-    <p>勞動法規與行政相關的快速試算。資料取自政府公開資料，輸入數字即可得到結果，不需登入、不需安裝。</p>
+    <p>勞動法規與行政相關的快速試算，以及公司設立、增資流程指引。資料取自政府公開資料，不需登入、不需安裝。</p>
   </header>
 
   <div class="sechead">
@@ -305,6 +317,103 @@
 
   </div>
 
+  <div class="sechead">
+    <h2>公司設立與增資流程</h2>
+    <span class="count" id="flowCount">4</span>
+  </div>
+
+  <div class="tools" id="flows">
+
+    <a class="tool" href="newco/">
+      <div class="ic ic8" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V8l8-4 8 4v12"/>
+          <path d="M9 20v-6h6v6"/>
+          <path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div>
+        <h3>有限公司設立流程</h3>
+        <p class="desc">從名稱預查到領取發票正式營業，<span style="color:#1d4ed8;font-weight:700">A–J 十步驟</span>完整指引與應備文件清單，可勾選進度。</p>
+        <span class="path">/newco/</span>
+        <div class="tags">
+          <span class="hot">設立流程</span>
+          <span>10 步驟</span>
+          <span>應備文件</span>
+          <span>可勾選進度</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+    <a class="tool" href="newco-corp/">
+      <div class="ic ic9" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 20h17"/>
+          <path d="M5 20V9l7-4 7 4v11"/>
+          <path d="M9 12v5M12 12v5M15 12v5"/>
+        </svg>
+      </div>
+      <div>
+        <h3>股份有限公司設立流程</h3>
+        <p class="desc">從名稱預查到領取發票正式營業，<span style="color:#0e7490;font-weight:700">A–J 十步驟</span>完整指引與應備文件清單，可勾選進度。</p>
+        <span class="path">/newco-corp/</span>
+        <div class="tags">
+          <span class="hot">設立流程</span>
+          <span>10 步驟</span>
+          <span>應備文件</span>
+          <span>可勾選進度</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+    <a class="tool" href="capinc/">
+      <div class="ic ic10" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4v12"/>
+          <path d="m7.5 8.5 4.5-4.5 4.5 4.5"/>
+          <path d="M4 19h16"/>
+        </svg>
+      </div>
+      <div>
+        <h3>有限公司增資流程</h3>
+        <p class="desc">從確認最新出資金額、股東匯款驗資到變更登記核准，<span style="color:#1e40af;font-weight:700">A–F 六步驟</span>完整指引。</p>
+        <span class="path">/capinc/</span>
+        <div class="tags">
+          <span class="hot">增資流程</span>
+          <span>驗資</span>
+          <span>6 步驟</span>
+          <span>變更登記</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+    <a class="tool" href="capinc-corp/">
+      <div class="ic ic11" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V4"/>
+          <path d="M4 20h16"/>
+          <path d="M8 16v-4M12 16V9M16 16v-7"/>
+        </svg>
+      </div>
+      <div>
+        <h3>股份有限公司增資流程</h3>
+        <p class="desc">從確認最新持股明細、股東匯款驗資到變更登記核准，<span style="color:#047857;font-weight:700">A–F 六步驟</span>完整指引。</p>
+        <span class="path">/capinc-corp/</span>
+        <div class="tags">
+          <span class="hot">增資流程</span>
+          <span>驗資</span>
+          <span>6 步驟</span>
+          <span>變更登記</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+  </div>
+
   <div class="note">
     <h4>使用說明</h4>
     <ul>
@@ -323,6 +432,8 @@
   (function(){
     var n = document.querySelectorAll('#tools .tool').length;
     document.getElementById('toolCount').textContent = n;
+    var fc = document.getElementById('flowCount');
+    if (fc) fc.textContent = document.querySelectorAll('#flows .tool').length;
     document.getElementById('year').textContent = new Date().getFullYear();
   })();
 </script>
