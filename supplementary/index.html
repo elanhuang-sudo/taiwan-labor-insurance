@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>二代健保補充保費試算（單位／個人）｜tool.kscpb.com</title>
-<meta name="description" content="115 年度二代健保補充保費試算。單位：薪資總額與投保金額差額 × 2.11%；個人：獎金、兼職薪資、執行業務、股利、利息五項所得。支援職業工會投保免扣判定。租金另有專頁。" />
+<meta name="description" content="115／116 年度二代健保補充保費試算。單位：薪資總額與投保金額差額 × 2.11%；個人：獎金、兼職薪資、執行業務、股利、利息五項所得。支援職業工會投保免扣判定。租金另有專頁。" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
 <style>
   :root{
@@ -439,7 +439,7 @@
         </thead>
         <tbody>
           <tr><td>全年累計超過投保金額 4 倍部分的獎金</td><td>無</td><td>單次 1,000 萬元</td></tr>
-          <tr><td>兼職薪資所得<span class="tag">注意</span></td><td><b>達基本工資 29,500 元</b><br><span style="font-size:11.5px;color:#64748b">29,500 整即扣</span></td><td>單次 1,000 萬元</td></tr>
+          <tr><td>兼職薪資所得<span class="tag">注意</span></td><td><b>達基本工資 <span class="pt-min">30,900</span> 元</b><br><span style="font-size:11.5px;color:#64748b"><span class="pt-min">30,900</span> 整即扣</span></td><td>單次 1,000 萬元</td></tr>
           <tr><td>執行業務收入</td><td>單次達 20,000 元</td><td>單次 1,000 萬元</td></tr>
           <tr><td>股利所得</td><td>單次達 20,000 元</td><td>單次 1,000 萬元</td></tr>
           <tr><td>利息所得</td><td>單次達 20,000 元</td><td>單次 1,000 萬元</td></tr>
@@ -447,8 +447,8 @@
       </table>
     </div>
     <p class="note">
-      <b>兼職薪資的下限與其他五項不同</b>：不是 20,000 元，而是「達基本工資」（115 年為 29,500 元）。
-      兼職領 25,000 元看起來超過 2 萬，但未達 29,500 元，<b>免扣</b>補充保費。
+      <b>兼職薪資的下限與其他五項不同</b>：不是 20,000 元，而是「達基本工資」（<span class="pt-year">116</span> 年為 <span class="pt-min">30,900</span> 元）。
+      兼職領 25,000 元看起來超過 2 萬，但未達 <span class="pt-min">30,900</span> 元，<b>免扣</b>補充保費。
     </p>
   </section>
 
@@ -473,7 +473,7 @@
       本頁計算以下五項：</p>
       <ul>
         <li>全年累計超過當月投保金額 <b>4 倍</b>部分的獎金</li>
-        <li><b>兼職薪資所得</b>（下限：達基本工資 29,500 元）</li>
+        <li><b>兼職薪資所得</b>（下限：達基本工資 <span class="pt-min">30,900</span> 元）</li>
         <li>執行業務收入（下限 20,000 元）</li>
         <li>股利所得（下限 20,000 元）</li>
         <li>利息所得（下限 20,000 元）</li>
@@ -493,10 +493,10 @@
 
       <h4>四、下限的兩個陷阱</h4>
       <ul>
-        <li><b>兼職薪資用基本工資（29,500），不是 20,000。</b>這是六項中唯一不同的。</li>
-        <li><b>「達」就是含當數字：29,500 元整就要扣，不必到 29,501。</b>
-          健保署 Q&amp;A 原文：「按單次計收，單次給付<b>達</b>基本工資（115 年 1 月 1 日起為 29,500 元）需扣繳」。
-          所以 29,499 免扣、29,500 起扣。</li>
+        <li><b>兼職薪資用基本工資（<span class="pt-min">30,900</span>），不是 20,000。</b>這是六項中唯一不同的。</li>
+        <li><b>「達」就是含當數字：<span class="pt-min">30,900</span> 元整就要扣，不必到 <span class="pt-min1">30,901</span>。</b>
+          健保署 Q&amp;A 原文：「按單次計收，單次給付<b>達</b>基本工資（<span class="pt-year">116</span> 年 1 月 1 日起為 <span class="pt-min">30,900</span> 元）需扣繳」。
+          所以 <span class="pt-minm1">30,899</span> 免扣、<span class="pt-min">30,900</span> 起扣。</li>
         <li><b>達下限時以「全額」計算</b>，不是只算超過的部分。
           例如執行業務收入 25,000 元 → 25,000 × 2.11% = 527 元，不是 (25,000 − 20,000) × 2.11%。</li>
       </ul>
@@ -887,7 +887,7 @@
       warns.push("單次給付超過上限 <b>1,000 萬元</b>，已以上限金額計算。");
     }
     if (state.type === "parttime"){
-      warns.push("兼職薪資的下限是<b>基本工資 29,500 元</b>，不是其他項目的 20,000 元。");
+      warns.push("兼職薪資的下限是<b>基本工資 " + nf.format(BASE_WAGE) + " 元</b>，不是其他項目的 20,000 元。");
     }
     setWarn(warns);
   }
@@ -930,7 +930,10 @@
     el.incomeLabel.textContent = "單次給付金額";
 
     if (!isBonus){
-      rebuildChips(CHIPS[state.type] || []);
+      var list = (state.type === "parttime")
+        ? [20000, BASE_WAGE, 35000, 50000, 80000]
+        : (CHIPS[state.type] || []);
+      rebuildChips(list);
     } else {
       rebuildChips2([100000, 200000, 500000, 1000000], el.bonusChips, el.bonusThis);
     }
@@ -974,6 +977,19 @@
     });
   }
 
+  /* 把頁面內靜態文字（年度、基本工資、±1）換成目前選定年度 */
+  function syncYearText(){
+    var i, q;
+    q = document.querySelectorAll(".pt-min");
+    for (i = 0; i < q.length; i++) q[i].textContent = nf.format(BASE_WAGE);
+    q = document.querySelectorAll(".pt-min1");
+    for (i = 0; i < q.length; i++) q[i].textContent = nf.format(BASE_WAGE + 1);
+    q = document.querySelectorAll(".pt-minm1");
+    for (i = 0; i < q.length; i++) q[i].textContent = nf.format(BASE_WAGE - 1);
+    q = document.querySelectorAll(".pt-year");
+    for (i = 0; i < q.length; i++) q[i].textContent = YEAR;
+  }
+
   /* 切換年度：只有「兼職薪資」的下限（基本工資）會變 */
   function setYear(y){
     YEAR = y;
@@ -987,6 +1003,7 @@
     el.yb115.classList.toggle("on", y === 115);
     el.yb116.classList.toggle("on", y === 116);
     el.yearTag.textContent = y + " 年度 ・ 費率 2.11%";
+    syncYearText();    // 更新頁面內寫死的年度與基本工資金額
     buildTypes();      // 重新繪製類型卡（desc 會顯示新下限）
     syncTypeUI();
     render();
@@ -1008,7 +1025,7 @@
   function copyResult(){
     var r = state.last;
     if (!r) return;
-    var lines = ["【115 年度二代健保補充保費試算】"];
+    var lines = ["【" + YEAR + " 年度二代健保補充保費試算】"];
     if (r.side === "unit"){
       lines.push("計算對象：單位（雇主）");
       lines.push("");
