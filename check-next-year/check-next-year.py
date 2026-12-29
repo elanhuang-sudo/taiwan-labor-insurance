@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-每週檢查政府官方網站是否已公布「明年」的勞健保／扣繳數據。
+每日檢查政府官方網站是否已公布「明年」的勞健保／扣繳數據。
 
 用途：本專案的資料每年要換一次（115 → 116）。
-      每年 11～12 月各部會陸續公告，這支腳本每週檢查一次，
+      每年 11～12 月各部會陸續公告，這支腳本每天檢查一次，
       發現新年度資料就發 Telegram 通知，由人工確認後再更新網頁。
 
 執行：python check-next-year.py            # 正常檢查
@@ -59,21 +59,25 @@ SOURCES = [
         "org": "勞動部勞工保險局",
     },
     {
-        # 去年（115 年度）於 2025-12-11 發布，標題寫「(115.1.1生效)」。
-        # 116 年度必定發布：基本工資調到 30,900，健保投保金額下限須跟著調。
+        # 健保署每年「開新頁」而非改舊頁（116 年度頁是 cp-20789），
+        # 所以要看清單頁（lp-2576）而不是某一年的內容頁。
+        # 清單標題寫「(116.1.1生效)」；內容可能是「草案」，由 draft_check 判斷。
         "key": "nhi-share",
         "name": "健保保險費負擔金額表(三)",
-        "url": "https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html",
+        "url": "https://www.nhi.gov.tw/ch/lp-2576-1.html",
         "org": "衛生福利部中央健康保險署",
-        "expect": "12 月中旬（去年 12/11）",
+        "expect": "116 草案 115-12-16 已上架；正式公告待發布",
+        "draft_check": True,
     },
     {
-        # 去年於 2025-12-12 發布，標題寫「(115.01.01生效)」。
+        # 投保金額分級表歷年清單（np-2569）。
+        # 116 年度正式公告會出現在最上面（標題「(116.01.01生效)」）。
         "key": "nhi-grade",
         "name": "健保投保金額分級表",
-        "url": "https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html",
+        "url": "https://www.nhi.gov.tw/ch/np-2569-1.html",
         "org": "衛生福利部中央健康保險署",
-        "expect": "12 月中旬（去年 12/12）",
+        "expect": "去年 12/12 發布正式公告",
+        "draft_check": True,
     },
     {
         "key": "ntbna-wht",
@@ -244,6 +248,40 @@ def count_year(text, year):
     return total
 
 
+LIST_TITLE_RE = re.compile(
+    r'<a[^>]*href="([^"]+)"[^>]*>\s*'
+    r'<span[^>]*class="[^"]*numb[^"]*"[^>]*>\s*\d+\s*</span>\s*'
+    r'<span[^>]*class="[^"]*title[^"]*"[^>]*>([^<]+)</span>\s*</a>',
+    re.S | re.I,
+)
+
+
+def list_year_links(text, year):
+    """從清單頁取出「標題含指定年度」的連結。回傳 [(href, 標題)]。"""
+    out = []
+    seen = set()
+    for m in LIST_TITLE_RE.finditer(text or ""):
+        href = m.group(1).strip()
+        title = re.sub(r"\s+", " ", m.group(2)).strip()
+        if not re.search(rf"(?<!\d){year}(?:\s*年|\.\s*0?1\.\s*0?1)", title):
+            continue
+        if href in seen:
+            continue
+        seen.add(href)
+        out.append((href, title))
+    return out
+
+
+def page_is_draft(href):
+    """目標頁是否標示「草案」（健保署草案頁的標題／內文會寫草案）。"""
+    url = href if href.startswith("http") else "https://www.nhi.gov.tw" + href
+    code, text = fetch(url)
+    if code is None or not text:
+        return False
+    head = text[:20000]
+    return "草案" in head
+
+
 def tg_token():
     """從 secrets 說明檔解析 DSH bot token"""
     if not os.path.exists(TG_SECRET):
@@ -319,7 +357,7 @@ def selftest():
         "  https://www.bli.gov.tw/0005475.html",
         "  出現 3 處「116 年」字樣",
         "・健保保險費負擔金額表(三)（衛生福利部中央健康保險署）",
-        "  https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html",
+        "  https://www.nhi.gov.tw/ch/lp-2576-1.html",
         "  出現 2 處「116 年」字樣",
         "",
         "→ 確認資料無誤後再更新 tool.kscpb.com，不要直接改。",
@@ -360,10 +398,11 @@ def main():
     if "fail_streak" not in state:
         state["fail_streak"] = {}
 
-    newly = []      # 這次新發現的
+    newly = []      # 這次新發現的（正式）
     still = []      # 之前已通知過、現在還在
     missing = []    # 抓取失敗
     notyet = []     # 還沒有新年度的
+    drafts = []     # 只有草案、尚未正式公告
 
     # 連續失敗計數（存在 state["fail_streak"]）
     if "fail_streak" not in state:
@@ -375,7 +414,7 @@ def main():
             missing.append((s, text))
             streak = state["fail_streak"].get(s["key"], 0) + 1
             state["fail_streak"][s["key"]] = streak
-            print(f"  ?  {s['name']}：抓取失敗（{text}）〔連續 {streak} 週〕")
+            print(f"  ?  {s['name']}：抓取失敗（{text}）〔連續 {streak} 次〕")
             log(f"{now}\t{s['key']}\tFAIL\tstreak={streak}\t{text}")
             continue
         # 成功就歸零
@@ -387,7 +426,7 @@ def main():
             streak = state["fail_streak"].get(s["key"], 0) + 1
             state["fail_streak"][s["key"]] = streak
             missing.append((s, "回傳錯誤頁（HTTP 200 但內容非目標頁）"))
-            print(f"  ?  {s['name']}：回傳錯誤頁〔連續 {streak} 週〕")
+            print(f"  ?  {s['name']}：回傳錯誤頁〔連續 {streak} 次〕")
             log(f"{now}\t{s['key']}\tERRORPAGE\tstreak={streak}")
             continue
 
@@ -395,10 +434,29 @@ def main():
         n_nxt = count_year(text, nxt)
         found = n_nxt > 0
 
-        status = "FOUND" if found else "nothing"
+        # 草案偵測：清單頁找到新年度連結後，逐頁確認內容是否標示「草案」
+        draft_only = False
+        if found and s.get("draft_check"):
+            items = list_year_links(text, nxt)
+            if items:
+                nondraft = 0
+                for href, _title in items:
+                    if not page_is_draft(href):
+                        nondraft += 1
+                        break
+                if nondraft == 0:
+                    draft_only = True
+
+        if found and draft_only:
+            status = "DRAFT"
+        else:
+            status = "FOUND" if found else "nothing"
         log(f"{now}\t{s['key']}\t{status}\tcur={n_cur}\tnext={n_nxt}")
 
-        if found:
+        if found and draft_only:
+            drafts.append(s)
+            print(f"  ◐  {s['name']}：出現 {nxt} 年草案（尚未正式公告）")
+        elif found:
             already = state["notified"].get(s["key"])
             if already and not force:
                 still.append(s)
@@ -422,9 +480,9 @@ def main():
 
     print("-" * 60)
     print(f"新發現 {len(newly)} 項／已通知過 {len(still)} 項／"
-          f"尚無 {len(notyet)} 項／失敗 {len(missing)} 項")
+          f"尚無 {len(notyet)} 項／草案 {len(drafts)} 項／失敗 {len(missing)} 項")
 
-    # 連續失敗 3 週以上的來源（排程可能壞了）
+    # 連續失敗 3 次以上的來源（排程可能壞了）
     chronic = [(s, state["fail_streak"].get(s["key"], 0))
                for s in SOURCES
                if state["fail_streak"].get(s["key"], 0) >= 3]
@@ -457,7 +515,7 @@ def main():
             lines.append("")
             lines.append("⚠️ 以下來源已連續失敗，請檢查：")
             for s, n in chronic:
-                lines.append(f"・{s['name']}（連續 {n} 週）")
+                lines.append(f"・{s['name']}（連續 {n} 次）")
         lines.append("")
         lines.append("→ 確認資料無誤後再更新 tool.kscpb.com，不要直接改。")
         ok = send_tg("\n".join(lines), dry=dry)
@@ -472,7 +530,7 @@ def main():
         else:
             if not dry:
                 save_state(state)   # 仍更新 last_run，但不寫 notified
-            print("\nTG 通知：發送失敗，下週會重試（notified 未寫入）")
+            print("\nTG 通知：發送失敗，下次會重試（notified 未寫入）")
     elif missing and len(missing) == len(SOURCES):
         # 全部失敗時也通知（可能是網路問題或被擋）
         txt = (f"⚠️ 年度資料檢查失敗\n\n所有來源都抓不到：\n" +
@@ -485,9 +543,9 @@ def main():
     elif chronic:
         # 沒有新資料，但有來源連續失敗 → 值得提醒一次
         lines = [f"⚠️ 年度資料檢查異常", ""]
-        lines.append("以下來源已連續多週抓取失敗，排程可能壞了：")
+        lines.append("以下來源已連續多次抓取失敗，排程可能壞了：")
         for s, n in chronic:
-            lines.append(f"・{s['name']}（連續 {n} 週）")
+            lines.append(f"・{s['name']}（連續 {n} 次）")
             lines.append(f"  {s['url']}")
         lines.append("")
         lines.append(f"檢查時間：{now}")
@@ -498,7 +556,7 @@ def main():
     else:
         if not dry:
             save_state(state)
-        print("\n沒有新發現，不發通知（避免每週打擾）")
+        print("\n沒有新發現，不發通知（避免每天打擾）")
 
     return 0
 
