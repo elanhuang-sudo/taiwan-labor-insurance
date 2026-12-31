@@ -177,6 +177,15 @@
     margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #b45309;
     border-radius:12px;padding:13px 16px;font-size:13px;color:#92400e;line-height:1.75;
   }
+  .cyear{
+    margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #1d4ed8;
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#1e3a8a;line-height:1.75;
+  }
+  .cyear b{color:#0f172a}
+  .cyear table{margin-top:8px;font-size:12.5px}
+  .cyear th,.cyear td{text-align:left;white-space:normal;border-bottom:1px solid #bfdbfe;padding:7px 9px;vertical-align:top}
+  .cyear th{background:#dbeafe;color:#1e40af;font-weight:800}
+  .cyear tbody tr:last-child td{border-bottom:0}
   .warn b{color:#92400e}
 
   /* ---------- details ---------- */
@@ -259,7 +268,7 @@
       <button class="yb on" id="yb116" type="button">116</button>
     </div>
     <h1>綜合所得稅申報指南與試算</h1>
-    <p>依財政部公告的免稅額、扣除額與課稅級距試算。可切換 115 年度（2026 年所得）與 116 年度（2027 年所得）；兩年度稅率級距與扣除額相同，差別在基本生活費公告進度。</p>
+    <p>依財政部公告的免稅額、扣除額與課稅級距試算。可切換 115 年度（2026 年所得）與 116 年度（2027 年所得）；兩年度稅率級距與扣除額相同，差別只在基本生活費的公告進度（115 年度已公告、116 年度尚未公告）。</p>
     <nav class="quicknav" aria-label="頁面導覽">
       <a href="#calc">試算</a>
       <a href="#guide">申報指南</a>
@@ -283,6 +292,18 @@
       <b>115 年度所得</b>於 116 年 5 月申報；<b>116 年度所得</b>於 117 年 5 月申報。<br>
       提醒：報稅是申報「<b>上一年度</b>」的所得，不是申報今年度的所得。
     </p>
+    <div class="cyear">
+      <b>跨年度提醒：先分清「所得年度」與「申報年度」</b>
+      <table>
+        <thead><tr><th>公告內容</th><th>所屬年度</th><th>適用申報期間</th></tr></thead>
+        <tbody>
+          <tr><td>基本生活費每人 <b>220,000 元</b>（2026-12-01 公告）</td><td><b>115 年度</b>（2026 年所得）</td><td><b>116 年 5 月</b>申報</td></tr>
+          <tr><td>免稅額、扣除額、課稅級距不調整（2026-12-01 公告）</td><td><b>116 年度</b>（2027 年所得）</td><td><b>117 年 5 月</b>申報</td></tr>
+          <tr><td>基本生活費（尚未公告）</td><td><b>116 年度</b>（2027 年所得）</td><td>117 年 5 月申報，公告後更新</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:8px 0 0"><b>「基本生活費 22 萬」是 115 年度的數字，不是 116 年度。</b>財政部 2026-12-01 同一天公告 115 年度基本生活費與 116 年度免稅額／扣除額，兩者年度不同，不要混在一起看。</p>
+    </div>
   </section>
 
   <!-- 試算器 -->
@@ -489,7 +510,7 @@
       <li>扶養親屬證明：戶口名簿、在學證明、身心障礙證明、無謀生能力證明等。</li>
     </ul>
     <div class="warn">
-      <b>年度提醒：</b>115 年度申報期間為 116 年 5 月（申報 2026 年所得）；申報時請確認試算表與書表標示的是「115 年度」。
+      <b>年度提醒：</b>報稅是申報「上一年度」所得：<b>115 年度</b>（2026 年所得）於 <b>116 年 5 月</b>申報；<b>116 年度</b>（2027 年所得）於 <b>117 年 5 月</b>申報。申報時請確認試算表與書表標示的是你要申報的所得年度（本頁可用上方「年度」切換）。
       財政部稅務入口網的線上試算頁會標示適用年度，使用前請先確認是否已更新至當年度。
     </div>
   </section>
@@ -512,7 +533,7 @@
           <tr><td>幼兒學前特別扣除額（第 1 名／第 2 名起）</td><td>150,000／225,000</td><td>150,000／225,000</td><td>不變</td></tr>
           <tr><td>長期照顧特別扣除額（每人）</td><td>180,000</td><td>180,000</td><td>不變</td></tr>
           <tr><td>房屋租金支出特別扣除額（每戶上限）</td><td>180,000</td><td>180,000</td><td>不變</td></tr>
-          <tr><td>基本生活費（每人）</td><td>220,000</td><td><span class="tag na">尚未公告</span></td><td>依 116 年度公告</td></tr>
+          <tr><td>基本生活費（每人）</td><td>220,000<br><span class="rate">116 年 5 月申報適用</span></td><td><span class="tag na">尚未公告</span><br><span class="rate">117 年 5 月申報</span></td><td>待 116 年度公告</td></tr>
           <tr><td>課稅級距</td><td>5 級（5%～40%）</td><td>與 115 年度相同</td><td>不變</td></tr>
         </tbody>
       </table>
@@ -520,7 +541,7 @@
     <p class="note">
       115 年度金額依財政部 2025-11-27 公告：免稅額由 97,000 調高至 <b>101,000</b>、標準扣除額由 131,000 調高至 <b>136,000</b>（有配偶 272,000）、薪資及身心障礙特別扣除額由 218,000 調高至 <b>227,000</b>、課稅級距同步調整。
       116 年度依財政部 2026-12-01 公告：CPI 累計上漲 1.87% 未達 3% 標準，免稅額、標準扣除額、薪資及身心障礙特別扣除額、課稅級距<b>均不調整</b>，與 115 年度相同。
-      基本生活費 115 年度為 <b>220,000 元</b>（2026-12-01 公告）；116 年度尚未公告，本頁 116 年度試算未計入基本生活費差額。
+      基本生活費 115 年度為 <b>220,000 元</b>（2026-12-01 公告，適用 116 年 5 月申報的 115 年度所得）；<b>116 年度基本生活費尚未公告</b>，本頁 116 年度試算未計入基本生活費差額。<b>不要拿 115 年度的 22 萬元套用到 116 年度。</b>
     </p>
 
     <h3 class="subhead">綜合所得稅速算公式（115、116 年度相同）</h3>
@@ -567,10 +588,10 @@
     <details>
       <summary><span>基本生活費差額怎麼算？為什麼我的稅額會再少一點？</span><span class="arw">▾</span></summary>
       <div class="body">
-        <p>依納稅者權利保護法第 4 條及所得稅法規定，基本生活費總額 ＝ 每人基本生活費 × 申報戶人數。115 年度每人為 <b>220,000 元</b>。</p>
+        <p>依納稅者權利保護法第 4 條及所得稅法規定，基本生活費總額 ＝ 每人基本生活費 × 申報戶人數。<b>115 年度</b>每人為 <b>220,000 元</b>（2026-12-01 公告，適用 116 年 5 月申報）。</p>
         <p>比較基準 ＝ 免稅額 ＋ 一般扣除額（標準或列舉）＋ 儲蓄投資、身心障礙、教育學費、幼兒學前、長期照顧、房屋租金支出特別扣除額。</p>
         <p>若<b>基本生活費總額大於比較基準</b>，差額可再從綜合所得總額中減除。計算時，薪資所得特別扣除額與財產交易損失扣除額不列入比較。</p>
-        <p>本頁已自動計算；116 年度基本生活費尚未公告，故 116 年度未計入此差額。</p>
+        <p>本頁已自動計算；<b>116 年度基本生活費尚未公告</b>（22 萬元是 115 年度的數字），故 116 年度未計入此差額，估算稅額可能略高。</p>
       </div>
     </details>
 
@@ -611,7 +632,7 @@
         <ul>
           <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
           <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" target="_blank" rel="noopener noreferrer">財政部：公告 116 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
-          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度每人基本生活所需費用 22 萬元</a></li>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度每人基本生活所需費用 22 萬元</a>（適用 116 年 5 月申報；116 年度尚未公告）</li>
           <li><a href="https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2" target="_blank" rel="noopener noreferrer">財政部臺北國稅局：適用稅率（累進稅率）</a></li>
           <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=17&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 17 條</a></li>
           <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=71&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 71 條（申報期間）</a></li>
@@ -645,8 +666,9 @@
      116 年度：2026-12-01 公告，CPI 累計上漲 1.87% 未達 3%，
                免稅額／標準扣除額／薪資及身心障礙特別扣除額／
                課稅級距均與 115 年度相同。
-     115 年度基本生活費：2026-12-01 公告 220,000 元；
+     115 年度基本生活費：2026-12-01 公告 220,000 元（適用 116 年 5 月申報）；
      116 年度基本生活費尚未公告，故 116 年度不計入基本生活費差額。
+     ※ 22 萬元是 115 年度的數字，勿套用到 116 年度。
      ========================================================= */
   var YEARS = {
     115: {
@@ -913,7 +935,7 @@
     rows += row("長期照顧特別扣除額", "每人 180,000", money(r.longcareDed), r.richExcluded ? "排富條款排除" : "特別扣除額");
     rows += row("房屋租金支出特別扣除額", "每戶上限 180,000", money(r.rentDed), r.richExcluded ? "排富條款排除" : "特別扣除額");
     rows += row("財產交易損失扣除額", "有財產交易損失時", money(r.propertyLoss), "—");
-    rows += row("基本生活費差額", r.basicLiving ? "每人 " + money(r.basicLiving) + " × " + r.totalPersons + " 人 − 比較基準 " + money(r.compare) : "116 年度尚未公告", money(r.basicDiff), r.basicLiving ? (r.basicDiff > 0 ? "可再減除" : "無差額") : "未計入");
+    rows += row("基本生活費差額", r.basicLiving ? "每人 " + money(r.basicLiving) + " × " + r.totalPersons + " 人 − 比較基準 " + money(r.compare) : Y.label + " 基本生活費尚未公告（22 萬元是 115 年度，不適用）", money(r.basicDiff), r.basicLiving ? (r.basicDiff > 0 ? "可再減除" : "無差額") : "未計入");
 
     rows += row("綜合所得淨額", "總額 − 免稅額 − 一般扣除額 − 特別扣除額 − 基本生活費差額", money(r.net), "計稅基礎");
     rows += row("適用稅率", bracketLabel(r.idx), r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%", "累進稅率");
@@ -938,8 +960,8 @@
     if (r.richExcluded){
       warns.push("適用稅率達 20% 以上，幼兒學前、長期照顧及房屋租金支出特別扣除額不得扣除，已自動排除。");
     }
-    if (state.year === 116){
-      warns.push("116 年度基本生活費尚未公告，本頁未計入基本生活費差額，估算稅額可能略高。");
+    if (!Y.basicLiving){
+      warns.push(Y.label + " 基本生活費尚未公告（22 萬元是 115 年度的，不能套用到 116 年度），本頁未計入基本生活費差額，估算稅額可能略高。");
     }
     if (r.depSalary > 0 && r.depSalCount === 0){
       warns.push("扶養親屬有薪資收入但人數填 0，已以 1 位有薪資之扶養親屬計算薪資特別扣除額。");
@@ -993,7 +1015,7 @@
     lines.push("免稅額：" + money(r.exemption) + " 元");
     lines.push("一般扣除額：" + money(r.general) + " 元（" + (r.usingItemized ? "列舉" : "標準") + "）");
     lines.push("特別扣除額合計：" + money(r.specialTotal) + " 元");
-    lines.push("基本生活費差額：" + money(r.basicDiff) + " 元");
+    lines.push("基本生活費差額：" + money(r.basicDiff) + " 元" + (Y.basicLiving ? "" : "（" + Y.label + "基本生活費尚未公告，未計入）"));
     lines.push("綜合所得淨額：" + money(r.net) + " 元");
     lines.push("適用稅率：" + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "0%"));
     lines.push("累進差額：" + money(r.deduct) + " 元");
