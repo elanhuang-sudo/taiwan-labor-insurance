@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>特休天數＆未休折現試算（116 年度）｜tool.kscpb.com</title>
+<meta name="description" content="依勞動基準法第 38 條試算特休天數：週年制與曆年制（按在職期間比例分攤）。可輸入月薪與未休天數試算未休折現，並列出下一次增加特休的日期。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏖️</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#0e7490;
+    --tax:#b45309; --tax-bg:#fffbeb;
+    --net:#047857; --net-bg:#ecfdf5;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.32),transparent 65%);
+  }
+  .backwrap{margin-bottom:14px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#cbd5e1;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  .year-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;letter-spacing:.01em;position:relative;z-index:2}
+  header.hero p{margin:10px 0 0;color:#cbd5e1;font-size:14.5px;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+  h3.subhead{font-size:13.5px;margin:20px 0 10px;color:var(--ink-2);font-weight:800}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .mode{
+    border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:14px 16px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:.15s;position:relative;
+  }
+  .mode:hover{border-color:#99f6e4;background:#ecfeff}
+  .mode.on{border-color:var(--brand);background:#eff6ff;box-shadow:0 0 0 4px rgba(29,78,216,.10)}
+  .mode .t{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .mode.on .t{color:#1e40af}
+  .mode .d{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+  .mode .badge{
+    position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:800;
+    background:var(--brand);color:#fff;padding:1px 7px;border-radius:999px;opacity:0;transition:.15s;
+  }
+  .mode.on .badge{opacity:1}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{display:grid;gap:8px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .field label small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:2px}
+  .money{min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;
+    padding:6px 14px;background:#f8fafc;transition:.15s}
+  .money:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .money .cur{font-size:16px;color:var(--muted);font-weight:700}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(24px,4.6vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:6px 0;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  input[type=date],select{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8fafc;
+    font-size:15px;font-weight:700;font-family:inherit;color:var(--ink);
+  }
+  input[type=date]:focus,select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-2);font-weight:700;padding:4px 0;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+  .check small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:#99f6e4;background:#ecfeff;color:#0e7490}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+  .note ul{margin:4px 0 0;padding-left:1.2em}
+
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.net{background:linear-gradient(180deg,var(--net-bg),#fff 62%)}
+  .res.net::before{background:var(--net)}
+  .res.cost{background:linear-gradient(180deg,#eef2ff,#fff 62%)}
+  .res.cost::before{background:#1d4ed8}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.net .who h3{color:var(--net)}
+  .res.cost .who h3{color:#1d4ed8}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(30px,5.8vw,42px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.net .amt{color:var(--net)}
+  .res.cost .amt{color:#1d4ed8}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#93c5fd;background:#eff6ff;color:var(--brand)}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .zero{color:#cbd5e1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#b45309;margin-left:6px;vertical-align:1px}
+
+  .warn{
+    margin-top:16px;background:var(--tax-bg);border:1px solid #fde68a;border-left:4px solid var(--tax);
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#92400e;line-height:1.7;
+  }
+  .warn b{color:#92400e}
+
+  details{margin-top:18px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul{margin:0 0 8px;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#6ee7b7}
+  .sticky .it.b .v{color:#93c5fd}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:720px){
+    .results{grid-template-columns:1fr}
+    .modes{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.modes .mode .badge,.btn-print,.btn-copy,.backwrap{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    .mode{display:none}
+    .mode.on{display:block;border-color:#94a3b8}
+    details .body{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <div class="year-tag">116 年度 ・ 勞基法第 38 條</div>
+    <h1>特休天數＆未休折現試算</h1>
+    <p>輸入到職日與基準日，算出週年制或曆年制的特休天數、目前期間與下一次增加日；可選填月薪與未休天數，試算未休折現。</p>
+  </header>
+
+  <section class="card pad" aria-label="特休輸入">
+    <h2 class="sec">步驟 1 ・ 年資與特休制度</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="hire">到職日<small>請填雇主實際起算工作之年月日</small></label>
+        <input id="hire" type="date" />
+      </div>
+      <div class="field">
+        <label for="base">計算基準日<small>預設今天；可改為離職日或年度結束日</small></label>
+        <input id="base" type="date" />
+      </div>
+    </div>
+    <div class="modes" style="margin-top:16px">
+      <button class="mode on" id="sysAnn" type="button">
+        <span class="badge">已選</span>
+        <span class="t">週年制</span>
+        <span class="d">以到職日為週年週期，各年度分別計算天數</span>
+      </button>
+      <button class="mode" id="sysCal" type="button">
+        <span class="badge">已選</span>
+        <span class="t">曆年制</span>
+        <span class="d">每年 1/1～12/31，按各年資期間落在本年度的日數比例分攤</span>
+      </button>
+    </div>
+    <p class="note" id="stateNote">請輸入到職日；未滿 6 個月為 0 天，滿 6 個月起 3 天。</p>
+  </section>
+
+  <section class="card pad" style="margin-top:18px" aria-label="未休折現輸入">
+    <h2 class="sec">步驟 2 ・ 未休折現（選填）</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="monthly">月薪<small>一日工資 = 月薪 ÷ 30</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="monthly" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="unused">未休天數<small>可輸入 0.5 天；只填實際未休且應結清的天數</small></label>
+        <div class="money"><span class="cur">天</span><input id="unused" type="number" inputmode="decimal" min="0" step="0.5" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="res net">
+      <div class="who">
+        <h3>特休天數</h3>
+        <span class="sub" id="daysSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="daysAmt">—<small>天</small></div>
+      <div class="brk" id="daysBrk"></div>
+    </div>
+    <div class="res cost">
+      <div class="who">
+        <h3>未休折現</h3>
+        <span class="sub" id="paySub">尚未輸入月薪</span>
+      </div>
+      <div class="amt" id="payAmt">—<small>元</small></div>
+      <div class="brk" id="payBrk"></div>
+    </div>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn" type="button" disabled>複製試算結果</button>
+    </div>
+    <div class="tbl-wrap" id="annWrap">
+      <table>
+        <thead><tr><th>項目</th><th>內容</th></tr></thead>
+        <tbody id="annBody"></tbody>
+      </table>
+    </div>
+    <div id="calWrap" style="display:none">
+      <p class="note" style="margin-top:0" id="calSummary"></p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>特休期間</th><th>期間</th><th>法定天數</th><th>落在本年度</th><th>貢獻天數</th></tr></thead>
+          <tbody id="calBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+    <p class="note" id="detailNote"></p>
+  </section>
+
+  <details>
+    <summary><span>特休天數表、計算方式、稅務與投保提醒</span><span class="arw">▾</span></summary>
+    <div class="body">
+      <h4>一、法定特休假天數（勞基法第 38 條）</h4>
+      <div class="tbl-wrap" style="margin-bottom:8px">
+        <table>
+          <thead><tr><th>年資</th><th>特休天數</th></tr></thead>
+          <tbody>
+            <tr><td>未滿 6 個月</td><td>0 天</td></tr>
+            <tr><td>6 個月以上未滿 1 年</td><td>3 天</td></tr>
+            <tr><td>1 年以上未滿 2 年</td><td>7 天</td></tr>
+            <tr><td>2 年以上未滿 3 年</td><td>10 天</td></tr>
+            <tr><td>3 年以上未滿 5 年</td><td>14 天（每年度 14 天）</td></tr>
+            <tr><td>5 年以上未滿 10 年</td><td>15 天（每年度 15 天）</td></tr>
+            <tr><td>10 年以上</td><td>每滿 1 年加 1 天，上限 30 天</td></tr>
+            <tr><td>滿 10 年／滿 24 年</td><td>16 天／30 天（其後 30 天）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>「年」以到職週年日計算；「6 個月」以到職日加 6 個月（月底 clamp）計算。年資於基準日是否屆滿，以基準日當日已完成的年資判斷。</p>
+      <h4>二、週年制</h4>
+      <p>以到職日為週期：到職滿 6 個月起 3 天，滿 1 年起 7 天，每年依上表增加。本頁列出目前所屬期間與下一次增加天數的日期。</p>
+      <h4>三、曆年制</h4>
+      <p>以每年 1/1～12/31 為年度，將每一個法定特休期間（包含首次 6 個月的 3 天）與本年度重疊的日數按比例分攤：<code>該期間法定天數 × 該期間落在本年度的日數 ÷ 該期間總日數</code>，加總後每期四捨五入至小數第 2 位。</p>
+      <p>例：2017-07-01 到職，2018 年度：<br>・2018-01-01～2018-06-30 期間（滿 6 個月～未滿 1 年）3 天，全數落在 2018 年 → 3 天<br>・2018-07-01～2019-06-30 期間（滿 1 年～未滿 2 年）7 天，2018 年佔 184/365 → 3.5288 天<br>合計約 6.53 天。</p>
+      <p>曆年制為整年度合計，不是截至基準日已取得的天數；結算不得低於週年制法定天數，實際給假方式仍依事業單位公告（勞基法施行細則第 24 條）。</p>
+      <h4>四、未休折現</h4>
+      <ul>
+        <li>未休折現＝一日工資 × 未休天數；一日工資為最近一個月正常工作時間所得工資 ÷ 30。本頁以輸入的月薪 × 未休天數 ÷ 30，最後無條件進位至整元。</li>
+        <li>年度終結或契約終止時，未休畢的特別休假應折算工資發給；但經勞工同意得遞延至次一年度，次年度終結或契約終止仍未休者才發（勞基法第 38 條第 3、4 項）。</li>
+        <li>本頁的「未休天數」由使用者自行填寫，不會自動把法定天數全部當成未休。</li>
+      </ul>
+      <h4>五、稅務與投保提醒（三者認定不同，不要混為一談）</h4>
+      <ul>
+        <li><b>所得稅</b>：實務上多數見解認為，法定特休未休折現屬於「不休假獎金／假日加班費」，符合財政部 74 年台財稅第 16713 號標準者可免計入薪資所得，且不計入每月 46 小時加班費限額。公司自訂優於法令的特休天數，其未休折現屬一般薪資所得，應稅。實際個案以國稅局認定為準。</li>
+        <li><b>勞保</b>：勞動部函釋認為特休未休工資應計入當月薪資總額，申報月投保薪資；這是投保薪資的認定，與所得稅免稅是兩件事。</li>
+        <li><b>健保</b>：月投保金額與二代健保補充保費的認定與所得稅不同，請依健保署規定；不要因為所得稅免稅就自行認定免扣補充保費。</li>
+        <li>本頁不計算勞保、健保、勞退、二代健保，也不計算所得稅扣繳。</li>
+      </ul>
+      <p>法源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001" target="_blank" rel="noopener noreferrer">勞動基準法</a>（第 38、39 條）、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030002" target="_blank" rel="noopener noreferrer">勞動基準法施行細則</a>（第 24、24-1 條）、<a href="https://www.taipeicpb.org.tw/news/index.php?id=6542" target="_blank" rel="noopener noreferrer">台北國稅局：不休假獎金免計入薪資所得</a>、<a href="https://www.mol.gov.tw/1607/1632/1633/48417/post" target="_blank" rel="noopener noreferrer">勞動部：特休未休工資應計入月投保薪資</a>。</p>
+    </div>
+  </details>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁僅供試算參考，不構成法律或稅務意見。特休天數、給假日與折現，實際以勞動契約、工作規則、勞基法與主管機關認定為準。
+  </footer>
+</div>
+
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k">特休天數</span><span class="v" id="barDays">—</span></div>
+  <div class="lvbox">下次增加<b id="barNext">—</b></div>
+  <div class="it b"><span class="k">未休折現</span><span class="v" id="barPay">—</span></div>
+</div>
+
+<script>
+/* CORE-BEGIN */
+var Core = (function(){
+  "use strict";
+
+  function pad2(n){ return n < 10 ? "0" + n : String(n); }
+
+  // "YYYY-MM-DD" -> UTC 00:00 的 Date；格式錯誤或不存在（例如 2/30）回 null
+  function parseDate(s){
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+
+  function fmtDate(d){
+    if (!(d instanceof Date) || isNaN(d.getTime())) return "";
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+
+  // m 是 1-12
+  function daysInMonth(y, m){
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  // 月底 clamp：1/31 + 1 個月 = 2/28（或閏年 2/29），不會變成 3/3
+  function addMonthsClamped(d, n){
+    var day = d.getUTCDate();
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var nd = Math.min(day, daysInMonth(t.getUTCFullYear(), t.getUTCMonth() + 1));
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), nd));
+  }
+
+  function addYearsClamped(d, n){
+    return addMonthsClamped(d, 12 * n);
+  }
+
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  // a 到 b（b 不含）的整年、整月、剩餘日；b <= a 時回 neg:true
+  // 年月都從原始 a 起算，避免月底 clamp 後再逐月加而少算（例：1/31→7/31 應為 6 個月 0 日）
+  function ymdDiff(a, b){
+    if (b.getTime() <= a.getTime()) return { y: 0, m: 0, d: 0, neg: true };
+    var y = 0, m = 0;
+    while (y < 300 && addMonthsClamped(a, 12 * (y + 1)).getTime() <= b.getTime()) y++;
+    while (m < 12 && addMonthsClamped(a, 12 * y + m + 1).getTime() <= b.getTime()) m++;
+    var cur = addMonthsClamped(a, 12 * y + m);
+    return { y: y, m: m, d: daysBetween(cur, b), neg: false };
+  }
+
+  // 台灣日曆日（UTC+8）；回傳 UTC 00:00 的 Date。now 可注入供測試。
+  function todayTaipei(now){
+    var base = (now === undefined || now === null) ? new Date() : (now instanceof Date ? now : new Date(now));
+    var t = new Date(base.getTime() + 8 * 3600 * 1000);
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()));
+  }
+
+  function toNumber(v){
+    var n = typeof v === "number" ? v : parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function toNonNeg(v){
+    var n = toNumber(v);
+    return n > 0 ? n : 0;
+  }
+
+  function toInt(v){
+    var n = parseInt(v, 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+
+  function round2(n){
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  // 儘量避免 772.5000000001 進位成 773 這類浮點誤差
+  function ceilYuan(n){ return Math.ceil(n - 1e-9); }
+  function floorYuan(n){ return Math.floor(n + 1e-9); }
+  function roundYuan(n){ return Math.round(n + 1e-9); }
+
+  function fmtMoney(n){
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  return {
+    parseDate: parseDate, fmtDate: fmtDate, addDays: addDays,
+    daysInMonth: daysInMonth, addMonthsClamped: addMonthsClamped, addYearsClamped: addYearsClamped,
+    daysBetween: daysBetween, ymdDiff: ymdDiff, todayTaipei: todayTaipei,
+    toNumber: toNumber, toNonNeg: toNonNeg, toInt: toInt,
+    round2: round2, ceilYuan: ceilYuan, floorYuan: floorYuan, roundYuan: roundYuan,
+    fmtMoney: fmtMoney
+  };
+})();
+/* CORE-END */
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* CALC-BEGIN */
+  function leavePeriod(hire, n){
+    var start, end, days;
+    if (n === 0){
+      start = Core.addMonthsClamped(hire, 6);
+      end = Core.addYearsClamped(hire, 1);
+      days = 3;
+    } else {
+      start = Core.addYearsClamped(hire, n);
+      end = Core.addYearsClamped(hire, n + 1);
+      if (n === 1) days = 7;
+      else if (n === 2) days = 10;
+      else if (n === 3 || n === 4) days = 14;
+      else if (n >= 5 && n <= 9) days = 15;
+      else if (n >= 10) days = Math.min(30, 15 + (n - 9));
+      else days = 0;
+    }
+    return { n: n, start: start, end: end, days: days };
+  }
+
+  function anniversaryLeave(hire, base){
+    if (base.getTime() < hire.getTime()) return null;
+    var svc = Core.ymdDiff(hire, base);
+    var y = svc.neg ? 0 : svc.y;
+    var m = svc.neg ? 0 : svc.m;
+    var d = svc.neg ? 0 : svc.d;
+    var months = y * 12 + m;
+
+    if (months < 6){
+      return {
+        type: "anniversary", days: 0, period: null,
+        service: { y: y, m: m, d: d },
+        next: { date: Core.addMonthsClamped(hire, 6), days: 3 }
+      };
+    }
+
+    var n = months < 12 ? 0 : y;
+    var p = leavePeriod(hire, n);
+    var next = null;
+    if (p.days < 30){
+      for (var k = n + 1; k <= n + 40; k++){
+        var pk = leavePeriod(hire, k);
+        if (pk.days > p.days){
+          next = { date: pk.start, days: pk.days };
+          break;
+        }
+      }
+    }
+    return {
+      type: "anniversary", days: p.days, period: p,
+      service: { y: y, m: m, d: d }, next: next
+    };
+  }
+
+  function calendarLeave(hire, year){
+    var yearStart = Core.parseDate(year + "-01-01");
+    var yearEnd = Core.parseDate((year + 1) + "-01-01");
+    var rows = [];
+    var total = 0;
+
+    for (var n = 0; n < 200; n++){
+      var p = leavePeriod(hire, n);
+      if (p.start.getTime() >= yearEnd.getTime()) break;
+      if (p.end.getTime() <= yearStart.getTime()) continue;
+
+      var s = p.start.getTime() < yearStart.getTime() ? yearStart : p.start;
+      var e = p.end.getTime() > yearEnd.getTime() ? yearEnd : p.end;
+      var overlap = Core.daysBetween(s, e);
+      var totalDays = Core.daysBetween(p.start, p.end);
+      var contrib = p.days * overlap / totalDays;
+
+      total += contrib;
+      rows.push({
+        n: n, start: p.start, end: p.end, days: p.days,
+        overlap: overlap, totalDays: totalDays, contrib: contrib
+      });
+    }
+
+    return { type: "calendar", year: year, days: total, rows: rows };
+  }
+
+  function leavePayout(monthly, unused){
+    var m = Core.toNonNeg(monthly);
+    if (!(m > 0)) return null;
+    var days = Core.toNonNeg(unused);
+    var daily = m / 30;
+    return {
+      monthly: m, days: days, daily: daily,
+      amount: Core.ceilYuan(daily * days)
+    };
+  }
+  /* CALC-END */
+
+  var el = {
+    hire: document.getElementById("hire"),
+    base: document.getElementById("base"),
+    sysAnn: document.getElementById("sysAnn"),
+    sysCal: document.getElementById("sysCal"),
+    monthly: document.getElementById("monthly"),
+    unused: document.getElementById("unused"),
+    stateNote: document.getElementById("stateNote"),
+    daysSub: document.getElementById("daysSub"),
+    daysAmt: document.getElementById("daysAmt"),
+    daysBrk: document.getElementById("daysBrk"),
+    paySub: document.getElementById("paySub"),
+    payAmt: document.getElementById("payAmt"),
+    payBrk: document.getElementById("payBrk"),
+    detailHead: document.getElementById("detailHead"),
+    annWrap: document.getElementById("annWrap"),
+    calWrap: document.getElementById("calWrap"),
+    annBody: document.getElementById("annBody"),
+    calBody: document.getElementById("calBody"),
+    calSummary: document.getElementById("calSummary"),
+    detailNote: document.getElementById("detailNote"),
+    warnBox: document.getElementById("warnBox"),
+    copyBtn: document.getElementById("copyBtn"),
+    barDays: document.getElementById("barDays"),
+    barNext: document.getElementById("barNext"),
+    barPay: document.getElementById("barPay")
+  };
+
+  var state = { system: "anniversary", last: null };
+
+  function money(n){ return Number(n).toLocaleString("en-US"); }
+  function num2(n){
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function fmtDays(n){
+    if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function svcText(svc){
+    return svc.y + " 年 " + svc.m + " 個月 " + svc.d + " 日";
+  }
+  function periodLabel(n){
+    if (n === 0) return "滿 6 個月～未滿 1 年";
+    return "滿 " + n + " 年～未滿 " + (n + 1) + " 年";
+  }
+  function rangeText(p){
+    return Core.fmtDate(p.start) + " ～ " + Core.fmtDate(Core.addDays(p.end, -1));
+  }
+
+  function emptyDays(msg){
+    el.daysSub.textContent = "尚未輸入";
+    el.daysAmt.innerHTML = "—<small>天</small>";
+    el.daysBrk.innerHTML = "";
+    el.detailHead.textContent = "尚未輸入";
+    el.annWrap.style.display = "none";
+    el.calWrap.style.display = "none";
+    el.annBody.innerHTML = "";
+    el.calBody.innerHTML = "";
+    el.calSummary.textContent = "";
+    el.detailNote.textContent = msg || "請輸入到職日與基準日，即可顯示特休天數。";
+  }
+
+  function render(){
+    var hire = Core.parseDate(el.hire.value);
+    var base = Core.parseDate(el.base.value);
+    var monthly = Core.toNonNeg(el.monthly.value);
+    var unused = Core.toNonNeg(el.unused.value);
+    var sys = state.system;
+
+    var ent = null;
+    var errMsg = "";
+    if (!hire){
+      errMsg = "請輸入到職日（需早於或等於基準日）。";
+    } else if (!base){
+      errMsg = "請輸入計算基準日。";
+    } else if (base.getTime() < hire.getTime()){
+      errMsg = "到職日不得晚於計算基準日，請確認日期。";
+    } else {
+      ent = sys === "anniversary" ? anniversaryLeave(hire, base) : calendarLeave(hire, base.getUTCFullYear());
+    }
+
+    var pay = leavePayout(monthly, unused);
+    state.last = { hire: hire, base: base, sys: sys, ent: ent, pay: pay, monthly: monthly, unused: unused };
+
+    var warns = [];
+
+    if (!ent){
+      emptyDays(errMsg);
+    } else if (sys === "anniversary"){
+      var svc = ent.service;
+      el.daysSub.textContent = "週年制 ・ 年資 " + svc.y + " 年 " + svc.m + " 個月";
+      el.daysAmt.innerHTML = fmtDays(ent.days) + "<small>天</small>";
+      el.daysBrk.innerHTML =
+          "<div><span>年資</span><span>" + svcText(svc) + "</span></div>"
+        + "<div><span>目前特休期間</span><span>" + (ent.period ? rangeText(ent.period) : "尚未滿 6 個月") + "</span></div>"
+        + "<div><span>下一次增加</span><span>" + (ent.next ? Core.fmtDate(ent.next.date) + "（" + ent.next.days + " 天）" : (ent.period && ent.period.days >= 30 ? "已達 30 天上限" : "—")) + "</span></div>";
+
+      el.annWrap.style.display = "";
+      el.calWrap.style.display = "none";
+      el.annBody.innerHTML =
+          "<tr><td>到職日</td><td>" + Core.fmtDate(hire) + "</td></tr>"
+        + "<tr><td>計算基準日</td><td>" + Core.fmtDate(base) + "</td></tr>"
+        + "<tr><td>年資</td><td>" + svcText(svc) + "</td></tr>"
+        + "<tr><td>目前特休期間</td><td>" + (ent.period ? rangeText(ent.period) : "尚未滿 6 個月，0 天") + "</td></tr>"
+        + "<tr><td>目前特休天數</td><td>" + fmtDays(ent.days) + " 天</td></tr>"
+        + "<tr><td>下一次增加</td><td>" + (ent.next ? Core.fmtDate(ent.next.date) + "（" + ent.next.days + " 天）" : (ent.period && ent.period.days >= 30 ? "已達 30 天上限" : "—")) + "</td></tr>";
+      el.detailHead.textContent = "週年制 ・ 基準日 " + Core.fmtDate(base);
+      el.detailNote.textContent = ent.period
+        ? "目前期間 " + rangeText(ent.period) + "，依法定天數 " + ent.days + " 天。週年制以到職日為週年週期。"
+        : "到職尚未滿 6 個月，特休 0 天；滿 6 個月起 3 天。";
+      if (!ent.period && svc.y * 12 + svc.m < 6){
+        warns.push("到職未滿 6 個月，特休 0 天；滿 6 個月起 3 天。");
+      }
+      if (ent.period && ent.period.days >= 30) warns.push("已達勞基法第 38 條 30 天上限，其後每年度仍為 30 天。");
+      el.barNext.textContent = ent.next ? Core.fmtDate(ent.next.date) : (ent.days >= 30 ? "已達上限" : "—");
+    } else {
+      var yr = ent.year;
+      el.daysSub.textContent = "曆年制 ・ " + yr + " 年度整年度";
+      el.daysAmt.innerHTML = fmtDays(ent.days) + "<small>天</small>";
+      el.daysBrk.innerHTML =
+          "<div><span>到職日</span><span>" + Core.fmtDate(hire) + "</span></div>"
+        + "<div><span>計算基準日</span><span>" + Core.fmtDate(base) + "</span></div>"
+        + "<div><span>" + yr + " 年度合計</span><span>" + fmtDays(ent.days) + " 天</span></div>"
+        + "<div><span>計算方式</span><span>各期間按日數比例分攤</span></div>";
+
+      el.calWrap.style.display = "";
+      el.annWrap.style.display = "none";
+      el.calSummary.innerHTML = "到職日 " + Core.fmtDate(hire) + "、基準日 " + Core.fmtDate(base) + "；" + yr + " 年度整年度特休 <b>" + fmtDays(ent.days) + " 天</b>（依各法定特休期間落在本年度的日數比例分攤）。";
+      if (ent.rows.length){
+        var rowsHtml = "";
+        ent.rows.forEach(function(r){
+          rowsHtml += "<tr>"
+            + "<td>" + periodLabel(r.n) + "</td>"
+            + "<td>" + rangeText(r) + "</td>"
+            + "<td>" + r.days + " 天</td>"
+            + "<td>" + r.overlap + " / " + r.totalDays + "</td>"
+            + "<td>" + num2(r.contrib) + "</td>"
+            + "</tr>";
+        });
+        el.calBody.innerHTML = rowsHtml;
+      } else {
+        el.calBody.innerHTML = '<tr><td colspan="5">本年度尚無特休（未滿 6 個月或尚未進入特休期間）</td></tr>';
+      }
+      el.detailHead.textContent = "曆年制 ・ " + yr + " 年度";
+      el.detailNote.innerHTML = "曆年制為<b>整年度合計</b>，不是截至基準日已取得的天數；結算不得低於勞基法第 38 條按年資應給最低日數。各期貢獻以該期間總日數為分母，四捨五入至小數第 2 位。";
+      warns.push("曆年制為整年度合計，不是截至基準日已取得的天數；結算不得低於週年制法定天數。");
+      el.barNext.textContent = "年度制";
+    }
+
+    // 未休折現
+    if (!pay){
+      el.paySub.textContent = "尚未輸入月薪";
+      el.payAmt.innerHTML = "—<small>元</small>";
+      el.payBrk.innerHTML = "";
+    } else {
+      el.paySub.textContent = "月薪 " + money(pay.monthly) + " 元 ÷ 30 × 未休 " + fmtDays(pay.days) + " 天";
+      el.payAmt.innerHTML = money(pay.amount) + "<small>元</small>";
+      el.payBrk.innerHTML =
+          "<div><span>一日工資</span><span>" + num2(pay.daily) + "</span></div>"
+        + "<div><span>未休天數</span><span>" + fmtDays(pay.days) + "</span></div>"
+        + "<div><span>進位前</span><span>" + num2(pay.daily * pay.days) + "</span></div>"
+        + "<div><span>無條件進位後</span><span>" + money(pay.amount) + "</span></div>";
+    }
+
+    if (ent && pay && unused > ent.days && unused > 0){
+      warns.push("未休 " + fmtDays(unused) + " 天高於目前／年度特休 " + fmtDays(ent.days) + " 天，請確認是否包含前年度遞延、優於法令的天數，或輸入有誤。");
+    }
+
+    if (warns.length){
+      el.warnBox.innerHTML = warns.map(function(w){ return "・" + w; }).join("<br>");
+      el.warnBox.style.display = "";
+    } else {
+      el.warnBox.style.display = "none";
+    }
+
+    el.stateNote.textContent = ent
+      ? "已計算特休天數；修改到職日、基準日或制度會即時重算。未休折現與特休天數可分開看。"
+      : (errMsg || "請輸入到職日與基準日，即可顯示特休天數。");
+
+    el.barDays.textContent = ent ? fmtDays(ent.days) : "—";
+    if (sys === "anniversary" && ent){
+      // barNext 已在上面設定
+    } else if (sys === "calendar" && ent){
+      el.barNext.textContent = "年度制";
+    } else {
+      el.barNext.textContent = "—";
+    }
+    el.barPay.textContent = pay ? money(pay.amount) : "—";
+
+    el.copyBtn.disabled = !(ent || pay);
+  }
+
+  function setSystem(s){
+    state.system = s;
+    el.sysAnn.classList.toggle("on", s === "anniversary");
+    el.sysCal.classList.toggle("on", s === "calendar");
+    render();
+  }
+
+  function copyResult(){
+    var L = state.last;
+    if (!L) return;
+    var lines = [];
+    lines.push("【特休天數＆未休折現試算（116 年度）】");
+    lines.push("制度：" + (L.sys === "anniversary" ? "週年制" : "曆年制"));
+    lines.push("到職日：" + (L.hire ? Core.fmtDate(L.hire) : "—"));
+    lines.push("計算基準日：" + (L.base ? Core.fmtDate(L.base) : "—"));
+    if (L.ent){
+      if (L.sys === "anniversary"){
+        lines.push("年資：" + svcText(L.ent.service));
+        if (L.ent.period){
+          lines.push("目前特休期間：" + rangeText(L.ent.period) + "（" + L.ent.days + " 天）");
+        }
+        lines.push("特休天數：" + fmtDays(L.ent.days) + " 天");
+        if (L.ent.next) lines.push("下一次增加：" + Core.fmtDate(L.ent.next.date) + "（" + L.ent.next.days + " 天）");
+      } else {
+        lines.push("特休年度：" + L.ent.year + " 年（整年度）");
+        lines.push("特休天數：" + fmtDays(L.ent.days) + " 天（按各期間日數比例分攤）");
+        L.ent.rows.forEach(function(r){
+          lines.push("  - " + periodLabel(r.n) + "：" + r.days + " 天 × " + r.overlap + "/" + r.totalDays + " = " + num2(r.contrib));
+        });
+      }
+    } else {
+      lines.push("特休天數：未計算（到職日／基準日未填或日期有誤）");
+    }
+    lines.push("");
+    if (L.pay){
+      lines.push("月薪：" + money(L.pay.monthly) + " 元");
+      lines.push("一日工資：" + num2(L.pay.daily) + " 元");
+      lines.push("未休天數：" + fmtDays(L.pay.days) + " 天");
+      lines.push("未休折現（無條件進位）：" + money(L.pay.amount) + " 元");
+    } else {
+      lines.push("未休折現：未計算（月薪未填）");
+    }
+    lines.push("");
+    lines.push("※ 未休折現的稅務與投保認定不同：法定特休折現實務上多數見解可免所得稅，但勞保投保薪資應計入；健保另依健保署規定。");
+    lines.push("※ 僅供試算參考，實際以勞動契約、勞基法與主管機關認定為準。");
+
+    var text = lines.join("\n");
+    var done = function(){
+      var b = el.copyBtn;
+      b.textContent = "已複製 ✓";
+      b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){
+        b.textContent = "複製試算結果";
+        b.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  el.sysAnn.addEventListener("click", function(){ setSystem("anniversary"); });
+  el.sysCal.addEventListener("click", function(){ setSystem("calendar"); });
+  [el.hire, el.base, el.monthly, el.unused].forEach(function(node){
+    node.addEventListener("input", render);
+  });
+  el.copyBtn.addEventListener("click", copyResult);
+
+  // 基準日預設今天（Asia/Taipei）
+  el.base.value = Core.fmtDate(Core.todayTaipei());
+  setSystem("anniversary");
+  render();
+})();
+</script>
+</body>
+</html>

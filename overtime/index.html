@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>加班費＆休假出勤工資試算（116 年度）｜tool.kscpb.com</title>
+<meta name="description" content="依勞動基準法第 24、39、40 條試算平日加班、休息日、國定假日／特休、例假出勤工資。含每日 12 小時上限、每月 46 小時免稅額度檢查，月薪制與時薪制皆可算。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#0e7490;
+    --tax:#b45309; --tax-bg:#fffbeb;
+    --net:#047857; --net-bg:#ecfdf5;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.32),transparent 65%);
+  }
+  .backwrap{margin-bottom:14px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#cbd5e1;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  .year-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;letter-spacing:.01em;position:relative;z-index:2}
+  header.hero p{margin:10px 0 0;color:#cbd5e1;font-size:14.5px;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+  h3.subhead{font-size:13.5px;margin:20px 0 10px;color:var(--ink-2);font-weight:800}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .mode{
+    border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:14px 16px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:.15s;position:relative;
+  }
+  .mode:hover{border-color:#99f6e4;background:#ecfeff}
+  .mode.on{border-color:var(--brand);background:#eff6ff;box-shadow:0 0 0 4px rgba(29,78,216,.10)}
+  .mode .t{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .mode.on .t{color:#1e40af}
+  .mode .d{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+  .mode .badge{
+    position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:800;
+    background:var(--brand);color:#fff;padding:1px 7px;border-radius:999px;opacity:0;transition:.15s;
+  }
+  .mode.on .badge{opacity:1}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{display:grid;gap:8px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .field label small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:2px}
+  .money{min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;
+    padding:6px 14px;background:#f8fafc;transition:.15s}
+  .money:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .money .cur{font-size:16px;color:var(--muted);font-weight:700}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(24px,4.6vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:6px 0;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  input[type=date],select{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8fafc;
+    font-size:15px;font-weight:700;font-family:inherit;color:var(--ink);
+  }
+  input[type=date]:focus,select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-2);font-weight:700;padding:4px 0;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+  .check small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:#99f6e4;background:#ecfeff;color:#0e7490}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+  .note ul{margin:4px 0 0;padding-left:1.2em}
+
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.net{background:linear-gradient(180deg,var(--net-bg),#fff 62%)}
+  .res.net::before{background:var(--net)}
+  .res.cost{background:linear-gradient(180deg,#eef2ff,#fff 62%)}
+  .res.cost::before{background:#1d4ed8}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.net .who h3{color:var(--net)}
+  .res.cost .who h3{color:#1d4ed8}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(30px,5.8vw,42px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.net .amt{color:var(--net)}
+  .res.cost .amt{color:#1d4ed8}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#93c5fd;background:#eff6ff;color:var(--brand)}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .zero{color:#cbd5e1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#b45309;margin-left:6px;vertical-align:1px}
+
+  .warn{
+    margin-top:16px;background:var(--tax-bg);border:1px solid #fde68a;border-left:4px solid var(--tax);
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#92400e;line-height:1.7;
+  }
+  .warn b{color:#92400e}
+
+  details{margin-top:18px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul{margin:0 0 8px;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#6ee7b7}
+  .sticky .it.b .v{color:#93c5fd}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:720px){
+    .results{grid-template-columns:1fr}
+    .modes{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.modes .mode .badge,.btn-print,.btn-copy,.backwrap{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    .mode{display:none}
+    .mode.on{display:block;border-color:#94a3b8}
+    details .body{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <div class="year-tag">116 年度 ・ 最低工資月薪 30,900／時薪 205 元</div>
+    <h1>加班費＆休假出勤工資試算</h1>
+    <p>選計薪方式與出勤類型，輸入時數，算出平日、休息日、國定假日／特休、例假出勤的加班費；同時檢查每日 12 小時與每月 46 小時免稅額度。</p>
+  </header>
+
+  <section class="card pad" aria-label="加班費輸入">
+    <h2 class="sec">步驟 1 ・ 計薪方式</h2>
+    <div class="modes">
+      <button class="mode on" id="mMonthly" type="button">
+        <span class="badge">已選</span>
+        <span class="t">月薪制</span>
+        <span class="d">每小時工資 = 月薪 ÷ 240；一日工資 = 月薪 ÷ 30</span>
+      </button>
+      <button class="mode" id="mHourly" type="button">
+        <span class="badge">已選</span>
+        <span class="t">時薪制</span>
+        <span class="d">以約定時薪計算；假日出勤按實際時數加倍，不套 8 小時一日工資</span>
+      </button>
+    </div>
+
+    <div class="grid2">
+      <div class="field" id="monthlyField">
+        <label for="monthly">月薪<small>加班費以月薪 ÷ 240 換算每小時工資</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="monthly" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field" id="hourlyField" style="display:none">
+        <label for="hourly">約定時薪<small>116 年最低時薪 205 元</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="hourly" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:24px">步驟 2 ・ 出勤類型</h2>
+    <div class="modes">
+      <button class="mode on" id="tWeekday" type="button">
+        <span class="badge">已選</span>
+        <span class="t">平日加班</span>
+        <span class="d">勞基法第 24 條第 1 項：前 2 小時 4/3、再 2 小時 5/3</span>
+      </button>
+      <button class="mode" id="tRest" type="button">
+        <span class="badge">已選</span>
+        <span class="t">休息日出勤</span>
+        <span class="d">勞基法第 24 條第 2 項：前 2 小時 4/3、3～8 小時 5/3、超過 8 小時 8/3</span>
+      </button>
+      <button class="mode" id="tHoliday" type="button">
+        <span class="badge">已選</span>
+        <span class="t">國定假日／特休出勤</span>
+        <span class="d">勞基法第 39 條：月薪制 8 小時內加發 1 日工資；時薪制按時數 2 倍</span>
+      </button>
+      <button class="mode" id="tRegular" type="button">
+        <span class="badge">已選</span>
+        <span class="t">例假出勤（天災事變突發事件）</span>
+        <span class="d">勞基法第 40 條：加倍發給，事後補假 1 日並於 24 小時內報備</span>
+      </button>
+    </div>
+
+    <h2 class="sec" style="margin-top:24px">步驟 3 ・ 時數</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="hours">本次加班／出勤時數<small>可輸入 0.5 小時；平日正常工時 8 小時＋加班最多 4 小時</small></label>
+        <div class="money"><span class="cur">小時</span><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="prior">本月已計入 46 小時額度的時數<small>只填平日／休息日加班，及假日超過 8 小時的部分；不要填國定假日／例假／特休 8 小時以內</small></label>
+        <div class="money"><span class="cur">小時</span><input id="prior" type="number" inputmode="decimal" min="0" step="0.5" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+    <div class="chips" id="hourChips"></div>
+    <p class="note" id="stateNote">請輸入計薪金額與時數，即可顯示加班費與 46 小時額度。</p>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="res net">
+      <div class="who">
+        <h3>本次加班費</h3>
+        <span class="sub" id="amountSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="amountAmt">—<small>元</small></div>
+      <div class="brk" id="amountBrk"></div>
+    </div>
+    <div class="res cost">
+      <div class="who">
+        <h3>本月計入 46 小時額度</h3>
+        <span class="sub" id="countSub">—</span>
+      </div>
+      <div class="amt" id="countAmt">—<small>小時</small></div>
+      <div class="brk" id="countBrk"></div>
+    </div>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn" type="button" disabled>複製試算結果</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>時段</th>
+            <th>時數</th>
+            <th>倍率</th>
+            <th>小計（元）</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+    <p class="note" id="ruleNote" style="display:none"></p>
+  </section>
+
+  <details>
+    <summary><span>計算方式、法源與注意事項</span><span class="arw">▾</span></summary>
+    <div class="body">
+      <h4>一、平日加班（勞基法第 24 條第 1 項）</h4>
+      <ul>
+        <li>延長工作時間在 2 小時以內：平日每小時工資額 × 4/3 × 時數。</li>
+        <li>再延長工作時間在 2 小時以內：平日每小時工資額 × 5/3 × 時數。</li>
+        <li>平日正常工時 8 小時＋加班以 4 小時為限，每日合計不得超過 12 小時（勞基法第 32 條）。超過 4 小時本頁仍按 5/3 計算，但會警告。</li>
+      </ul>
+      <h4>二、休息日出勤（勞基法第 24 條第 2 項）</h4>
+      <ul>
+        <li>前 2 小時：4/3；第 3～8 小時：5/3；超過 8 小時：8/3。</li>
+        <li>休息日出勤時數計入每月 46 小時延長工作時數及免稅額度。</li>
+      </ul>
+      <h4>三、國定假日／特休出勤（勞基法第 39 條）</h4>
+      <ul>
+        <li>月薪制：8 小時以內（未滿 8 小時也一樣）加發 1 日工資；超過 8 小時部分，第 9～10 小時 4/3、第 11～12 小時 5/3。</li>
+        <li>時薪制：8 小時以內按約定時薪 × 出勤時數 × 2；超過 8 小時部分比照 4/3、5/3。時薪制不套用「1 日工資」。</li>
+        <li>國定假日或特休出勤，前 8 小時的加班時數 <b>不計入</b>每月 46 小時免稅額度；超過 8 小時的部分才計入。</li>
+      </ul>
+      <h4>四、例假出勤（勞基法第 40 條）</h4>
+      <ul>
+        <li>只有天災、事變或突發事件可以使勞工於例假出勤，工資加倍發給。</li>
+        <li>事後須給予勞工補假 1 日，並於事後 24 小時內詳述理由報請當地主管機關核備。</li>
+      </ul>
+      <h4>五、每月 46 小時免稅額度</h4>
+      <ul>
+        <li>平日與休息日加班在每月 46 小時內，依勞基法標準計算的加班費免納所得稅（財政部 74 年台財稅第 16713 號）。</li>
+        <li>國定假日、例假日、特別休假日出勤的時數不計入 46 小時；但假日超過 8 小時的部分仍要計入。本頁依此規則計算「本次計入」時數。</li>
+        <li>經工會或勞資會議同意，每月延長工時上限可放寬到 54 小時（每 3 個月 138 小時）；免稅額度仍以 46 小時為原則，本頁不自動套用 54 小時。</li>
+        <li>本頁只提供時數與稅務提示，不拆分免稅／應稅金額；實際仍以國稅局認定為準。</li>
+      </ul>
+      <h4>六、金額進位與其他</h4>
+      <ul>
+        <li>各段小計不先進位，最後總額無條件進位至整元（<code>Math.ceil</code>）；法規對進位無統一明文，本頁採對勞工較有利的進位。</li>
+        <li>「月薪 ÷ 240」是實務常用的平日每小時工資換算（正常工時 8 小時 × 30 日）。若勞動契約或工作規則另有約定，應從其約定。</li>
+        <li>固定按月發給、不問有無加班的「加班費」可能是津貼，屬應稅薪資，不可套用本頁免稅額度。</li>
+        <li>本頁不計算補休、特休未休折現、津貼、提繳勞退或二代健保。</li>
+      </ul>
+      <p>法源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001" target="_blank" rel="noopener noreferrer">勞動基準法</a>（第 24、30、32、39、40 條）、<a href="https://calcr2.mol.gov.tw/Index" target="_blank" rel="noopener noreferrer">勞動部加班費試算系統</a>、<a href="https://www.mol.gov.tw/1607/28162/28166/28180/81521/81533/" target="_blank" rel="noopener noreferrer">勞動部國定假日工資說明</a>、<a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL005371" target="_blank" rel="noopener noreferrer">財政部 74 年台財稅第 16713 號</a>。</p>
+    </div>
+  </details>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁僅供試算參考，不構成法律或稅務意見。實際加班費、免稅時數與申報方式，請依勞動契約、工作規則、勞基法與主管機關認定為準。
+  </footer>
+</div>
+
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k">本次加班費</span><span class="v" id="barAmount">—</span></div>
+  <div class="lvbox">累計<b id="barCount">—</b></div>
+  <div class="it b"><span class="k">剩餘額度</span><span class="v" id="barLeft">—</span></div>
+</div>
+
+<script>
+/* CORE-BEGIN */
+var Core = (function(){
+  "use strict";
+
+  function pad2(n){ return n < 10 ? "0" + n : String(n); }
+
+  // "YYYY-MM-DD" -> UTC 00:00 的 Date；格式錯誤或不存在（例如 2/30）回 null
+  function parseDate(s){
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+
+  function fmtDate(d){
+    if (!(d instanceof Date) || isNaN(d.getTime())) return "";
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+
+  // m 是 1-12
+  function daysInMonth(y, m){
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  // 月底 clamp：1/31 + 1 個月 = 2/28（或閏年 2/29），不會變成 3/3
+  function addMonthsClamped(d, n){
+    var day = d.getUTCDate();
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var nd = Math.min(day, daysInMonth(t.getUTCFullYear(), t.getUTCMonth() + 1));
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), nd));
+  }
+
+  function addYearsClamped(d, n){
+    return addMonthsClamped(d, 12 * n);
+  }
+
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  // a 到 b（b 不含）的整年、整月、剩餘日；b <= a 時回 neg:true
+  // 年月都從原始 a 起算，避免月底 clamp 後再逐月加而少算（例：1/31→7/31 應為 6 個月 0 日）
+  function ymdDiff(a, b){
+    if (b.getTime() <= a.getTime()) return { y: 0, m: 0, d: 0, neg: true };
+    var y = 0, m = 0;
+    while (y < 300 && addMonthsClamped(a, 12 * (y + 1)).getTime() <= b.getTime()) y++;
+    while (m < 12 && addMonthsClamped(a, 12 * y + m + 1).getTime() <= b.getTime()) m++;
+    var cur = addMonthsClamped(a, 12 * y + m);
+    return { y: y, m: m, d: daysBetween(cur, b), neg: false };
+  }
+
+  // 台灣日曆日（UTC+8）；回傳 UTC 00:00 的 Date。now 可注入供測試。
+  function todayTaipei(now){
+    var base = (now === undefined || now === null) ? new Date() : (now instanceof Date ? now : new Date(now));
+    var t = new Date(base.getTime() + 8 * 3600 * 1000);
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()));
+  }
+
+  function toNumber(v){
+    var n = typeof v === "number" ? v : parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function toNonNeg(v){
+    var n = toNumber(v);
+    return n > 0 ? n : 0;
+  }
+
+  function toInt(v){
+    var n = parseInt(v, 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+
+  function round2(n){
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  // 儘量避免 772.5000000001 進位成 773 這類浮點誤差
+  function ceilYuan(n){ return Math.ceil(n - 1e-9); }
+  function floorYuan(n){ return Math.floor(n + 1e-9); }
+  function roundYuan(n){ return Math.round(n + 1e-9); }
+
+  function fmtMoney(n){
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  return {
+    parseDate: parseDate, fmtDate: fmtDate, addDays: addDays,
+    daysInMonth: daysInMonth, addMonthsClamped: addMonthsClamped, addYearsClamped: addYearsClamped,
+    daysBetween: daysBetween, ymdDiff: ymdDiff, todayTaipei: todayTaipei,
+    toNumber: toNumber, toNonNeg: toNonNeg, toInt: toInt,
+    round2: round2, ceilYuan: ceilYuan, floorYuan: floorYuan, roundYuan: roundYuan,
+    fmtMoney: fmtMoney
+  };
+})();
+/* CORE-END */
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* CALC-BEGIN */
+  var OT_MIN_MONTHLY = 30900;
+  var OT_MIN_HOURLY = 205;
+  var OT_WEEKLY_LIMIT = 46;
+
+  function calcOvertime(inp){
+    var payType = inp.payType === "hourly" ? "hourly" : "monthly";
+    var type = inp.type;
+    if (["weekday", "rest", "holiday", "regular"].indexOf(type) < 0) type = "weekday";
+    var monthly = Core.toNonNeg(inp.monthly);
+    var hourly = Core.toNonNeg(inp.hourly);
+    var hours = Core.toNonNeg(inp.hours);
+    var prior = Core.toNonNeg(inp.prior);
+
+    var rate = payType === "monthly" ? monthly / 240 : hourly;
+    var daily = payType === "monthly" ? monthly / 30 : hourly * 8;
+
+    if (!(rate > 0)) return { ok: false, reason: "wage" };
+    if (!(hours > 0)) return { ok: false, reason: "hours" };
+
+    var segs = [];
+    var warnings = [];
+    var raw = 0;
+    var counted = 0;
+
+    function add(label, h, unit, rateText){
+      if (!(h > 0)) return;
+      var amt = h * unit;
+      raw += amt;
+      segs.push({ label: label, hours: h, unitRate: unit, amount: amt, rateText: rateText });
+    }
+
+    if (type === "weekday"){
+      add("前 2 小時", Math.min(hours, 2), rate * 4 / 3, "4/3");
+      add("第 3～4 小時", Math.min(Math.max(hours - 2, 0), 2), rate * 5 / 3, "5/3");
+      add("超過 4 小時", Math.max(hours - 4, 0), rate * 5 / 3, "5/3");
+      counted = hours;
+      if (hours > 4) warnings.push("平日正常工時 8 小時＋加班 " + fmtHours(hours - 4) + " 小時，超過 4 小時上限，已達每日 12 小時上限（勞基法第 32 條）。");
+    } else if (type === "rest"){
+      add("前 2 小時", Math.min(hours, 2), rate * 4 / 3, "4/3");
+      add("第 3～8 小時", Math.min(Math.max(hours - 2, 0), 6), rate * 5 / 3, "5/3");
+      add("超過 8 小時", Math.max(hours - 8, 0), rate * 8 / 3, "8/3");
+      counted = hours;
+      if (hours > 12) warnings.push("休息日出勤 " + fmtHours(hours) + " 小時，超過每日 12 小時上限（勞基法第 32 條）。");
+    } else {
+      var isRegular = type === "regular";
+      var head = Math.min(hours, 8);
+      if (payType === "monthly"){
+        raw += daily;
+        segs.push({ label: "8 小時以內加發 1 日工資", hours: head, unitRate: 0, amount: daily, rateText: "1 日" });
+      } else {
+        add("8 小時以內（2 倍）", head, rate * 2, "2 倍");
+      }
+      add("第 9～10 小時", Math.min(Math.max(hours - 8, 0), 2), rate * 4 / 3, "4/3");
+      add("第 11～12 小時", Math.min(Math.max(hours - 10, 0), 2), rate * 5 / 3, "5/3");
+      add("超過 12 小時", Math.max(hours - 12, 0), rate * 5 / 3, "5/3");
+      counted = Math.max(hours - 8, 0);
+      if (hours > 12) warnings.push((isRegular ? "例假" : "國定假日／特休") + "出勤 " + fmtHours(hours) + " 小時，超過每日 12 小時上限（勞基法第 32 條）。");
+    }
+
+    var totalCounted = prior + counted;
+    var over = Math.max(0, totalCounted - OT_WEEKLY_LIMIT);
+    if (over > 0){
+      warnings.push("每月計入 46 小時額度的時數合計 " + fmtHours(totalCounted) + " 小時，超過 " + fmtHours(over) + " 小時。超過部分的加班費須併入薪資所得課稅；本頁未拆分應稅金額。");
+    }
+    if (type === "regular"){
+      warnings.push("例假出勤僅限天災、事變或突發事件；事後須補假 1 日，並於事後 24 小時內詳述理由報請當地主管機關核備（勞基法第 40 條）。");
+    }
+    if (payType === "monthly" && monthly < OT_MIN_MONTHLY){
+      warnings.push("月薪低於 116 年最低工資 30,900 元，請確認是否符合法令。");
+    }
+    if (payType === "hourly" && hourly < OT_MIN_HOURLY){
+      warnings.push("時薪低於 116 年最低時薪 205 元，請確認是否符合法令。");
+    }
+
+    return {
+      ok: true, payType: payType, type: type,
+      monthly: monthly, hourly: hourly,
+      rate: rate, daily: daily,
+      hours: hours, prior: prior,
+      segments: segs, raw: raw, amount: Core.ceilYuan(raw),
+      counted: counted, totalCounted: totalCounted, over: over,
+      remaining: Math.max(0, OT_WEEKLY_LIMIT - totalCounted),
+      warnings: warnings
+    };
+  }
+
+  function fmtHours(n){
+    var r = Math.round((n + Number.EPSILON) * 100) / 100;
+    return String(r);
+  }
+  /* CALC-END */
+
+  var el = {
+    mMonthly: document.getElementById("mMonthly"),
+    mHourly: document.getElementById("mHourly"),
+    monthlyField: document.getElementById("monthlyField"),
+    hourlyField: document.getElementById("hourlyField"),
+    monthly: document.getElementById("monthly"),
+    hourly: document.getElementById("hourly"),
+    tWeekday: document.getElementById("tWeekday"),
+    tRest: document.getElementById("tRest"),
+    tHoliday: document.getElementById("tHoliday"),
+    tRegular: document.getElementById("tRegular"),
+    hours: document.getElementById("hours"),
+    prior: document.getElementById("prior"),
+    hourChips: document.getElementById("hourChips"),
+    stateNote: document.getElementById("stateNote"),
+    amountSub: document.getElementById("amountSub"),
+    amountAmt: document.getElementById("amountAmt"),
+    amountBrk: document.getElementById("amountBrk"),
+    countSub: document.getElementById("countSub"),
+    countAmt: document.getElementById("countAmt"),
+    countBrk: document.getElementById("countBrk"),
+    detailHead: document.getElementById("detailHead"),
+    detailBody: document.getElementById("detailBody"),
+    warnBox: document.getElementById("warnBox"),
+    ruleNote: document.getElementById("ruleNote"),
+    copyBtn: document.getElementById("copyBtn"),
+    barAmount: document.getElementById("barAmount"),
+    barCount: document.getElementById("barCount"),
+    barLeft: document.getElementById("barLeft")
+  };
+
+  var state = { payType: "monthly", type: "weekday", last: null };
+  var TYPE_NAME = { weekday: "平日加班", rest: "休息日出勤", holiday: "國定假日／特休出勤", regular: "例假出勤（天災事變突發事件）" };
+
+  function money(n){ return Number(n).toLocaleString("en-US"); }
+  function num2(n){
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showEmpty(reason){
+    state.last = null;
+    el.amountAmt.innerHTML = "—<small>元</small>";
+    el.countAmt.innerHTML = "—<small>小時</small>";
+    el.amountBrk.innerHTML = "";
+    el.countBrk.innerHTML = "";
+    el.amountSub.textContent = "尚未輸入";
+    el.countSub.textContent = "—";
+    el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入</span></td><td>—</td><td>—</td><td>—</td></tr>';
+    el.detailHead.textContent = "尚未輸入";
+    el.warnBox.style.display = "none";
+    el.ruleNote.style.display = "none";
+    el.barAmount.textContent = "—";
+    el.barCount.textContent = "—";
+    el.barLeft.textContent = "—";
+    el.copyBtn.disabled = true;
+    el.stateNote.textContent = reason === "hours"
+      ? "請輸入本次加班／出勤時數（大於 0），即可顯示加班費。"
+      : "請輸入月薪或時薪（大於 0），即可顯示加班費。";
+    Array.prototype.forEach.call(el.hourChips.children, function(b){ b.classList.remove("on"); });
+  }
+
+  function render(){
+    var payType = state.payType;
+    var r = calcOvertime({
+      payType: payType,
+      type: state.type,
+      monthly: el.monthly.value,
+      hourly: el.hourly.value,
+      hours: el.hours.value,
+      prior: el.prior.value
+    });
+    if (!r.ok){ showEmpty(r.reason); return; }
+    state.last = r;
+
+    el.amountSub.textContent = TYPE_NAME[r.type] + " ・ " + fmtHours(r.hours) + " 小時";
+    el.amountAmt.innerHTML = money(r.amount) + "<small>元</small>";
+    el.amountBrk.innerHTML =
+        "<div><span>平日每小時工資額</span><span>" + num2(r.rate) + "</span></div>"
+      + "<div><span>一日工資</span><span>" + num2(r.daily) + "</span></div>"
+      + "<div><span>各段小計合計（未進位）</span><span>" + num2(r.raw) + "</span></div>"
+      + "<div><span>無條件進位後</span><span>" + money(r.amount) + "</span></div>";
+
+    el.countSub.textContent = r.over > 0 ? "已超過 46 小時" : "免稅額度內";
+    el.countAmt.innerHTML = fmtHours(r.totalCounted) + "<small>小時</small>";
+    el.countBrk.innerHTML =
+        "<div><span>本次計入</span><span>" + fmtHours(r.counted) + "</span></div>"
+      + "<div><span>本月先前已計入</span><span>" + fmtHours(r.prior) + "</span></div>"
+      + "<div><span>剩餘額度</span><span>" + fmtHours(r.remaining) + "</span></div>"
+      + "<div><span>超過 46 小時</span><span>" + fmtHours(r.over) + "</span></div>";
+
+    var rows = "";
+    r.segments.forEach(function(s){
+      rows += "<tr>"
+        + "<td>" + esc(s.label) + "</td>"
+        + "<td>" + fmtHours(s.hours) + "</td>"
+        + "<td>" + esc(s.rateText) + "</td>"
+        + "<td>" + num2(s.amount) + "</td>"
+        + "</tr>";
+    });
+    rows += '<tr class="total"><td>本次加班費（無條件進位）</td><td>' + fmtHours(r.hours) + '</td><td>—</td><td>' + money(r.amount) + "</td></tr>";
+    el.detailBody.innerHTML = rows;
+    el.detailHead.textContent = TYPE_NAME[r.type] + " ・ " + (r.type === "regular" || r.type === "holiday" ? "8 小時內 1 日／2 倍" : "依段別倍率");
+
+    if (r.warnings.length){
+      el.warnBox.innerHTML = r.warnings.map(function(w){ return "・" + w; }).join("<br>");
+      el.warnBox.style.display = "";
+    } else {
+      el.warnBox.style.display = "none";
+    }
+    el.ruleNote.innerHTML = "金額最後才無條件進位至整元；各段小計不先進位。國定假日／例假／特休前 8 小時不計入 46 小時額度。經工會或勞資會議同意者，每月延長工時上限可能為 54 小時，本頁未自動套用。";
+    el.ruleNote.style.display = "";
+    el.stateNote.textContent = "已依所選類型計算；修改任何欄位會即時重算。";
+
+    el.barAmount.textContent = money(r.amount);
+    el.barCount.textContent = fmtHours(r.totalCounted) + "／46";
+    el.barLeft.textContent = fmtHours(r.remaining);
+
+    el.copyBtn.disabled = false;
+
+    Array.prototype.forEach.call(el.hourChips.children, function(b){
+      b.classList.toggle("on", parseFloat(b.dataset.v) === Math.round(r.hours * 100) / 100);
+    });
+  }
+
+  function setPayType(p){
+    state.payType = p;
+    el.mMonthly.classList.toggle("on", p === "monthly");
+    el.mHourly.classList.toggle("on", p === "hourly");
+    el.monthlyField.style.display = p === "monthly" ? "" : "none";
+    el.hourlyField.style.display = p === "hourly" ? "" : "none";
+    render();
+  }
+
+  function setType(t){
+    state.type = t;
+    [["tWeekday", "weekday"], ["tRest", "rest"], ["tHoliday", "holiday"], ["tRegular", "regular"]].forEach(function(pair){
+      el[pair[0]].classList.toggle("on", pair[1] === t);
+    });
+    render();
+  }
+
+  function buildChips(){
+    [1, 2, 3, 4, 8, 10, 12].forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.v = String(v);
+      b.textContent = v + " 小時";
+      b.addEventListener("click", function(){
+        el.hours.value = v;
+        render();
+      });
+      el.hourChips.appendChild(b);
+    });
+  }
+
+  function copyResult(){
+    var r = state.last;
+    if (!r) return;
+    var lines = [];
+    lines.push("【加班費試算（116 年度）】");
+    lines.push("計薪方式：" + (r.payType === "monthly" ? "月薪制（月薪 " + money(r.monthly) + " 元）" : "時薪制（時薪 " + money(r.hourly) + " 元）"));
+    lines.push("出勤類型：" + TYPE_NAME[r.type]);
+    lines.push("本次時數：" + fmtHours(r.hours) + " 小時");
+    lines.push("平日每小時工資額：" + num2(r.rate) + " 元；一日工資：" + num2(r.daily) + " 元");
+    lines.push("");
+    lines.push("本次加班費（進位後）：" + money(r.amount) + " 元");
+    lines.push("本月已計入 46 小時：" + fmtHours(r.prior) + " 小時；本次計入：" + fmtHours(r.counted) + " 小時；累計：" + fmtHours(r.totalCounted) + " 小時；超過：" + fmtHours(r.over) + " 小時");
+    lines.push("剩餘 46 小時額度：" + fmtHours(r.remaining) + " 小時");
+    if (r.warnings.length){
+      lines.push("");
+      r.warnings.forEach(function(w){ lines.push("※ " + w); });
+    }
+    lines.push("");
+    lines.push("※ 僅供試算參考，實際以勞動契約、勞基法與主管機關認定為準。");
+
+    var text = lines.join("\n");
+    var done = function(){
+      var b = el.copyBtn;
+      b.textContent = "已複製 ✓";
+      b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){
+        b.textContent = "複製試算結果";
+        b.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  el.mMonthly.addEventListener("click", function(){ setPayType("monthly"); });
+  el.mHourly.addEventListener("click", function(){ setPayType("hourly"); });
+  el.tWeekday.addEventListener("click", function(){ setType("weekday"); });
+  el.tRest.addEventListener("click", function(){ setType("rest"); });
+  el.tHoliday.addEventListener("click", function(){ setType("holiday"); });
+  el.tRegular.addEventListener("click", function(){ setType("regular"); });
+  [el.monthly, el.hourly, el.hours, el.prior].forEach(function(node){
+    node.addEventListener("input", render);
+  });
+  el.copyBtn.addEventListener("click", copyResult);
+
+  buildChips();
+  setPayType("monthly");
+  setType("weekday");
+  render();
+})();
+</script>
+</body>
+</html>

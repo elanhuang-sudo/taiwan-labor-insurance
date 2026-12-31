@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>資遣費＆預告工資＆謀職假試算（勞退新制）｜tool.kscpb.com</title>
+<meta name="description" content="依勞工退休金條例第 12 條與勞動基準法第 16 條試算勞退新制資遣費、預告工資、資遣通報期限、發放期限與謀職假。含 115／116 年度退職所得定額免稅提醒。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#0e7490;
+    --tax:#b45309; --tax-bg:#fffbeb;
+    --net:#047857; --net-bg:#ecfdf5;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.32),transparent 65%);
+  }
+  .backwrap{margin-bottom:14px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#cbd5e1;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  .year-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;letter-spacing:.01em;position:relative;z-index:2}
+  header.hero p{margin:10px 0 0;color:#cbd5e1;font-size:14.5px;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+  h3.subhead{font-size:13.5px;margin:20px 0 10px;color:var(--ink-2);font-weight:800}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .mode{
+    border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:14px 16px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:.15s;position:relative;
+  }
+  .mode:hover{border-color:#99f6e4;background:#ecfeff}
+  .mode.on{border-color:var(--brand);background:#eff6ff;box-shadow:0 0 0 4px rgba(29,78,216,.10)}
+  .mode .t{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .mode.on .t{color:#1e40af}
+  .mode .d{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+  .mode .badge{
+    position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:800;
+    background:var(--brand);color:#fff;padding:1px 7px;border-radius:999px;opacity:0;transition:.15s;
+  }
+  .mode.on .badge{opacity:1}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{display:grid;gap:8px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .field label small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:2px}
+  .money{min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;
+    padding:6px 14px;background:#f8fafc;transition:.15s}
+  .money:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .money .cur{font-size:16px;color:var(--muted);font-weight:700}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(24px,4.6vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:6px 0;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  input[type=date],select{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8fafc;
+    font-size:15px;font-weight:700;font-family:inherit;color:var(--ink);
+  }
+  input[type=date]:focus,select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-2);font-weight:700;padding:4px 0;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+  .check small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:#99f6e4;background:#ecfeff;color:#0e7490}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+  .note ul{margin:4px 0 0;padding-left:1.2em}
+
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.net{background:linear-gradient(180deg,var(--net-bg),#fff 62%)}
+  .res.net::before{background:var(--net)}
+  .res.cost{background:linear-gradient(180deg,#eef2ff,#fff 62%)}
+  .res.cost::before{background:#1d4ed8}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.net .who h3{color:var(--net)}
+  .res.cost .who h3{color:#1d4ed8}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(30px,5.8vw,42px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.net .amt{color:var(--net)}
+  .res.cost .amt{color:#1d4ed8}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#93c5fd;background:#eff6ff;color:var(--brand)}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .zero{color:#cbd5e1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#b45309;margin-left:6px;vertical-align:1px}
+
+  .warn{
+    margin-top:16px;background:var(--tax-bg);border:1px solid #fde68a;border-left:4px solid var(--tax);
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#92400e;line-height:1.7;
+  }
+  .warn b{color:#92400e}
+
+  details{margin-top:18px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul{margin:0 0 8px;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#6ee7b7}
+  .sticky .it.b .v{color:#93c5fd}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:720px){
+    .results{grid-template-columns:1fr}
+    .modes{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.modes .mode .badge,.btn-print,.btn-copy,.backwrap{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    .mode{display:none}
+    .mode.on{display:block;border-color:#94a3b8}
+    details .body{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <div class="year-tag">116 年度 ・ 勞退新制 ・ 資遣費最高 6 個月</div>
+    <h1>資遣費＆預告工資＆謀職假試算</h1>
+    <p>輸入到職日、離職日與平均工資，依勞退新制計算資遣費，並算出法定預告天數、預告工資、資遣通報與發放期限。本頁只做新制年資。</p>
+  </header>
+
+  <section class="card pad" aria-label="資遣費輸入">
+    <h2 class="sec">步驟 1 ・ 到職與離職</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="hire">到職日<small>受僱日</small></label>
+        <input id="hire" type="date" />
+      </div>
+      <div class="field">
+        <label for="leave">離職日（契約終止日）<small>最後在職日；年資含到職日與離職日</small></label>
+        <input id="leave" type="date" />
+      </div>
+    </div>
+    <p class="note">本頁僅適用於<b>勞退新制</b>年資（2005-07-01 後）。有舊制年資、新舊制併計、或到職日在 94/7/1 前保留舊制者，不能用本頁，請改用勞動部資遣費試算表或另行計算。</p>
+
+    <h2 class="sec" style="margin-top:24px">步驟 2 ・ 工資與預告</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="avgWage">平均工資（月平均）<small>前 6 個月工資總額 ÷ 6；含本薪、津貼、加班費等經常性給與，不含三節／年終等非經常性給與</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="avgWage" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="lastNormalWage">最近一個月正常工作時間工資（選填）<small>用於預告工資擇優：平均工資 ÷ 30 與此項 ÷ 30 取較高者</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="lastNormalWage" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="field">
+        <label for="actualNoticeDays">實際預告天數<small>0＝未預告；不足法定天數時發給不足天數的預告工資</small></label>
+        <div class="money"><span class="cur">天</span><input id="actualNoticeDays" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field" style="justify-content:end">
+        <label class="check" for="disaster">
+          <input type="checkbox" id="disaster" />
+          <span>本次資遣係因天災、事變或不可抗力<small>勾選者，資遣通報期限為離職日起 3 日內</small></span>
+        </label>
+      </div>
+    </div>
+    <p class="note" id="stateNote">請輸入到職日、離職日與平均工資，即可顯示資遣費與預告工資。</p>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="res net">
+      <div class="who">
+        <h3>資遣費（勞退新制）</h3>
+        <span class="sub" id="severanceSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="severanceAmt">—<small>元</small></div>
+      <div class="brk" id="severanceBrk"></div>
+    </div>
+    <div class="res cost">
+      <div class="who">
+        <h3>預告工資</h3>
+        <span class="sub" id="noticeSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="noticeAmt">—<small>元</small></div>
+      <div class="brk" id="noticeBrk"></div>
+    </div>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <h2 class="sec">合規期限與提醒</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>日期／天數</th><th>說明</th></tr></thead>
+        <tbody id="deadlineBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="deadlineNote"></p>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn" type="button" disabled>複製試算結果</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>內容</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+    <p class="note" id="detailNote"></p>
+  </section>
+
+  <details>
+    <summary><span>計算方式、法源、退職所得與注意事項</span><span class="arw">▾</span></summary>
+    <div class="body">
+      <h4>一、資遣費（勞工退休金條例第 12 條）</h4>
+      <ul>
+        <li>每滿 1 年發給 1/2 個月平均工資，未滿 1 年按比例計給；最高以 6 個月平均工資為限（滿 12 年達上限）。</li>
+        <li>未滿 1 年的畸零年資，依實際工作年資按月、日換算：換算年資＝年數 ＋（月數 ＋ 日數 ÷ 30）÷ 12；基數＝換算年資 × 0.5。</li>
+        <li>基數以分數計算（例：3 年 6 個月 15 天 → 1/2 × {3 + [(6 + 15/30) ÷ 12]} = 1 又 37/48）。</li>
+        <li>本頁年資計算<b>包含到職日與離職日（首尾）</b>；離職日＝勞動契約終止日（最後在職日）。</li>
+        <li>金額最後無條件進位至整元。</li>
+      </ul>
+      <h4>二、預告期間（勞動基準法第 16 條）</h4>
+      <ul>
+        <li>工作 3 個月以上未滿 1 年：10 日前預告。</li>
+        <li>工作 1 年以上未滿 3 年：20 日前預告。</li>
+        <li>工作 3 年以上：30 日前預告。</li>
+        <li>預告工資：未依法足額預告者，應發給不足天數的工資。一日工資以「最近一個月正常工作時間所得工資 ÷ 30」計算，低於平均工資者以平均工資計；本頁取兩者較高者。</li>
+      </ul>
+      <h4>三、謀職假（勞動基準法第 16 條第 2 項）</h4>
+      <p>雇主依第 16 條預告終止契約時，勞工於預告期間每星期得請 2 日有薪謀職假。未預告而改發預告工資者，無預告期間；本頁不自動計算謀職假總日數。</p>
+      <h4>四、資遣通報與發放期限</h4>
+      <ul>
+        <li>資遣通報（就業服務法第 33 條）：原則於員工離職前 10 日通報當地主管機關及公立就業服務機構。</li>
+        <li>例外：資遣係因天災、事變或其他不可抗力，或員工到職未滿 10 日者，自離職日起 3 日內通報。</li>
+        <li>資遣費發放：終止勞動契約後 30 日內（勞工退休金條例第 12 條第 2 項）。</li>
+        <li>非自願離職證明：供員工請領失業給付等使用。</li>
+        <li>大量解僱：符合大量解僱勞工保護法第 2 條情形者，另應於符合情形之日起 60 日前將解僱計畫書通知主管機關並公告；本頁未判斷員工人數。</li>
+      </ul>
+      <h4>五、退職所得定額免稅（115／116 年度）</h4>
+      <ul>
+        <li>一次領取總額在 <b>206,000 元 × 退職服務年資</b>以下：所得額 0（免稅）。</li>
+        <li>超過 206,000 × 年資、未達 414,000 × 年資部分：半數為所得額。</li>
+        <li>超過 414,000 × 年資部分：全數為所得額。</li>
+        <li>以上為財政部 115／116 年度公告之退職所得定額免稅；本頁不計算所得稅、扣繳或二代健保。</li>
+        <li><b>預告工資</b>屬薪資所得（不是退職所得）；特休未休折現另有免稅規定，不要把它加入資遣費的免稅額度。</li>
+      </ul>
+      <h4>六、本頁不處理</h4>
+      <ul>
+        <li>舊制資遣費、新舊制併計、94/7/1 前保留舊制年資。</li>
+        <li>平均工資的實際計算（天災、事變、普通傷病假等不列入平均工資期間）。</li>
+        <li>勞工依勞基法第 14 條終止、合意終止、定期契約期滿、退休等不同法律關係。</li>
+        <li>罰鍰、勞健保投保調整、預告期間之勞健保。</li>
+      </ul>
+      <p>法源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001" target="_blank" rel="noopener noreferrer">勞動基準法</a>（第 2、16、17 條）、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030022" target="_blank" rel="noopener noreferrer">勞工退休金條例</a>（第 12 條）、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001" target="_blank" rel="noopener noreferrer">就業服務法</a>（第 33 條）、<a href="https://www.mol.gov.tw/topic/3078/25331/25621/" target="_blank" rel="noopener noreferrer">勞動部新制資遣費</a>、<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032222/ch04/type3/gov30/num6/Eg.pdf" target="_blank" rel="noopener noreferrer">行政院公報：116 年度退職所得定額免稅</a>。</p>
+    </div>
+  </details>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁僅供試算參考，不構成法律或稅務意見。實際資遣費、預告期間、通報與稅務，請依勞動契約、勞基法與主管機關認定為準。
+  </footer>
+</div>
+
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k">資遣費</span><span class="v" id="barSeverance">—</span></div>
+  <div class="lvbox">年資<b id="barService">—</b></div>
+  <div class="it b"><span class="k">資遣通報截止</span><span class="v" id="barReport">—</span></div>
+</div>
+
+<script>
+/* CORE-BEGIN */
+var Core = (function(){
+  "use strict";
+
+  function pad2(n){ return n < 10 ? "0" + n : String(n); }
+
+  // "YYYY-MM-DD" -> UTC 00:00 的 Date；格式錯誤或不存在（例如 2/30）回 null
+  function parseDate(s){
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+
+  function fmtDate(d){
+    if (!(d instanceof Date) || isNaN(d.getTime())) return "";
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+
+  // m 是 1-12
+  function daysInMonth(y, m){
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  // 月底 clamp：1/31 + 1 個月 = 2/28（或閏年 2/29），不會變成 3/3
+  function addMonthsClamped(d, n){
+    var day = d.getUTCDate();
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var nd = Math.min(day, daysInMonth(t.getUTCFullYear(), t.getUTCMonth() + 1));
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), nd));
+  }
+
+  function addYearsClamped(d, n){
+    return addMonthsClamped(d, 12 * n);
+  }
+
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  // a 到 b（b 不含）的整年、整月、剩餘日；b <= a 時回 neg:true
+  // 年月都從原始 a 起算，避免月底 clamp 後再逐月加而少算（例：1/31→7/31 應為 6 個月 0 日）
+  function ymdDiff(a, b){
+    if (b.getTime() <= a.getTime()) return { y: 0, m: 0, d: 0, neg: true };
+    var y = 0, m = 0;
+    while (y < 300 && addMonthsClamped(a, 12 * (y + 1)).getTime() <= b.getTime()) y++;
+    while (m < 12 && addMonthsClamped(a, 12 * y + m + 1).getTime() <= b.getTime()) m++;
+    var cur = addMonthsClamped(a, 12 * y + m);
+    return { y: y, m: m, d: daysBetween(cur, b), neg: false };
+  }
+
+  // 台灣日曆日（UTC+8）；回傳 UTC 00:00 的 Date。now 可注入供測試。
+  function todayTaipei(now){
+    var base = (now === undefined || now === null) ? new Date() : (now instanceof Date ? now : new Date(now));
+    var t = new Date(base.getTime() + 8 * 3600 * 1000);
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()));
+  }
+
+  function toNumber(v){
+    var n = typeof v === "number" ? v : parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function toNonNeg(v){
+    var n = toNumber(v);
+    return n > 0 ? n : 0;
+  }
+
+  function toInt(v){
+    var n = parseInt(v, 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+
+  function round2(n){
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  // 儘量避免 772.5000000001 進位成 773 這類浮點誤差
+  function ceilYuan(n){ return Math.ceil(n - 1e-9); }
+  function floorYuan(n){ return Math.floor(n + 1e-9); }
+  function roundYuan(n){ return Math.round(n + 1e-9); }
+
+  function fmtMoney(n){
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  return {
+    parseDate: parseDate, fmtDate: fmtDate, addDays: addDays,
+    daysInMonth: daysInMonth, addMonthsClamped: addMonthsClamped, addYearsClamped: addYearsClamped,
+    daysBetween: daysBetween, ymdDiff: ymdDiff, todayTaipei: todayTaipei,
+    toNumber: toNumber, toNonNeg: toNonNeg, toInt: toInt,
+    round2: round2, ceilYuan: ceilYuan, floorYuan: floorYuan, roundYuan: roundYuan,
+    fmtMoney: fmtMoney
+  };
+})();
+/* CORE-END */
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* CALC-BEGIN */
+  function calcSeverance(inp){
+    var hire = inp.hire, leave = inp.leave;
+    if (!hire || !leave) return { ok: false, reason: "dates" };
+    if (leave.getTime() < hire.getTime()) return { ok: false, reason: "order" };
+
+    var dayAfter = Core.addDays(leave, 1);
+    var ymd = Core.ymdDiff(hire, dayAfter);
+    var serviceDays = Core.daysBetween(hire, dayAfter);
+    var months = ymd.y * 12 + ymd.m;
+
+    var avgWage = Core.toNonNeg(inp.avgWage);
+    var lastNormalWage = Core.toNonNeg(inp.lastNormalWage);
+    var actualNotice = Core.toNonNeg(inp.actualNoticeDays);
+
+    var noticeDays;
+    if (months < 3) noticeDays = 0;
+    else if (ymd.y < 1) noticeDays = 10;
+    else if (ymd.y < 3) noticeDays = 20;
+    else noticeDays = 30;
+
+    var actualUsed = Math.min(actualNotice, noticeDays);
+    var shortfall = Math.max(0, noticeDays - actualUsed);
+
+    var convertedYears = ymd.y + (ymd.m + ymd.d / 30) / 12;
+    var base = Math.min(6, convertedYears * 0.5);
+
+    var severance = null;
+    if (avgWage > 0) severance = Core.ceilYuan(avgWage * base);
+
+    var dailyWage = Math.max(avgWage / 30, lastNormalWage / 30);
+    var noticePay = null;
+    if (shortfall === 0) noticePay = 0;
+    else if (dailyWage > 0) noticePay = Core.ceilYuan(shortfall * dailyWage);
+
+    var disaster = !!inp.disaster;
+    var reportRule;
+    if (disaster) reportRule = "disaster";
+    else if (serviceDays < 10) reportRule = "under10";
+    else reportRule = "normal";
+
+    var reportDate = reportRule === "normal"
+      ? Core.addDays(leave, -10)
+      : Core.addDays(leave, 3);
+    var dueDate = Core.addDays(leave, 30);
+
+    return {
+      ok: true, hire: hire, leave: leave,
+      ymd: ymd, serviceDays: serviceDays, months: months,
+      convertedYears: convertedYears, base: base,
+      avgWage: avgWage, lastNormalWage: lastNormalWage,
+      dailyWage: dailyWage,
+      noticeDays: noticeDays, actualNotice: actualNotice, actualUsed: actualUsed,
+      shortfall: shortfall, noticePay: noticePay, severance: severance,
+      reportRule: reportRule, reportDate: reportDate, dueDate: dueDate
+    };
+  }
+  /* CALC-END */
+
+  var el = {
+    hire: document.getElementById("hire"),
+    leave: document.getElementById("leave"),
+    avgWage: document.getElementById("avgWage"),
+    lastNormalWage: document.getElementById("lastNormalWage"),
+    actualNoticeDays: document.getElementById("actualNoticeDays"),
+    disaster: document.getElementById("disaster"),
+    stateNote: document.getElementById("stateNote"),
+    severanceSub: document.getElementById("severanceSub"),
+    severanceAmt: document.getElementById("severanceAmt"),
+    severanceBrk: document.getElementById("severanceBrk"),
+    noticeSub: document.getElementById("noticeSub"),
+    noticeAmt: document.getElementById("noticeAmt"),
+    noticeBrk: document.getElementById("noticeBrk"),
+    deadlineBody: document.getElementById("deadlineBody"),
+    deadlineNote: document.getElementById("deadlineNote"),
+    detailHead: document.getElementById("detailHead"),
+    detailBody: document.getElementById("detailBody"),
+    warnBox: document.getElementById("warnBox"),
+    detailNote: document.getElementById("detailNote"),
+    copyBtn: document.getElementById("copyBtn"),
+    barSeverance: document.getElementById("barSeverance"),
+    barService: document.getElementById("barService"),
+    barReport: document.getElementById("barReport")
+  };
+
+  var state = { last: null };
+
+  function money(n){ return Number(n).toLocaleString("en-US"); }
+  function num4(n){
+    return (Math.round(n * 10000) / 10000).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function svcText(ymd){ return ymd.y + " 年 " + ymd.m + " 個月 " + ymd.d + " 日"; }
+  function salaryText(n){ return money(n) + " 元"; }
+  function reportRuleText(rule){
+    if (rule === "disaster") return "離職日起 3 日內（天災、事變或不可抗力）";
+    if (rule === "under10") return "離職日起 3 日內（到職未滿 10 日）";
+    return "離職日前 10 日";
+  }
+  function statusText(target, today){
+    var diff = Core.daysBetween(today, target);
+    if (diff > 0) return "尚餘 " + diff + " 天";
+    if (diff === 0) return "就是今天";
+    return "已逾 " + Math.abs(diff) + " 天";
+  }
+
+  function emptyAll(msg){
+    state.last = null;
+    el.severanceSub.textContent = "尚未輸入";
+    el.severanceAmt.innerHTML = "—<small>元</small>";
+    el.severanceBrk.innerHTML = "";
+    el.noticeSub.textContent = "尚未輸入";
+    el.noticeAmt.innerHTML = "—<small>元</small>";
+    el.noticeBrk.innerHTML = "";
+    el.deadlineBody.innerHTML = '<tr><td>—</td><td>—</td><td>請先輸入到職日與離職日</td></tr>';
+    el.deadlineNote.textContent = msg || "請輸入到職日與離職日，即可顯示合規期限。";
+    el.detailHead.textContent = "尚未輸入";
+    el.detailBody.innerHTML = '<tr><td>—</td><td>—</td></tr>';
+    el.warnBox.style.display = "none";
+    el.detailNote.textContent = "";
+    el.barSeverance.textContent = "—";
+    el.barService.textContent = "—";
+    el.barReport.textContent = "—";
+    el.copyBtn.disabled = true;
+  }
+
+  function render(){
+    var today = Core.todayTaipei();
+    var r = calcSeverance({
+      hire: Core.parseDate(el.hire.value),
+      leave: Core.parseDate(el.leave.value),
+      avgWage: el.avgWage.value,
+      lastNormalWage: el.lastNormalWage.value,
+      actualNoticeDays: el.actualNoticeDays.value,
+      disaster: el.disaster.checked
+    });
+
+    if (!r.ok){
+      emptyAll(r.reason === "order" ? "離職日不得早於到職日，請確認日期。" : "請輸入到職日與離職日，即可顯示合規期限。");
+      return;
+    }
+    state.last = r;
+
+    // 資遣費
+    if (r.severance === null){
+      el.severanceSub.textContent = "請輸入平均工資";
+      el.severanceAmt.innerHTML = "—<small>元</small>";
+      el.severanceBrk.innerHTML = "";
+    } else {
+      el.severanceSub.textContent = "年資 " + svcText(r.ymd) + " ・ 基數 " + num4(r.base) + " 個月";
+      el.severanceAmt.innerHTML = money(r.severance) + "<small>元</small>";
+      el.severanceBrk.innerHTML =
+          "<div><span>平均工資</span><span>" + money(r.avgWage) + "</span></div>"
+        + "<div><span>換算年資</span><span>" + num4(r.convertedYears) + " 年</span></div>"
+        + "<div><span>基數（上限 6）</span><span>" + num4(r.base) + " 個月</span></div>"
+        + "<div><span>進位後</span><span>" + money(r.severance) + "</span></div>";
+    }
+
+    // 預告工資
+    if (r.shortfall === 0){
+      el.noticeSub.textContent = r.noticeDays === 0 ? "未滿 3 個月，無須預告" : "已足額預告";
+      el.noticeAmt.innerHTML = "0<small>元</small>";
+      el.noticeBrk.innerHTML =
+          "<div><span>法定預告天數</span><span>" + r.noticeDays + " 天</span></div>"
+        + "<div><span>實際預告天數</span><span>" + r.actualNotice + " 天</span></div>"
+        + "<div><span>不足天數</span><span>0 天</span></div>";
+    } else if (r.noticePay === null){
+      el.noticeSub.textContent = "請輸入平均工資或最近一個月工資";
+      el.noticeAmt.innerHTML = "—<small>元</small>";
+      el.noticeBrk.innerHTML = "";
+    } else {
+      el.noticeSub.textContent = "不足 " + r.shortfall + " 天 ・ 一日工資 " + money(r.dailyWage);
+      el.noticeAmt.innerHTML = money(r.noticePay) + "<small>元</small>";
+      el.noticeBrk.innerHTML =
+          "<div><span>法定預告天數</span><span>" + r.noticeDays + " 天</span></div>"
+        + "<div><span>實際預告天數</span><span>" + r.actualNotice + " 天</span></div>"
+        + "<div><span>不足天數</span><span>" + r.shortfall + " 天</span></div>"
+        + "<div><span>一日工資（擇優）</span><span>" + money(r.dailyWage) + "</span></div>";
+    }
+
+    // 合規期限
+    var reportStatus = statusText(r.reportDate, today);
+    var dueStatus = statusText(r.dueDate, today);
+    var jobSearch;
+    if (r.noticeDays === 0) jobSearch = "無須預告，無謀職假";
+    else if (r.actualNotice <= 0) jobSearch = "未預告、發給預告工資：無預告期間，無謀職假";
+    else jobSearch = "預告期間每週得請 2 日有薪謀職假";
+
+    el.deadlineBody.innerHTML =
+        "<tr><td>資遣通報截止</td><td>" + Core.fmtDate(r.reportDate) + '<span class="rate">' + esc(reportStatus) + "</span></td><td>" + esc(reportRuleText(r.reportRule)) + "</td></tr>"
+      + "<tr><td>資遣費發放截止</td><td>" + Core.fmtDate(r.dueDate) + '<span class="rate">' + esc(dueStatus) + "</span></td><td>終止勞動契約後 30 日內</td></tr>"
+      + "<tr><td>謀職假</td><td>—</td><td>" + esc(jobSearch) + "（每週 2 日，工資照給）</td></tr>"
+      + "<tr><td>必備文件</td><td>—</td><td>非自願離職證明書（供失業給付等使用）</td></tr>";
+
+    el.deadlineNote.innerHTML = "到職未滿 10 日或天災、事變、不可抗力者，通報期限為離職日起 3 日內；本例目前適用「" + esc(reportRuleText(r.reportRule)) + "」。符合大量解僱勞工保護法第 2 條情形者，另應於 60 日前提出解僱計畫書，本頁未判斷員工人數。";
+
+    // 明細
+    el.detailHead.textContent = svcText(r.ymd) + " ・ 平均工資 " + money(r.avgWage) + " 元";
+    el.detailBody.innerHTML =
+        "<tr><td>到職日</td><td>" + Core.fmtDate(r.hire) + "</td></tr>"
+      + "<tr><td>離職日（契約終止日）</td><td>" + Core.fmtDate(r.leave) + "</td></tr>"
+      + "<tr><td>年資（含首尾）</td><td>" + svcText(r.ymd) + "（" + r.serviceDays + " 日）</td></tr>"
+      + "<tr><td>換算年資（月＋日/30）</td><td>" + num4(r.convertedYears) + " 年</td></tr>"
+      + "<tr><td>新制基數（年資 × 0.5，上限 6）</td><td>" + num4(r.base) + " 個月</td></tr>"
+      + "<tr><td>資遣費</td><td>" + (r.severance === null ? "—" : money(r.severance) + " 元（無條件進位）") + "</td></tr>"
+      + "<tr><td>法定預告天數</td><td>" + r.noticeDays + " 天</td></tr>"
+      + "<tr><td>實際預告天數</td><td>" + r.actualNotice + " 天</td></tr>"
+      + "<tr><td>不足預告天數</td><td>" + r.shortfall + " 天</td></tr>"
+      + "<tr><td>一日工資（平均工資與最近一個月正常工資擇優）</td><td>" + money(r.dailyWage) + " 元</td></tr>"
+      + "<tr><td>預告工資</td><td>" + (r.noticePay === null ? "—" : money(r.noticePay) + " 元（無條件進位）") + "</td></tr>";
+
+    var warns = [];
+    if (r.avgWage <= 0) warns.push("尚未輸入平均工資，無法計算資遣費；預告工資也需平均工資或最近一個月正常工資。");
+    if (r.ymd.y >= 12) warns.push("年資已滿 12 年，資遣費基數以 6 個月平均工資為上限。");
+    if (r.actualNotice > r.noticeDays && r.noticeDays > 0) warns.push("實際預告天數超過法定天數，預告工資以 0 計（實際預告天數以法定天數計）。");
+    if (r.reportRule === "under10") warns.push("到職未滿 10 日仍屬資遣，仍須辦理通報；通報期限為離職日起 3 日內。");
+    if (r.reportRule === "disaster") warns.push("天災、事變或不可抗力之資遣，通報期限為離職日起 3 日內。");
+    if (r.shortfall > 0 && r.noticePay !== null) warns.push("未足額預告，應發給不足天數的預告工資；本頁已計算。");
+    if (r.ymd.y < 1 && r.ymd.m < 3) warns.push("工作未滿 3 個月，無須預告；但仍應依規定給付資遣費與辦理通報。");
+    warns.push("退職所得一次領取免稅額度：206,000 元 × 服務年資。預告工資屬薪資所得，不是退職所得。");
+    warns.push("本頁只計算勞退新制年資；有舊制年資或新舊制併計者，請勿直接使用本頁結果。");
+    warns.push("符合大量解僱勞工保護法第 2 條情形者，另應於 60 日前提出解僱計畫書通知主管機關並公告。");
+
+    el.warnBox.innerHTML = warns.map(function(w){ return "・" + w; }).join("<br>");
+    el.warnBox.style.display = "";
+
+    el.detailNote.textContent = "年資含到職日與離職日（首尾）；資遣費依勞工退休金條例第 12 條、預告期間依勞動基準法第 16 條、通報依就業服務法第 33 條。";
+
+    el.barSeverance.textContent = r.severance === null ? "—" : money(r.severance);
+    el.barService.textContent = svcText(r.ymd);
+    el.barReport.textContent = Core.fmtDate(r.reportDate);
+    el.copyBtn.disabled = false;
+
+    el.stateNote.textContent = "已計算；修改任何欄位會即時重算。";
+  }
+
+  function copyResult(){
+    var r = state.last;
+    if (!r) return;
+    var lines = [];
+    lines.push("【資遣費＆預告工資＆謀職假試算（勞退新制）】");
+    lines.push("到職日：" + Core.fmtDate(r.hire));
+    lines.push("離職日（契約終止日）：" + Core.fmtDate(r.leave));
+    lines.push("年資（含首尾）：" + svcText(r.ymd) + "（" + r.serviceDays + " 日）");
+    lines.push("");
+    lines.push("平均工資（月平均）：" + money(r.avgWage) + " 元");
+    lines.push("換算年資：" + num4(r.convertedYears) + " 年；新制基數：" + num4(r.base) + " 個月");
+    lines.push("資遣費：" + (r.severance === null ? "未計算" : money(r.severance) + " 元"));
+    lines.push("法定預告天數：" + r.noticeDays + " 天；實際預告：" + r.actualNotice + " 天；不足：" + r.shortfall + " 天");
+    lines.push("一日工資（擇優）：" + money(r.dailyWage) + " 元");
+    lines.push("預告工資：" + (r.noticePay === null ? "未計算" : money(r.noticePay) + " 元"));
+    lines.push("");
+    lines.push("資遣通報截止：" + Core.fmtDate(r.reportDate) + "（" + reportRuleText(r.reportRule) + "）");
+    lines.push("資遣費發放截止：" + Core.fmtDate(r.dueDate) + "（離職日後 30 日內）");
+    lines.push("謀職假：依勞基法第 16 條第 2 項，預告期間每週得請 2 日有薪謀職假。");
+    lines.push("非自願離職證明書：請開立供員工請領失業給付等使用。");
+    lines.push("");
+    lines.push("※ 退職所得一次領取免稅額度：206,000 元 × 服務年資；預告工資屬薪資所得，不是退職所得。");
+    lines.push("※ 本頁僅計算勞退新制年資；有舊制年資或新舊制併計者，請勿直接使用本結果。");
+    lines.push("※ 僅供試算參考，實際以主管機關與法院認定為準。");
+
+    var text = lines.join("\n");
+    var done = function(){
+      var b = el.copyBtn;
+      b.textContent = "已複製 ✓";
+      b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){
+        b.textContent = "複製試算結果";
+        b.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  [el.hire, el.leave, el.avgWage, el.lastNormalWage, el.actualNoticeDays, el.disaster].forEach(function(node){
+    node.addEventListener("input", render);
+  });
+  el.disaster.addEventListener("change", render);
+  el.copyBtn.addEventListener("click", copyResult);
+
+  render();
+})();
+</script>
+</body>
+</html>

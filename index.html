@@ -101,6 +101,18 @@
   .tool .ic.ic11{
     background:linear-gradient(135deg,#ecfdf5,#dcfce7);color:#047857;border-color:#bbf7d0;
   }
+  .tool .ic.ic12{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8;border-color:#bfdbfe;
+  }
+  .tool .ic.ic13{
+    background:linear-gradient(135deg,#ecfeff,#ccfbf1);color:#0e7490;border-color:#99f6e4;
+  }
+  .tool .ic.ic14{
+    background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#b45309;border-color:#fed7aa;
+  }
+  .tool .ic.ic15{
+    background:linear-gradient(135deg,#f5f3ff,#ede9fe);color:#6d28d9;border-color:#ddd6fe;
+  }
   .tool h3{margin:0 0 4px;font-size:17.5px;font-weight:800;letter-spacing:.01em;line-height:1.35}
   .tool .desc{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
   .tool .path{
@@ -153,17 +165,12 @@
   </header>
 
   <div class="sechead">
-    <h2>工具</h2>
-    <span class="count" id="toolCount">1</span>
+    <h2>勞資與人事試算</h2>
+    <span class="count" id="hrCount">4</span>
   </div>
+  <div class="tools" id="hr-tools">
 
-  <!-- ============================================================
-       新增工具：複製下面整段 <a class="tool"> ... </a> 即可
-       href 指向該工具的資料夾（資料夾內放 index.html）
-       ============================================================ -->
-  <div class="tools" id="tools">
-
-    <a class="tool" href="labor-insurance/">
+<a class="tool" href="labor-insurance/">
       <div class="ic" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="5" width="18" height="14" rx="2.5"/>
@@ -186,29 +193,79 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="rent/">
-      <div class="ic ic2" aria-hidden="true">
+    <a class="tool" href="overtime/">
+      <div class="ic ic12" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3.5 10.5 12 3.5l8.5 7"/>
-          <path d="M5.5 9.5V20h13V9.5"/>
-          <path d="M9.5 20v-5.5h5V20"/>
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 7.5V12l3 2"/>
         </svg>
       </div>
       <div>
-        <h3>租金扣繳與補充保費試算</h3>
-        <p class="desc">公司向個人承租房屋的<span style="color:#b45309;font-weight:700">10% 扣繳</span>與<span style="color:#0e7490;font-weight:700">2.11% 補充保費</span>。分清「房東實拿」與「租金含稅」，算出實際該付多少。</p>
-        <span class="path">/rent/</span>
+        <h3>加班費＆休假出勤工資試算</h3>
+        <p class="desc">平日、休息日、國定假日／特休、例假出勤的加班費。月薪制／時薪制皆可算，含每日 12 小時與<span style="color:#1d4ed8;font-weight:700">每月 46 小時免稅額度</span>檢查。</p>
+        <span class="path">/overtime/</span>
         <div class="tags">
-          <span class="hot">116 年適用</span>
-          <span>房東實拿</span>
-          <span>含稅內扣</span>
-          <span>可算整年</span>
+          <span>116 年適用</span>
+          <span>4 種出勤類型</span>
+          <span>46 小時免稅</span>
+          <span>月薪／時薪</span>
         </div>
       </div>
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="withholding/">
+    <a class="tool" href="annual-leave/">
+      <div class="ic ic13" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+          <path d="m9 14 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h3>特休天數＆未休折現試算</h3>
+        <p class="desc">依勞基法第 38 條算特休天數：<span style="color:#0e7490;font-weight:700">週年制</span>與<span style="color:#0e7490;font-weight:700">曆年制</span>（按在職期間比例分攤）。可輸入月薪與未休天數試算折現。</p>
+        <span class="path">/annual-leave/</span>
+        <div class="tags">
+          <span>116 年適用</span>
+          <span>週年制／曆年制</span>
+          <span>下一次增加日</span>
+          <span>未休折現</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+    <a class="tool" href="severance/">
+      <div class="ic ic14" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5A1.5 1.5 0 0 1 6.5 3.5z"/>
+          <path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h4"/>
+        </svg>
+      </div>
+      <div>
+        <h3>資遣費＆預告工資＆謀職假試算</h3>
+        <p class="desc">勞退新制資遣費、<span style="color:#b45309;font-weight:700">預告工資</span>、資遣通報與發放期限。<span style="color:#b45309;font-weight:700">年資含到職日與離職日</span>，上限 6 個月。</p>
+        <span class="path">/severance/</span>
+        <div class="tags">
+          <span>勞退新制</span>
+          <span>最高 6 個月</span>
+          <span>通報／發放期限</span>
+          <span>退職所得提醒</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+  </div>
+
+  <div class="sechead">
+    <h2>扣繳與健保補充保費</h2>
+    <span class="count" id="taxCount">4</span>
+  </div>
+  <div class="tools" id="tax-tools">
+
+<a class="tool" href="withholding/">
       <div class="ic ic3" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6-2.4-1.6z" transform="translate(0.4,0)"/>
@@ -231,7 +288,50 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="supplementary/">
+<a class="tool" href="rent/">
+      <div class="ic ic2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 10.5 12 3.5l8.5 7"/>
+          <path d="M5.5 9.5V20h13V9.5"/>
+          <path d="M9.5 20v-5.5h5V20"/>
+        </svg>
+      </div>
+      <div>
+        <h3>租金扣繳與補充保費試算</h3>
+        <p class="desc">公司向個人承租房屋的<span style="color:#b45309;font-weight:700">10% 扣繳</span>與<span style="color:#0e7490;font-weight:700">2.11% 補充保費</span>。分清「房東實拿」與「租金含稅」，算出實際該付多少。</p>
+        <span class="path">/rent/</span>
+        <div class="tags">
+          <span class="hot">116 年適用</span>
+          <span>房東實拿</span>
+          <span>含稅內扣</span>
+          <span>可算整年</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+    <a class="tool" href="other-withholding/">
+      <div class="ic ic15" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4.5h14v16l-2.3-1.5-2.3 1.5-2.4-1.5-2.4 1.5L7.3 19 5 20.5z"/>
+          <path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>
+        </svg>
+      </div>
+      <div>
+        <h3>各類所得扣繳＆免扣繳門檻速查</h3>
+        <p class="desc">執行業務、稿費、競技中獎、利息、兼職／獎金的扣繳率、起扣點與補充保費；含<span style="color:#6d28d9;font-weight:700">含稅</span>與<span style="color:#6d28d9;font-weight:700">實拿反推</span>。</p>
+        <span class="path">/other-withholding/</span>
+        <div class="tags">
+          <span>9A／9B／91／5A／50</span>
+          <span>居住者／非居住者</span>
+          <span>二代健保</span>
+          <span>實拿反推</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+<a class="tool" href="supplementary/">
       <div class="ic ic4" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3.5c-1.2 0-2 .9-2 2v1.2A6.5 6.5 0 0 0 5.6 12c0 2.6 1.5 4.8 3.7 5.9v1.6c0 1 .8 1.8 1.8 1.8h1.8c1 0 1.8-.8 1.8-1.8v-1.6c2.2-1.1 3.7-3.3 3.7-5.9a6.5 6.5 0 0 0-4.4-6.1V5.5c0-1.1-.8-2-2-2z"/>
@@ -252,28 +352,15 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="estate/">
-      <div class="ic ic5" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 4.5h11l3.5 3.5v11.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/>
-          <path d="M8 9h6M8 12.5h6M8 16h3.5"/>
-        </svg>
-      </div>
-      <div>
-        <h3>遺產稅與贈與稅</h3>
-        <p class="desc">依財政部公告的免稅額、扣除額與累進稅率試算。可切換 <span style="color:#92400e;font-weight:700">115</span>／<span style="color:#b45309;font-weight:700">116 年度</span>，含配偶、直系血親卑親屬、父母、身心障礙、喪葬費等扣除額。</p>
-        <span class="path">/estate/</span>
-        <div class="tags">
-          <span class="hot">116 年免稅額調整</span>
-          <span>遺產稅</span>
-          <span>贈與稅</span>
-          <span>年度切換</span>
-        </div>
-      </div>
-      <div class="arw" aria-hidden="true">→</div>
-    </a>
+  </div>
 
-    <a class="tool" href="income-tax/">
+  <div class="sechead">
+    <h2>個人稅務試算</h2>
+    <span class="count" id="indCount">2</span>
+  </div>
+  <div class="tools" id="ind-tools">
+
+<a class="tool" href="income-tax/">
       <div class="ic ic6" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 3.5h12A1.5 1.5 0 0 1 19.5 5v14l-2.25-1.5L15 19l-2.25-1.5L10.5 19 8.25 17.5 6 19V5A1.5 1.5 0 0 1 6 3.5z"/>
@@ -294,7 +381,36 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="insure-unit/">
+<a class="tool" href="estate/">
+      <div class="ic ic5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4.5h11l3.5 3.5v11.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/>
+          <path d="M8 9h6M8 12.5h6M8 16h3.5"/>
+        </svg>
+      </div>
+      <div>
+        <h3>遺產稅與贈與稅</h3>
+        <p class="desc">依財政部公告的免稅額、扣除額與累進稅率試算。可切換 <span style="color:#92400e;font-weight:700">115</span>／<span style="color:#b45309;font-weight:700">116 年度</span>，含配偶、直系血親卑親屬、父母、身心障礙、喪葬費等扣除額。</p>
+        <span class="path">/estate/</span>
+        <div class="tags">
+          <span class="hot">116 年免稅額調整</span>
+          <span>遺產稅</span>
+          <span>贈與稅</span>
+          <span>年度切換</span>
+        </div>
+      </div>
+      <div class="arw" aria-hidden="true">→</div>
+    </a>
+
+  </div>
+
+  <div class="sechead">
+    <h2>行政與登記流程</h2>
+    <span class="count" id="flowCount">5</span>
+  </div>
+  <div class="tools" id="flows">
+
+<a class="tool" href="insure-unit/">
       <div class="ic ic7" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3.2 19.5 6v5.4c0 4.4-3 8.4-7.5 9.6-4.5-1.2-7.5-5.2-7.5-9.6V6L12 3.2z"/>
@@ -315,16 +431,7 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-  </div>
-
-  <div class="sechead">
-    <h2>公司設立與增資流程</h2>
-    <span class="count" id="flowCount">4</span>
-  </div>
-
-  <div class="tools" id="flows">
-
-    <a class="tool" href="newco/">
+<a class="tool" href="newco/">
       <div class="ic ic8" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 20V8l8-4 8 4v12"/>
@@ -346,7 +453,7 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="newco-corp/">
+<a class="tool" href="newco-corp/">
       <div class="ic ic9" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3.5 20h17"/>
@@ -368,7 +475,7 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="capinc/">
+<a class="tool" href="capinc/">
       <div class="ic ic10" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 4v12"/>
@@ -390,7 +497,7 @@
       <div class="arw" aria-hidden="true">→</div>
     </a>
 
-    <a class="tool" href="capinc-corp/">
+<a class="tool" href="capinc-corp/">
       <div class="ic ic11" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 20V4"/>
@@ -430,10 +537,17 @@
 
 <script>
   (function(){
-    var n = document.querySelectorAll('#tools .tool').length;
-    document.getElementById('toolCount').textContent = n;
-    var fc = document.getElementById('flowCount');
-    if (fc) fc.textContent = document.querySelectorAll('#flows .tool').length;
+    var groups = [
+      ['hr-tools', 'hrCount'],
+      ['tax-tools', 'taxCount'],
+      ['ind-tools', 'indCount'],
+      ['flows', 'flowCount']
+    ];
+    groups.forEach(function(g){
+      var box = document.getElementById(g[0]);
+      var cnt = document.getElementById(g[1]);
+      if (box && cnt) cnt.textContent = box.querySelectorAll('.tool').length;
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
   })();
 </script>

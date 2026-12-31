@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>各類所得扣繳＆免扣繳門檻速查（116 年度）｜tool.kscpb.com</title>
+<meta name="description" content="116 年度各類所得扣繳稅率與二代健保補充保費速查：9A 執行業務、9B 稿費演講、91 競技中獎、5A 利息、50 兼職與獎金。含居住者／非居住者門檻、含稅與實拿反推。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff;
+    --brand:#1d4ed8; --brand-2:#0e7490;
+    --tax:#b45309; --tax-bg:#fffbeb;
+    --net:#047857; --net-bg:#ecfdf5;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding-bottom:88px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+
+  header.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.32),transparent 65%);
+  }
+  .backwrap{margin-bottom:14px;position:relative;z-index:2}
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#cbd5e1;font-size:13px;font-weight:700;text-decoration:none;
+    padding:5px 12px 5px 9px;border-radius:999px;transition:.15s;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  }
+  .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
+  .year-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  header.hero h1{margin:0;font-size:clamp(21px,3.4vw,29px);line-height:1.35;letter-spacing:.01em;position:relative;z-index:2}
+  header.hero p{margin:10px 0 0;color:#cbd5e1;font-size:14.5px;position:relative;z-index:2;text-wrap:pretty;line-break:strict}
+  .btn-print{
+    position:absolute;right:20px;top:20px;z-index:2;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .btn-print:hover{background:rgba(255,255,255,.24)}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+  section{margin-top:18px}
+  .pad{padding:20px 22px}
+  h2.sec{font-size:15px;margin:0 0 14px;color:var(--ink-2);letter-spacing:.06em;font-weight:800;display:flex;align-items:center;gap:9px}
+  h2.sec::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+  h2.sec .hint{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12.5px}
+  h3.subhead{font-size:13.5px;margin:20px 0 10px;color:var(--ink-2);font-weight:800}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .mode{
+    border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:14px 16px;
+    cursor:pointer;font-family:inherit;text-align:left;transition:.15s;position:relative;
+  }
+  .mode:hover{border-color:#99f6e4;background:#ecfeff}
+  .mode.on{border-color:var(--brand);background:#eff6ff;box-shadow:0 0 0 4px rgba(29,78,216,.10)}
+  .mode .t{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .mode.on .t{color:#1e40af}
+  .mode .d{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+  .mode .badge{
+    position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:800;
+    background:var(--brand);color:#fff;padding:1px 7px;border-radius:999px;opacity:0;transition:.15s;
+  }
+  .mode.on .badge{opacity:1}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{display:grid;gap:8px;min-width:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .field label small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:2px}
+  .money{min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;
+    padding:6px 14px;background:#f8fafc;transition:.15s}
+  .money:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .money .cur{font-size:16px;color:var(--muted);font-weight:700}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:clamp(24px,4.6vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding:6px 0;
+  }
+  .money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .money input[type=number]{-moz-appearance:textfield}
+  input[type=date],select{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8fafc;
+    font-size:15px;font-weight:700;font-family:inherit;color:var(--ink);
+  }
+  input[type=date]:focus,select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-2);font-weight:700;padding:4px 0;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+  .check small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:#99f6e4;background:#ecfeff;color:#0e7490}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.7}
+  .note b{color:var(--ink-2)}
+  .note ul{margin:4px 0 0;padding-left:1.2em}
+
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .res{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .res.net{background:linear-gradient(180deg,var(--net-bg),#fff 62%)}
+  .res.net::before{background:var(--net)}
+  .res.cost{background:linear-gradient(180deg,#eef2ff,#fff 62%)}
+  .res.cost::before{background:#1d4ed8}
+  .res .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res .who h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .res.net .who h3{color:var(--net)}
+  .res.cost .who h3{color:#1d4ed8}
+  .res .who .sub{font-size:12px;color:var(--muted);font-weight:600}
+  .res .amt{margin:10px 0 2px;font-size:clamp(30px,5.8vw,42px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .res.net .amt{color:var(--net)}
+  .res.cost .amt{color:#1d4ed8}
+  .res .amt small{font-size:14px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .res .brk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+  .res .brk div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .res .brk span:last-child{font-weight:700}
+
+  .sechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sechead h2.sec{margin:0}
+  .btn-copy{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:#93c5fd;background:#eff6ff;color:var(--brand)}
+  .btn-copy.done{background:#d1fae5;border-color:#6ee7b7;color:#047857}
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#f8fafc;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:800;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{background:#f8fafc;font-weight:900;font-size:15px;border-top:2px solid var(--line)}
+  .rate{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .zero{color:#cbd5e1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#b45309;margin-left:6px;vertical-align:1px}
+
+  .warn{
+    margin-top:16px;background:var(--tax-bg);border:1px solid #fde68a;border-left:4px solid var(--tax);
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#92400e;line-height:1.7;
+  }
+  .warn b{color:#92400e}
+
+  details{margin-top:18px}
+  details > summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:14.5px;color:var(--ink-2);
+    padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details > summary::-webkit-details-marker{display:none}
+  details > summary .arw{transition:.2s;color:var(--muted)}
+  details[open] > summary .arw{transform:rotate(180deg)}
+  details[open] > summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:none}
+  details .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px 22px 22px;box-shadow:var(--shadow)}
+  details .body h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+  details .body h4:first-child{margin-top:0}
+  details .body p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  details .body ul{margin:0 0 8px;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.8}
+  details .body a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3)}
+
+  footer.dis{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  footer.dis b{color:var(--ink-2)}
+
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,23,42,.96);
+    backdrop-filter:blur(10px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,64px);
+    box-shadow:0 -8px 24px rgba(15,23,42,.22);border-top:1px solid rgba(255,255,255,.12);
+  }
+  .sticky .it{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .sticky .it .k{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.04em}
+  .sticky .it .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sticky .it.a .v{color:#6ee7b7}
+  .sticky .it.b .v{color:#93c5fd}
+  .sticky .lvbox{font-size:11px;color:#94a3b8;text-align:center;border-left:1px solid rgba(255,255,255,.14);padding-left:clamp(12px,4vw,28px);font-variant-numeric:tabular-nums}
+  .sticky .lvbox b{display:block;color:#e2e8f0;font-size:13px}
+
+  @media (max-width:720px){
+    .results{grid-template-columns:1fr}
+    .modes{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .pad{padding:18px 16px}
+    .res{padding:18px}
+    .btn-print{display:none}
+  }
+  @media (max-width:640px){
+    table{font-size:12.5px}
+    th,td{padding:8px 7px}
+    .rate{font-size:10.5px}
+    tr.total td{font-size:13.5px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.chips,.modes .mode .badge,.btn-print,.btn-copy,.backwrap{display:none!important}
+    .card,.res,header.hero,details>summary,details .body{box-shadow:none;border:1px solid #cbd5e1}
+    header.hero{background:#f1f5f9!important;color:#0f172a}
+    header.hero p{color:#334155}
+    .mode{display:none}
+    .mode.on{display:block;border-color:#94a3b8}
+    details .body{display:block}
+  }
+
+  .res.tax{background:linear-gradient(180deg,var(--tax-bg),#fff 62%)}
+  .res.tax::before{background:var(--tax)}
+  .res.tax .who h3{color:#92400e}
+  .res.tax .amt{color:#92400e}
+  .res.health{background:linear-gradient(180deg,#ecfeff,#fff 62%)}
+  .res.health::before{background:#0e7490}
+  .res.health .who h3{color:#0e7490}
+  .res.health .amt{color:#0e7490}
+  .chip.as-link{text-decoration:none}
+  table.quickref{min-width:820px}
+  table.quickref th:first-child,table.quickref td:first-child{white-space:nowrap;min-width:110px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
+    <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
+    <div class="year-tag">116 年度 ・ 二代健保 2.11%</div>
+    <h1>各類所得扣繳＆免扣繳門檻速查</h1>
+    <p>薪資按月扣繳與租金另有專頁；這裡整理執行業務、稿費、競技中獎、利息與兼職／獎金的扣繳率、起扣點與二代健保補充保費，支援含稅內扣與實拿反推。</p>
+    <div class="chips" style="position:relative;z-index:2">
+      <a class="chip as-link" href="../withholding/">薪資按月扣繳 →</a>
+      <a class="chip as-link" href="../rent/">租金扣繳 →</a>
+      <a class="chip as-link" href="../supplementary/">二代健保 →</a>
+    </div>
+  </header>
+
+  <section class="card pad" aria-label="扣繳輸入">
+    <h2 class="sec">步驟 1 ・ 所得人身分</h2>
+    <div class="modes">
+      <button class="mode on" id="idResident" type="button">
+        <span class="badge">已選</span>
+        <span class="t">居住者</span>
+        <span class="d">本國人／一課稅年度在台居留、停留合計滿 183 天</span>
+      </button>
+      <button class="mode" id="idNonResident" type="button">
+        <span class="badge">已選</span>
+        <span class="t">非居住者</span>
+        <span class="d">未滿 183 天、或在台無住所且未滿 183 天者</span>
+      </button>
+    </div>
+
+    <h2 class="sec" style="margin-top:24px">步驟 2 ・ 所得類別</h2>
+    <div class="field">
+      <label for="type">所得類別<small>薪資按月扣繳請用上方連結；本頁 50 類只涵蓋兼職／非每月給付與獎金</small></label>
+      <select id="type">
+        <option value="9A">9A 執行業務報酬（律師、會計師、建築師、設計師、經紀人、表演人等）</option>
+        <option value="9B">9B 稿費／演講鐘點費／版稅／樂譜／作曲等</option>
+        <option value="91">91 競技競賽及機會中獎獎金（一般企業抽獎／競賽）</option>
+        <option value="5A">5A 利息所得（銀行／企業借款利息等）</option>
+        <option value="50P">50 非每月給付薪資／兼職薪資</option>
+        <option value="50B">50 獎金（年終、三節、績效等）</option>
+      </select>
+    </div>
+
+    <h2 class="sec" style="margin-top:24px">步驟 3 ・ 計價方式與金額</h2>
+    <div class="modes">
+      <button class="mode on" id="modeGross" type="button">
+        <span class="badge">已選</span>
+        <span class="t">含稅（內扣）</span>
+        <span class="d">輸入給付總額，計算應扣繳稅額與二代健保，所得人實拿＝毛額－稅－保費</span>
+      </button>
+      <button class="mode" id="modeNet" type="button">
+        <span class="badge">已選</span>
+        <span class="t">實拿（稅外加反推）</span>
+        <span class="d">輸入希望實拿金額，回推最小毛額（含門檻跳動與進位）</span>
+      </button>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="field">
+        <label for="amount" id="amountLabel">給付金額（含稅內扣）<small id="amountHint">以給付總額計算扣繳</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="amount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="healthObject" class="check" style="align-self:end">
+          <input type="checkbox" id="healthObject" checked />
+          <span>二代健保保險對象<small>給付對象不是健保保險對象（例如未投保之外籍人士）請取消勾選；本頁不判斷健保身分</small></span>
+        </label>
+        <label for="union" class="check" id="unionField">
+          <input type="checkbox" id="union" />
+          <span>職業工會投保免扣<small>僅 9A、9B、50－兼職適用；5A 利息、91 中獎、50－獎金不適用</small></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid2" id="bonusFields" style="display:none;margin-top:16px">
+      <div class="field">
+        <label for="monthlyInsured">月投保金額<small>獎金二代健保的 4 倍門檻＝月投保金額 × 4</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="monthlyInsured" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="bonusPaid">本年已領獎金累計<small>同一投保單位本年度已給付的獎金合計</small></label>
+        <div class="money"><span class="cur">NT$</span><input id="bonusPaid" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+    </div>
+
+    <p class="note" id="stateNote">請輸入給付金額，即可顯示扣繳稅額與二代健保補充保費。</p>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="res tax">
+      <div class="who">
+        <h3>應扣繳稅額</h3>
+        <span class="sub" id="taxSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="taxAmt">—<small>元</small></div>
+      <div class="brk" id="taxBrk"></div>
+    </div>
+    <div class="res health">
+      <div class="who">
+        <h3>二代健保補充保費</h3>
+        <span class="sub" id="feeSub">尚未輸入</span>
+      </div>
+      <div class="amt" id="feeAmt">—<small>元</small></div>
+      <div class="brk" id="feeBrk"></div>
+    </div>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <div class="sechead">
+      <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
+      <button class="btn-copy" id="copyBtn" type="button" disabled>複製試算結果</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>金額／內容</th><th>說明</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+    <div class="warn" id="warnBox" style="display:none"></div>
+  </section>
+
+  <section class="card pad" style="margin-top:16px">
+    <h2 class="sec">116 年度扣繳與二代健保速查表</h2>
+    <div class="tbl-wrap">
+      <table class="quickref">
+        <thead><tr><th>類別</th><th>居住者</th><th>非居住者</th><th>二代健保補充保費</th></tr></thead>
+        <tbody>
+          <tr><td>9A 執行業務</td><td>10%；每次應扣稅額 ≤2,000 免扣（給付 20,000 以下）</td><td>20%（無免扣門檻）</td><td>達 20,000 元；工會免扣；上限 1,000 萬</td></tr>
+          <tr><td>9B 稿費／演講</td><td>10%；每次應扣稅額 ≤2,000 免扣（給付 20,000 以下）</td><td>20%；單次 ≤5,000 元免扣</td><td>達 20,000 元；工會免扣；上限 1,000 萬</td></tr>
+          <tr><td>91 競技／中獎</td><td>10%；每次應扣稅額 ≤2,000 免扣（給付 20,000 以下）</td><td>20%（無免扣門檻）</td><td>不課徵</td></tr>
+          <tr><td>5A 利息</td><td>10%；每次應扣稅額 ≤2,000 免扣（給付 20,000 以下）</td><td>20%（無免扣門檻）</td><td>達 20,000 元；工會不免扣；上限 1,000 萬</td></tr>
+          <tr><td>50 兼職／非每月</td><td>5%；未達 90,501 元免扣</td><td>6%（全月 ≤46,350）／18%（超過）</td><td>單次達 30,900 元；工會免扣；上限 1,000 萬</td></tr>
+          <tr><td>50 獎金</td><td>5%；未達 90,501 元免扣</td><td>6%（全月 ≤46,350）／18%（超過）</td><td>4 倍月投保金額門檻；上限 1,000 萬；無工會免扣</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">9B 的非居住者 5,000 元免扣，是「每次給付額 ≤5,000 元」的免扣，不是 2,000 元稅額免扣。91 一般企業抽獎／競賽 10% 且適用 2,000 元稅額免扣；政府舉辦之獎券（如公益彩券）中獎獎金另有每聯（組、注）5,000 元免扣、超過按 20% 扣繳且不併計綜合所得，本頁只算一般 91。</p>
+  </section>
+
+  <details>
+    <summary><span>法源、申報期限與注意事項</span><span class="arw">▾</span></summary>
+    <div class="body">
+      <h4>一、居住者與非居住者</h4>
+      <p>居住者：在中華民國境內有住所，並經常居住境內；或無住所而一課稅年度在境內居留、停留合計滿 183 天。非居住者：其他情形。身分可能因年度中途出入境而不一致，扣繳時點要留意。</p>
+      <h4>二、小額免扣與各類門檻</h4>
+      <ul>
+        <li>居住者：每次應扣繳稅額不超過 2,000 元者免扣。10% 的類別（9A、9B、91、5A）因此約在給付 20,000 元以下免扣；給付 20,010 元以上才扣。</li>
+        <li>9B 非居住者：每次給付額 ≤5,000 元免扣；超過全額扣 20%。</li>
+        <li>50 非每月給付薪資／兼職：居住者 5%，每次給付未達 90,501 元免扣；非居住者全月給付總額 ≤基本工資 1.5 倍（116 年 30,900 × 1.5 = 46,350）適用 6%，超過 18%。</li>
+        <li>9B 稿費等全年合計 18 萬元免稅，是年度所得稅的免稅額，與每次扣繳不同。</li>
+      </ul>
+      <h4>三、二代健保補充保費</h4>
+      <ul>
+        <li>9A、9B、5A：單次給付達 20,000 元，按 2.11% 扣取；單次上限 1,000 萬元。</li>
+        <li>50 兼職／非每月：單次給付達基本工資 30,900 元，按 2.11% 扣取；上限 1,000 萬元。</li>
+        <li>50 獎金：超過月投保金額 4 倍部分，取「本次獎金」與「超過額」較小者按 2.11% 扣取；上限 1,000 萬元。</li>
+        <li>職業工會投保免扣只適用於職業工會會員的執行業務收入（9A、9B）與兼職薪資（50P）；5A 利息、91 中獎、50 獎金都不適用。</li>
+        <li>91 競技競賽及機會中獎獎金不課二代健保。</li>
+        <li>若給付對象不是二代健保保險對象，請取消勾選；本頁不判斷身分。</li>
+      </ul>
+      <h4>四、申報與繳納期限</h4>
+      <ul>
+        <li>居住者：次月 10 日前繳納扣繳稅款，次年 1 月底前申報扣繳憑單（遇例假日順延）。</li>
+        <li>非居住者：代扣之日起 10 日內繳納並申報扣繳憑單。</li>
+        <li>二代健保：扣費單位於給付日次月底前繳納。</li>
+        <li>未達扣繳標準仍應列單申報（全年給付未超過 1,000 元等例外）。</li>
+      </ul>
+      <h4>五、其他</h4>
+      <ul>
+        <li>扣繳稅額計算至元，角以下無條件捨去；二代健保補充保費四捨五入至元。</li>
+        <li>本頁為速算，年度綜合所得稅、成本費用、扣繳憑單與補報程序不在計算範圍。</li>
+        <li>公債、公司債、金融債券利息按 10% 扣繳；短期票券、結構型商品等可能分離課稅，本頁不計算。</li>
+        <li>政府舉辦之獎券中獎獎金：每聯（組、注）獎額 ≤5,000 元免扣、超過按全額 20% 扣繳，且不併計綜合所得總額；本頁不計算這個分支。</li>
+      </ul>
+      <p>法源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340028" target="_blank" rel="noopener noreferrer">各類所得扣繳率標準</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003" target="_blank" rel="noopener noreferrer">所得稅法</a>（第 88 條等）、<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/NM11BZY" target="_blank" rel="noopener noreferrer">財政部：薪資所得如何辦理扣繳</a>、<a href="https://www.nhi.gov.tw/ch/dl-26432-f744a781bf4043618d0bd5b4a4c5518a-1.pdf" target="_blank" rel="noopener noreferrer">健保署：二代健保補充保費常見 Q&amp;A</a>。</p>
+    </div>
+  </details>
+
+  <footer class="dis">
+    <b>提醒：</b>本頁僅供試算參考，不構成稅務或法律意見。扣繳率、門檻與二代健保費率以主管機關當年度公告為準；實際申報請依國稅局與健保署規定。
+  </footer>
+</div>
+
+<div class="sticky" aria-hidden="true">
+  <div class="it a"><span class="k">應扣繳稅額</span><span class="v" id="barTax">—</span></div>
+  <div class="lvbox">二代健保<b id="barFee">—</b></div>
+  <div class="it b"><span class="k">所得人實拿</span><span class="v" id="barNet">—</span></div>
+</div>
+
+<script>
+/* CORE-BEGIN */
+var Core = (function(){
+  "use strict";
+
+  function pad2(n){ return n < 10 ? "0" + n : String(n); }
+
+  // "YYYY-MM-DD" -> UTC 00:00 的 Date；格式錯誤或不存在（例如 2/30）回 null
+  function parseDate(s){
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+
+  function fmtDate(d){
+    if (!(d instanceof Date) || isNaN(d.getTime())) return "";
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+
+  // m 是 1-12
+  function daysInMonth(y, m){
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  // 月底 clamp：1/31 + 1 個月 = 2/28（或閏年 2/29），不會變成 3/3
+  function addMonthsClamped(d, n){
+    var day = d.getUTCDate();
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var nd = Math.min(day, daysInMonth(t.getUTCFullYear(), t.getUTCMonth() + 1));
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), nd));
+  }
+
+  function addYearsClamped(d, n){
+    return addMonthsClamped(d, 12 * n);
+  }
+
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  // a 到 b（b 不含）的整年、整月、剩餘日；b <= a 時回 neg:true
+  // 年月都從原始 a 起算，避免月底 clamp 後再逐月加而少算（例：1/31→7/31 應為 6 個月 0 日）
+  function ymdDiff(a, b){
+    if (b.getTime() <= a.getTime()) return { y: 0, m: 0, d: 0, neg: true };
+    var y = 0, m = 0;
+    while (y < 300 && addMonthsClamped(a, 12 * (y + 1)).getTime() <= b.getTime()) y++;
+    while (m < 12 && addMonthsClamped(a, 12 * y + m + 1).getTime() <= b.getTime()) m++;
+    var cur = addMonthsClamped(a, 12 * y + m);
+    return { y: y, m: m, d: daysBetween(cur, b), neg: false };
+  }
+
+  // 台灣日曆日（UTC+8）；回傳 UTC 00:00 的 Date。now 可注入供測試。
+  function todayTaipei(now){
+    var base = (now === undefined || now === null) ? new Date() : (now instanceof Date ? now : new Date(now));
+    var t = new Date(base.getTime() + 8 * 3600 * 1000);
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()));
+  }
+
+  function toNumber(v){
+    var n = typeof v === "number" ? v : parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function toNonNeg(v){
+    var n = toNumber(v);
+    return n > 0 ? n : 0;
+  }
+
+  function toInt(v){
+    var n = parseInt(v, 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+
+  function round2(n){
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  // 儘量避免 772.5000000001 進位成 773 這類浮點誤差
+  function ceilYuan(n){ return Math.ceil(n - 1e-9); }
+  function floorYuan(n){ return Math.floor(n + 1e-9); }
+  function roundYuan(n){ return Math.round(n + 1e-9); }
+
+  function fmtMoney(n){
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  return {
+    parseDate: parseDate, fmtDate: fmtDate, addDays: addDays,
+    daysInMonth: daysInMonth, addMonthsClamped: addMonthsClamped, addYearsClamped: addYearsClamped,
+    daysBetween: daysBetween, ymdDiff: ymdDiff, todayTaipei: todayTaipei,
+    toNumber: toNumber, toNonNeg: toNonNeg, toInt: toInt,
+    round2: round2, ceilYuan: ceilYuan, floorYuan: floorYuan, roundYuan: roundYuan,
+    fmtMoney: fmtMoney
+  };
+})();
+/* CORE-END */
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* CALC-BEGIN */
+  var WH_CAP = 10000000;
+  var WH_HEALTH_RATE = 0.0211;
+
+  function whTaxRule(key, resident){
+    if (resident){
+      if (key === "50P" || key === "50B") return { rate: 0.05, threshold: 90501 };
+      return { rate: 0.10, threshold: 20010 };
+    }
+    if (key === "50P" || key === "50B") return { rate: 0.06, threshold: 0, highRate: 0.18, highThreshold: 46350 };
+    if (key === "9B") return { rate: 0.20, threshold: 5000 };
+    return { rate: 0.20, threshold: 0 };
+  }
+
+  function whTax(g, key, resident){
+    if (resident){
+      if (key === "50P" || key === "50B") return g >= 90501 ? Core.floorYuan(g * 0.05) : 0;
+      return g >= 20010 ? Core.floorYuan(g * 0.10) : 0;
+    }
+    if (key === "50P" || key === "50B") return g <= 46350 ? Core.floorYuan(g * 0.06) : Core.floorYuan(g * 0.18);
+    if (key === "9B") return g > 5000 ? Core.floorYuan(g * 0.20) : 0;
+    return Core.floorYuan(g * 0.20);
+  }
+
+  function whHealth(g, key, opts){
+    var h = { fee: null, base: 0, exempt: null, below: false, needsInsured: false, quota: 0, over: 0 };
+    if (!opts.healthObject){ h.fee = 0; h.exempt = "notObject"; return h; }
+    if (key === "91"){ h.fee = 0; h.exempt = "none91"; return h; }
+
+    if (key === "50B"){
+      var mi = Core.toNonNeg(opts.monthlyInsured);
+      if (!(mi > 0)){ h.needsInsured = true; return h; }
+      var quota = mi * 4;
+      var over = Math.max(0, Core.toNonNeg(opts.paidBefore) + g - quota);
+      var baseB = Math.min(g, over, WH_CAP);
+      h.quota = quota;
+      h.over = over;
+      h.base = baseB;
+      h.fee = Core.roundYuan(baseB * WH_HEALTH_RATE);
+      h.below = baseB === 0;
+      return h;
+    }
+
+    if (g < 20000 && (key === "9A" || key === "9B" || key === "5A")){
+      h.fee = 0;
+      h.below = true;
+      return h;
+    }
+
+    if (key === "9A" || key === "9B" || key === "5A"){
+      if (opts.union && key !== "5A"){ h.fee = 0; h.exempt = "union"; return h; }
+      h.base = Math.min(g, WH_CAP);
+      h.fee = Core.roundYuan(h.base * WH_HEALTH_RATE);
+      return h;
+    }
+
+    if (key === "50P"){
+      if (g < 30900){ h.fee = 0; h.below = true; return h; }
+      if (opts.union){ h.fee = 0; h.exempt = "union"; return h; }
+      h.base = Math.min(g, WH_CAP);
+      h.fee = Core.roundYuan(h.base * WH_HEALTH_RATE);
+      return h;
+    }
+
+    h.fee = 0;
+    return h;
+  }
+
+  function whCalcAt(g, key, resident, opts){
+    var tax = whTax(g, key, resident);
+    var health = whHealth(g, key, opts);
+    var net = health.fee === null ? null : g - tax - health.fee;
+    return { gross: g, tax: tax, health: health, fee: health.fee, net: net };
+  }
+
+  function whNetAt(g, key, resident, opts){
+    return whCalcAt(g, key, resident, opts).net;
+  }
+
+  function whBreakpoints(key, opts){
+    var pts = [0, 5001, 20000, 20010, 30900, 46351, 90501, WH_CAP + 1, 1000000000];
+    if (key === "50B"){
+      var mi = Core.toNonNeg(opts.monthlyInsured);
+      if (mi > 0){
+        var edge = Math.max(0, mi * 4 - Core.toNonNeg(opts.paidBefore)) + 1;
+        if (edge > 0 && edge < 1000000000) pts.push(edge);
+      }
+    }
+    pts.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < pts.length; i++){
+      if (i === 0 || pts[i] !== pts[i - 1]) out.push(pts[i]);
+    }
+    return out;
+  }
+
+  function whMinGross(target, key, resident, opts){
+    var pts = whBreakpoints(key, opts);
+    var best = null;
+
+    for (var i = 0; i < pts.length - 1; i++){
+      var lo = pts[i];
+      var hi = pts[i + 1] - 1;
+      if (hi < lo) continue;
+
+      var nlo = whNetAt(lo, key, resident, opts);
+      var nhi = whNetAt(hi, key, resident, opts);
+      if (nlo === null || nhi === null) continue;
+
+      if (nlo >= target){
+        if (best === null || lo < best) best = lo;
+        continue;
+      }
+      if (nhi < target) continue;
+
+      var l = lo, r = hi;
+      while (l < r){
+        var mid = Math.floor((l + r) / 2);
+        var nm = whNetAt(mid, key, resident, opts);
+        if (nm !== null && nm >= target) r = mid; else l = mid + 1;
+      }
+      var found = l;
+      while (found <= hi && (whNetAt(found, key, resident, opts) === null || whNetAt(found, key, resident, opts) < target)) found++;
+      var scan = Math.max(lo, found - 4000);
+      for (var g = scan; g < found; g++){
+        var ng = whNetAt(g, key, resident, opts);
+        if (ng !== null && ng >= target){ found = g; break; }
+      }
+      if (found <= hi && (best === null || found < best)) best = found;
+    }
+    return best;
+  }
+
+  function calcWithholding(inp){
+    var key = inp.key;
+    if (["9A", "9B", "91", "5A", "50P", "50B"].indexOf(key) < 0) return { ok: false, reason: "type" };
+    var resident = !!inp.resident;
+    var opts = {
+      healthObject: !!inp.healthObject,
+      union: !!inp.union,
+      monthlyInsured: Core.toNonNeg(inp.monthlyInsured),
+      paidBefore: Core.toNonNeg(inp.bonusPaid)
+    };
+    var amount = Core.toNonNeg(inp.amount);
+    if (!(amount > 0)) return { ok: false, reason: "amount" };
+
+    var rule = whTaxRule(key, resident);
+
+    if (inp.mode === "net"){
+      if (key === "50B" && !(opts.monthlyInsured > 0)) return { ok: false, reason: "needsInsured" };
+      var g = whMinGross(amount, key, resident, opts);
+      if (g === null) return { ok: false, reason: "noSolution" };
+      var at = whCalcAt(g, key, resident, opts);
+      return {
+        ok: true, mode: "net", target: amount, gross: g,
+        tax: at.tax, health: at.health, fee: at.fee, net: at.net,
+        key: key, resident: resident, rule: rule
+      };
+    }
+
+    var at2 = whCalcAt(amount, key, resident, opts);
+    return {
+      ok: true, mode: "gross", target: null, gross: amount,
+      tax: at2.tax, health: at2.health, fee: at2.fee, net: at2.net,
+      key: key, resident: resident, rule: rule
+    };
+  }
+  /* CALC-END */
+
+  var TYPE_LABEL = {
+    "9A": "9A 執行業務報酬",
+    "9B": "9B 稿費／演講鐘點費／版稅",
+    "91": "91 競技競賽及機會中獎獎金",
+    "5A": "5A 利息所得",
+    "50P": "50 非每月給付薪資／兼職薪資",
+    "50B": "50 獎金（年終、三節、績效等）"
+  };
+
+  var el = {
+    idResident: document.getElementById("idResident"),
+    idNonResident: document.getElementById("idNonResident"),
+    type: document.getElementById("type"),
+    modeGross: document.getElementById("modeGross"),
+    modeNet: document.getElementById("modeNet"),
+    amount: document.getElementById("amount"),
+    amountLabel: document.getElementById("amountLabel"),
+    amountHint: document.getElementById("amountHint"),
+    healthObject: document.getElementById("healthObject"),
+    union: document.getElementById("union"),
+    unionField: document.getElementById("unionField"),
+    bonusFields: document.getElementById("bonusFields"),
+    monthlyInsured: document.getElementById("monthlyInsured"),
+    bonusPaid: document.getElementById("bonusPaid"),
+    stateNote: document.getElementById("stateNote"),
+    taxSub: document.getElementById("taxSub"),
+    taxAmt: document.getElementById("taxAmt"),
+    taxBrk: document.getElementById("taxBrk"),
+    feeSub: document.getElementById("feeSub"),
+    feeAmt: document.getElementById("feeAmt"),
+    feeBrk: document.getElementById("feeBrk"),
+    detailHead: document.getElementById("detailHead"),
+    detailBody: document.getElementById("detailBody"),
+    warnBox: document.getElementById("warnBox"),
+    copyBtn: document.getElementById("copyBtn"),
+    barTax: document.getElementById("barTax"),
+    barFee: document.getElementById("barFee"),
+    barNet: document.getElementById("barNet")
+  };
+
+  var state = { resident: true, mode: "gross", last: null };
+
+  function money(n){ return Number(n).toLocaleString("en-US"); }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function rateText(key, resident){
+    if (resident){
+      return (key === "50P" || key === "50B") ? "5%" : "10%";
+    }
+    if (key === "50P" || key === "50B") return "6%／18%";
+    return "20%";
+  }
+  function thresholdText(key, resident){
+    if (resident){
+      if (key === "50P" || key === "50B") return "90,501 元以下免扣";
+      if (key === "9B") return "20,010 元起扣（靠每次應扣稅額 ≤2,000 免扣）";
+      return "20,010 元起扣（每次應扣稅額 ≤2,000 免扣）";
+    }
+    if (key === "50P" || key === "50B") return "全月 ≤46,350 元 6%；超過 18%";
+    if (key === "9B") return "單次 ≤5,000 元免扣";
+    return "無免扣門檻，全額扣繳";
+  }
+  function feeSubText(r){
+    var h = r.health;
+    if (h.needsInsured) return "需月投保金額";
+    if (h.exempt === "notObject") return "非健保對象，不扣取";
+    if (h.exempt === "union") return "職業工會免扣";
+    if (h.exempt === "none91") return "不課二代健保";
+    if (r.fee === null) return "無法計算";
+    if (h.below) return "未達扣費門檻";
+    return "2.11%";
+  }
+  function feeBreakHtml(r){
+    var h = r.health;
+    if (h.needsInsured){
+      return "<div><span>月投保金額</span><span>未輸入</span></div>";
+    }
+    if (r.key === "50B"){
+      return "<div><span>月投保金額 × 4（門檻）</span><span>" + money(h.quota) + "</span></div>"
+        + "<div><span>全年累計超過門檻</span><span>" + money(h.over) + "</span></div>"
+        + "<div><span>費基（本次獎金與超過額取小）</span><span>" + money(h.base) + "</span></div>"
+        + "<div><span>補充保費</span><span>" + money(r.fee) + "</span></div>";
+    }
+    return "<div><span>計費金額</span><span>" + money(h.base) + "</span></div>"
+      + "<div><span>費率</span><span>2.11%</span></div>"
+      + "<div><span>補充保費</span><span>" + money(r.fee) + "</span></div>";
+  }
+
+  function showEmpty(msg){
+    state.last = null;
+    el.taxSub.textContent = "尚未輸入";
+    el.taxAmt.innerHTML = "—<small>元</small>";
+    el.taxBrk.innerHTML = "";
+    el.feeSub.textContent = "尚未輸入";
+    el.feeAmt.innerHTML = "—<small>元</small>";
+    el.feeBrk.innerHTML = "";
+    el.detailHead.textContent = "尚未輸入";
+    el.detailBody.innerHTML = '<tr><td>—</td><td>—</td><td>' + esc(msg || "請輸入給付金額") + "</td></tr>";
+    el.warnBox.style.display = "none";
+    el.copyBtn.disabled = true;
+    el.barTax.textContent = "—";
+    el.barFee.textContent = "—";
+    el.barNet.textContent = "—";
+    el.stateNote.textContent = msg || "請輸入給付金額，即可顯示扣繳稅額與二代健保補充保費。";
+  }
+
+  function render(){
+    var key = el.type.value;
+    var resident = state.resident;
+    var mode = state.mode;
+    var unionAllowed = (key === "9A" || key === "9B" || key === "50P");
+
+    var r = calcWithholding({
+      key: key, resident: resident, mode: mode,
+      amount: el.amount.value,
+      healthObject: el.healthObject.checked,
+      union: unionAllowed && el.union.checked,
+      monthlyInsured: el.monthlyInsured.value,
+      bonusPaid: el.bonusPaid.value
+    });
+
+    if (!r.ok){
+      if (r.reason === "amount") showEmpty("請輸入給付金額（大於 0）。");
+      else if (r.reason === "needsInsured") showEmpty("獎金二代健保需要月投保金額；請先輸入月投保金額，或切回「含稅（內扣）」只算稅額。");
+      else if (r.reason === "noSolution") showEmpty("找不到可達成此實拿金額的毛額，請確認金額是否過大。");
+      else showEmpty("請確認輸入內容。");
+      return;
+    }
+    state.last = r;
+
+    el.taxSub.textContent = rateText(key, resident) + " ・ " + (r.tax > 0 ? "應扣繳" : "免扣繳") + (mode === "net" ? "（已回推毛額）" : "");
+    el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
+    el.taxBrk.innerHTML =
+        "<div><span>給付總額（毛額）</span><span>" + money(r.gross) + "</span></div>"
+      + "<div><span>扣繳率</span><span>" + esc(rateText(key, resident)) + "</span></div>"
+      + "<div><span>起扣點</span><span>" + esc(thresholdText(key, resident)) + "</span></div>"
+      + "<div><span>應扣繳稅額</span><span>" + money(r.tax) + "</span></div>";
+
+    if (r.fee === null){
+      el.feeSub.textContent = "需補資料";
+      el.feeAmt.innerHTML = "—<small>元</small>";
+      el.feeBrk.innerHTML = "<div><span>月投保金額</span><span>尚未輸入</span></div>";
+    } else {
+      el.feeSub.textContent = feeSubText(r);
+      el.feeAmt.innerHTML = money(r.fee) + "<small>元</small>";
+      el.feeBrk.innerHTML = feeBreakHtml(r);
+    }
+
+    var modeLabel = mode === "net" ? "實拿（稅外加反推）" : "含稅（內扣）";
+    var rows = "";
+    rows += "<tr><td>所得類別</td><td>" + esc(TYPE_LABEL[key]) + "</td><td>" + esc(resident ? "居住者" : "非居住者") + "</td></tr>";
+    rows += "<tr><td>計價方式</td><td>" + esc(modeLabel) + "</td><td>" + (mode === "net" ? "目標實拿 " + money(r.target) + " 元" : "直接輸入毛額") + "</td></tr>";
+    rows += "<tr><td>給付總額（毛額）</td><td>" + money(r.gross) + "</td><td>" + (mode === "net" ? "最小可達成毛額" : "輸入的給付金額") + "</td></tr>";
+    rows += "<tr><td>扣繳率／起扣點</td><td>" + esc(rateText(key, resident)) + "</td><td>" + esc(thresholdText(key, resident)) + "</td></tr>";
+    rows += "<tr><td>應扣繳稅額</td><td>" + money(r.tax) + "</td><td>角以下無條件捨去</td></tr>";
+    rows += "<tr><td>二代健保補充保費</td><td>" + (r.fee === null ? "—" : money(r.fee)) + "</td><td>" + esc(feeSubText(r)) + "</td></tr>";
+    rows += "<tr class=\"total\"><td>所得人實拿</td><td>" + (r.net === null ? "—" : money(r.net)) + "</td><td>" + (mode === "net" ? "實拿 ≥ 目標 " + money(r.target) + " 元" : "毛額 − 稅 − 保費") + "</td></tr>";
+    el.detailBody.innerHTML = rows;
+    el.detailHead.textContent = TYPE_LABEL[key] + " ・ " + (resident ? "居住者" : "非居住者");
+
+    var warns = [];
+    if (key === "9B" && resident){
+      warns.push("9B 居住者沒有 5,000 元免扣的條文但書，是靠「每次應扣稅額 ≤2,000 元」免扣；給付 20,000 元以下免扣，20,010 元以上才扣 10%。");
+    }
+    if (key === "91"){
+      warns.push("競技競賽及機會中獎獎金不課二代健保；政府舉辦之獎券中獎獎金另有每聯（組、注）5,000 元免扣／超過 20% 扣繳的規定，本頁只算一般 91。");
+    }
+    if (key === "5A"){
+      warns.push("一般利息按 10% 扣繳；公債、公司債、金融債券利息同按 10%，短期票券、結構型商品等可能分離課稅，本頁不計算。");
+    }
+    if (key === "9A" || key === "9B"){
+      warns.push("9B 全年合計 18 萬元免稅是年度所得稅的免稅額，與每次扣繳不同；執行業務成本費用也不在扣繳時扣除。");
+    }
+    if (key === "50P" || key === "50B"){
+      warns.push("50 類只涵蓋非每月給付薪資、兼職與獎金；按月固定薪資請用 /withholding/ 頁。");
+    }
+    if (key === "50B" && !(Core.toNonNeg(el.monthlyInsured.value) > 0)){
+      warns.push("獎金二代健保需要月投保金額（4 倍門檻），尚未輸入；目前二代健保未計算。");
+    }
+    if (!el.healthObject.checked){
+      warns.push("已選「非健保保險對象」，二代健保不扣取。");
+    }
+    if (!resident){
+      warns.push("非居住者扣繳稅款應於代扣之日起 10 日內繳納並申報扣繳憑單。50 類非居住者 6%／18% 以全月給付總額判斷，本頁以本次給付金額暫代。");
+    } else {
+      warns.push("居住者扣繳稅款於次月 10 日前繳納，次年 1 月底前申報扣繳憑單（遇例假日順延）。");
+    }
+    if (mode === "net"){
+      warns.push("實拿模式會找出「最小毛額」使實拿不低於目標；因門檻與進位，實拿可能略高於目標。");
+    }
+    warns.push("未達扣繳標準仍應列單申報（全年給付未超過 1,000 元等例外）。本頁為速算，年度所得稅與成本費用另計。");
+
+    el.warnBox.innerHTML = warns.map(function(w){ return "・" + w; }).join("<br>");
+    el.warnBox.style.display = "";
+
+    el.barTax.textContent = money(r.tax);
+    el.barFee.textContent = r.fee === null ? "—" : money(r.fee);
+    el.barNet.textContent = r.net === null ? "—" : money(r.net);
+    el.copyBtn.disabled = false;
+
+    el.stateNote.textContent = "已計算；修改身分、所得類別、計價方式或金額會即時重算。";
+  }
+
+  function syncFields(resetBonus){
+    var key = el.type.value;
+    var showUnion = (key === "9A" || key === "9B" || key === "50P");
+    var showBonus = (key === "50B");
+    el.unionField.style.display = showUnion ? "" : "none";
+    if (!showUnion) el.union.checked = false;
+    el.bonusFields.style.display = showBonus ? "" : "none";
+    if (!showBonus && resetBonus){
+      el.monthlyInsured.value = "0";
+      el.bonusPaid.value = "0";
+    }
+    el.type.disabled = false;
+  }
+
+  function setResident(r){
+    state.resident = r;
+    el.idResident.classList.toggle("on", r);
+    el.idNonResident.classList.toggle("on", !r);
+    render();
+  }
+
+  function setMode(m){
+    state.mode = m;
+    el.modeGross.classList.toggle("on", m === "gross");
+    el.modeNet.classList.toggle("on", m === "net");
+    el.amountLabel.innerHTML = (m === "net" ? "希望實拿金額（稅外加反推）" : "給付金額（含稅內扣）") + '<small id="amountHint">' + (m === "net" ? "找最小毛額，使實拿不低於此金額" : "以給付總額計算扣繳") + "</small>";
+    render();
+  }
+
+  function copyResult(){
+    var r = state.last;
+    if (!r) return;
+    var lines = [];
+    lines.push("【各類所得扣繳試算（116 年度）】");
+    lines.push("所得類別：" + TYPE_LABEL[r.key]);
+    lines.push("所得人身分：" + (r.resident ? "居住者" : "非居住者"));
+    lines.push("計價方式：" + (r.mode === "net" ? "實拿（稅外加反推）" : "含稅（內扣）"));
+    lines.push("給付總額（毛額）：" + money(r.gross) + " 元");
+    lines.push("扣繳率：" + rateText(r.key, r.resident) + "；起扣點：" + thresholdText(r.key, r.resident));
+    lines.push("應扣繳稅額：" + money(r.tax) + " 元");
+    lines.push("二代健保補充保費：" + (r.fee === null ? "未計算（需月投保金額）" : money(r.fee) + " 元") + (r.fee === null ? "" : "（" + feeSubText(r) + "）"));
+    lines.push("所得人實拿：" + (r.net === null ? "未計算" : money(r.net) + " 元"));
+    if (r.mode === "net") lines.push("目標實拿：" + money(r.target) + " 元");
+    lines.push("");
+    lines.push("※ 居住者次月 10 日前繳納扣繳稅款、次年 1 月底前申報扣繳憑單；非居住者代扣之日起 10 日內繳納並申報。");
+    lines.push("※ 本頁僅為速算，未達扣繳標準仍應列單申報；年度所得稅與成本費用另計。");
+    lines.push("※ 僅供參考，實際以國稅局與健保署規定為準。");
+
+    var text = lines.join("\n");
+    var done = function(){
+      var b = el.copyBtn;
+      b.textContent = "已複製 ✓";
+      b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){
+        b.textContent = "複製試算結果";
+        b.classList.remove("done");
+      }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("請手動複製：", text); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  el.idResident.addEventListener("click", function(){ setResident(true); });
+  el.idNonResident.addEventListener("click", function(){ setResident(false); });
+  el.modeGross.addEventListener("click", function(){ setMode("gross"); });
+  el.modeNet.addEventListener("click", function(){ setMode("net"); });
+  el.type.addEventListener("change", function(){ syncFields(true); render(); });
+  [el.amount, el.monthlyInsured, el.bonusPaid].forEach(function(node){
+    node.addEventListener("input", render);
+  });
+  [el.healthObject, el.union].forEach(function(node){
+    node.addEventListener("change", render);
+  });
+  el.copyBtn.addEventListener("click", copyResult);
+
+  syncFields(false);
+  setMode("gross");
+  setResident(true);
+  render();
+})();
+</script>
+</body>
+</html>

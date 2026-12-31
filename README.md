@@ -7,11 +7,15 @@
 ```
 tool.kscpb.com/                   工具選單首頁
 tool.kscpb.com/labor-insurance/   勞健保三合一保費試算
-tool.kscpb.com/rent/              租金扣繳與二代健保補充保費試算
+tool.kscpb.com/overtime/          加班費＆休假出勤工資試算
+tool.kscpb.com/annual-leave/      特休天數＆未休折現試算
+tool.kscpb.com/severance/         資遣費＆預告工資＆謀職假試算
 tool.kscpb.com/withholding/       薪資所得扣繳稅額試算
+tool.kscpb.com/rent/              租金扣繳與二代健保補充保費試算
+tool.kscpb.com/other-withholding/ 各類所得扣繳＆免扣繳門檻速查
 tool.kscpb.com/supplementary/     二代健保補充保費（單位／個人）
-tool.kscpb.com/estate/            遺產稅與贈與稅（115／116 年度可切換）
 tool.kscpb.com/income-tax/        綜合所得稅申報指南與試算（115／116 年度可切換）
+tool.kscpb.com/estate/            遺產稅與贈與稅（115／116 年度可切換）
 tool.kscpb.com/insure-unit/       要不要成立勞健保投保單位（互動判斷）
 tool.kscpb.com/<工具名>/           以後新增的工具放這裡
 ```
@@ -24,6 +28,10 @@ tool.kscpb.com/<工具名>/           以後新增的工具放這裡
 | 用途 | 網址 |
 |---|---|
 | 勞健保保費試算 | `https://tool.kscpb.com/labor-insurance/` |
+| 加班費試算 | `https://tool.kscpb.com/overtime/` |
+| 特休天數試算 | `https://tool.kscpb.com/annual-leave/` |
+| 資遣費試算 | `https://tool.kscpb.com/severance/` |
+| 各類所得扣繳速查 | `https://tool.kscpb.com/other-withholding/` |
 | 租金扣繳試算 | `https://tool.kscpb.com/rent/` |
 | 薪資扣繳試算 | `https://tool.kscpb.com/withholding/` |
 | 補充保費試算 | `https://tool.kscpb.com/supplementary/` |
@@ -58,14 +66,32 @@ DNS 在 Namecheap → Advanced DNS：
 
 ## 新增一個工具（不用碰 DNS）
 
-1. 在專案根目錄建一個資料夾，例如 `overtime/`。
-2. 把工具做成單一 `overtime/index.html`（CSS/JS 全部內嵌，無外部依賴）。
-3. 打開根目錄的 `index.html`，找到 `<!-- 新增工具 -->` 註解下方，
+1. 在專案根目錄建一個資料夾，例如 `xxx/`。
+2. 把工具做成單一 `xxx/index.html`（CSS/JS 全部內嵌，無外部依賴）。
+3. 打開根目錄的 `index.html`，在對應分類的 `<div class="tools" id="...">` 裡
    複製整段 `<a class="tool"> … </a>`，改 `href`、標題、說明、`<span class="path">` 與標籤。
-   工具數量會自動更新。
+   卡片數由各分類的 `span.count` 自動計算（`hrCount`／`taxCount`／`indCount`／`flowCount`）。
+   目前分類：勞資與人事試算、扣繳與健保補充保費、個人稅務試算、行政與登記流程。
 4. `git add -A` → `git commit -m "新增加班費試算"` → `git push`（本機需用 token 的指令，見 [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md)）。
 
-網址就是 `https://tool.kscpb.com/overtime/`，**DNS 不用再動**。
+網址就是 `https://tool.kscpb.com/xxx/`，**DNS 不用再動**。
+
+---
+
+## 2026-12-31 新增 4 個試算工具
+
+| 網址 | 內容 | 資料夾 |
+|---|---|---|
+| `/overtime/` | 加班費＆休假出勤工資試算（平日／休息日／國定假日／例假；月薪、時薪） | `overtime/` |
+| `/annual-leave/` | 特休天數＆未休折現（週年制、曆年制） | `annual-leave/` |
+| `/severance/` | 資遣費、預告工資、資遣通報與發放期限（勞退新制） | `severance/` |
+| `/other-withholding/` | 各類所得扣繳＆二代健保速查（9A／9B／91／5A／50；含稅、實拿反推） | `other-withholding/` |
+
+- 規格書：`SPEC-NEW-TOOLS-2026-12-31.md`（審閱修訂版）；備份：`SPEC-NEW-TOOLS-2026-12-31.md.bak-20261231`（僅本機，未入 git）。
+- 共用核心：`_shared/tools-core.js`（日期／數值純函式）。4 頁的 `<script>` 內都有 `/* CORE-BEGIN */ … /* CORE-END */`，
+  改核心後執行 `python _shared/inject_core.py` 同步四頁；`python verify/verify_common.py` 會檢查是否一致。
+- 驗證：`node overtime/_verify.js`、`node annual-leave/_verify.js`、`node severance/_verify.js`、`node other-withholding/_verify.js`。
+- 計算函式都在 `/* CALC-BEGIN */ … /* CALC-END */`，`_verify.js` 直接抽頁面同一份函式，不另抄公式。
 
 ---
 
