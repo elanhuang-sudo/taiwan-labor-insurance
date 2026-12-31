@@ -24,13 +24,11 @@
   .wrap{max-width:920px;margin:0 auto;padding:24px 16px 40px;width:100%;flex:1}
 
   header.hero{
-    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
-    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 88% 108%,rgba(56,189,248,.35),transparent 62%),
+      linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:visible;
     box-shadow:var(--shadow);
-  }
-  header.hero::after{
-    content:"";position:absolute;inset:auto -70px -140px auto;width:360px;height:360px;border-radius:50%;
-    background:radial-gradient(circle,rgba(56,189,248,.35),transparent 65%);
   }
   .year-tag{
     display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;
@@ -155,7 +153,7 @@
   }
 
   /* ---------- 快速導覽 ---------- */
-  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:60}
   .quicknav a{
     color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
     padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
@@ -164,6 +162,34 @@
   .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
   @media print{.quicknav{display:none!important}}
 
+
+  /* ---------- 膠囊下拉選單 ---------- */
+  .quicknav .qitem{position:relative;display:inline-block}
+  .quicknav .qitem > a{cursor:pointer}
+  .quicknav .qitem > a::after{content:" ▾";font-size:10px;opacity:.75;margin-left:2px}
+  .qdrop{
+    display:none;position:absolute;left:0;top:100%;padding-top:10px;z-index:30;min-width:300px;
+  }
+  .qitem.open > .qdrop{display:block}
+  .qdrop-in{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 14px 36px -10px rgba(15,23,42,.35);padding:8px;
+    max-height:70vh;overflow-y:auto;
+  }
+  .qdrop-in a{
+    display:block;padding:8px 10px;border-radius:9px;text-decoration:none;
+    font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;white-space:normal;
+    background:transparent;border:1px solid transparent;
+  }
+  .qdrop-in a:hover,.qdrop-in a:focus-visible{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;outline:none}
+  .qdrop-in a .qp{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .qdrop-in .qall{margin-top:4px;border-top:1px dashed var(--line);padding-top:6px;font-size:12px;color:#1d4ed8}
+  .qdrop-in .qall a{color:#1d4ed8;font-size:12px;background:transparent}
+  .qdrop-in .qall a:hover{background:#eff6ff}
+  @media (max-width:700px){
+    .qdrop{min-width:240px;left:auto;right:auto}
+  }
+  @media print{.qdrop{display:none!important}}
 </style>
 </head>
 <body>
@@ -174,10 +200,53 @@
     <h1>小工具</h1>
     <p>勞動法規與行政相關的快速試算，以及公司設立、增資流程指引。資料取自政府公開資料，不需登入、不需安裝。</p>
     <nav class="quicknav" aria-label="分類導覽">
-      <a href="#cat-hr">勞資與人事試算</a>
-      <a href="#cat-tax">扣繳與健保補充保費</a>
-      <a href="#cat-ind">個人稅務試算</a>
-      <a href="#cat-flow">行政與登記流程</a>
+      <div class="qitem">
+        <a href="#cat-hr" aria-haspopup="true" aria-expanded="false">勞資與人事試算</a>
+        <div class="qdrop" role="group" aria-label="勞資與人事試算">
+          <div class="qdrop-in">
+        <a href="labor-insurance/">勞健保三合一保費試算<span class="qp">/labor-insurance/</span></a>
+        <a href="overtime/">加班費＆休假出勤工資試算<span class="qp">/overtime/</span></a>
+        <a href="annual-leave/">特休天數＆未休折現試算<span class="qp">/annual-leave/</span></a>
+        <a href="severance/">資遣費＆預告工資＆謀職假試算<span class="qp">/severance/</span></a>
+        <div class="qall"><a href="#cat-hr">跳到本分類全部工具 ↓</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="qitem">
+        <a href="#cat-tax" aria-haspopup="true" aria-expanded="false">扣繳與健保補充保費</a>
+        <div class="qdrop" role="group" aria-label="扣繳與健保補充保費">
+          <div class="qdrop-in">
+        <a href="withholding/">薪資所得扣繳稅額試算<span class="qp">/withholding/</span></a>
+        <a href="rent/">租金扣繳與補充保費試算<span class="qp">/rent/</span></a>
+        <a href="other-withholding/">各類所得扣繳＆免扣繳門檻速查<span class="qp">/other-withholding/</span></a>
+        <a href="supplementary/">二代健保補充保費<span class="qp">/supplementary/</span></a>
+        <div class="qall"><a href="#cat-tax">跳到本分類全部工具 ↓</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="qitem">
+        <a href="#cat-ind" aria-haspopup="true" aria-expanded="false">個人稅務試算</a>
+        <div class="qdrop" role="group" aria-label="個人稅務試算">
+          <div class="qdrop-in">
+        <a href="income-tax/">綜合所得稅申報指南與試算<span class="qp">/income-tax/</span></a>
+        <a href="estate/">遺產稅與贈與稅<span class="qp">/estate/</span></a>
+        <div class="qall"><a href="#cat-ind">跳到本分類全部工具 ↓</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="qitem">
+        <a href="#cat-flow" aria-haspopup="true" aria-expanded="false">行政與登記流程</a>
+        <div class="qdrop" role="group" aria-label="行政與登記流程">
+          <div class="qdrop-in">
+        <a href="insure-unit/">要不要成立勞健保投保單位？<span class="qp">/insure-unit/</span></a>
+        <a href="newco/">有限公司設立流程<span class="qp">/newco/</span></a>
+        <a href="newco-corp/">股份有限公司設立流程<span class="qp">/newco-corp/</span></a>
+        <a href="capinc/">有限公司增資流程<span class="qp">/capinc/</span></a>
+        <a href="capinc-corp/">股份有限公司增資流程<span class="qp">/capinc-corp/</span></a>
+        <div class="qall"><a href="#cat-flow">跳到本分類全部工具 ↓</a></div>
+          </div>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -569,5 +638,60 @@
   })();
 </script>
 
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.quicknav .qitem'));
+  if (!items.length) return;
+  function fitDrop(it){
+    var inner = it.querySelector('.qdrop-in');
+    if (!inner) return;
+    var bar = document.querySelector('.sticky');
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var avail = window.innerHeight - it.getBoundingClientRect().bottom - 10 - barH - 14;
+    inner.style.maxHeight = Math.max(140, Math.min(Math.round(window.innerHeight * 0.7), Math.floor(avail))) + 'px';
+  }
+  function closeAll(except){
+    items.forEach(function(it){
+      if (it === except) return;
+      it.classList.remove('open');
+      var a = it.querySelector('a');
+      if (a) a.setAttribute('aria-expanded', 'false');
+    });
+  }
+  items.forEach(function(it){
+    var trigger = it.querySelector('a');
+    var drop = it.querySelector('.qdrop');
+    if (!trigger || !drop) return;
+    function open(){
+      closeAll(it);
+      it.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      fitDrop(it);
+    }
+    function close(){
+      it.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    it.addEventListener('mouseenter', open);
+    it.addEventListener('mouseleave', close);
+    it.addEventListener('focusin', open);
+    it.addEventListener('focusout', function(e){
+      if (!it.contains(e.relatedTarget)) close();
+    });
+    drop.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('a')) close();
+    });
+  });
+  window.addEventListener('resize', function(){
+    items.forEach(function(it){ if (it.classList.contains('open')) fitDrop(it); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAll(null);
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || !e.target.closest('.quicknav')) closeAll(null);
+  });
+})();
+</script>
 </body>
 </html>

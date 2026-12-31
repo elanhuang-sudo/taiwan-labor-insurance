@@ -26,13 +26,10 @@
   .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
 
   header.hero{
-    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
-    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 90% 112%,rgba(45,212,191,.32),transparent 65%),
+      linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);
+    color:#fff;border-radius:var(--radius);padding:32px 24px 28px;position:relative;overflow:visible;
     box-shadow:var(--shadow);
-  }
-  header.hero::after{
-    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;
-    background:radial-gradient(circle,rgba(45,212,191,.32),transparent 65%);
   }
   .backwrap{margin-bottom:14px;position:relative;z-index:2}
   .backlink{
@@ -234,7 +231,7 @@
 
 
   /* ---------- 快速導覽 ---------- */
-  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:60}
   .quicknav a{
     color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
     padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
@@ -243,6 +240,31 @@
   .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
   @media print{.quicknav{display:none!important}}
 
+
+  /* ---------- 膠囊下拉選單 ---------- */
+  .quicknav .qitem{position:relative;display:inline-block}
+  .quicknav .qitem > a{cursor:pointer}
+  .quicknav .qitem > a::after{content:" ▾";font-size:10px;opacity:.75;margin-left:2px}
+  .quicknav .qdrop{
+    display:none;position:absolute;left:0;top:100%;padding-top:10px;z-index:30;min-width:300px;
+  }
+  .quicknav .qitem.open > .qdrop{display:block}
+  .quicknav .qdrop-in{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 14px 36px -10px rgba(15,23,42,.35);padding:8px;
+    max-height:70vh;overflow-y:auto;
+  }
+  .quicknav .qdrop-in a{
+    display:block;padding:8px 10px;border-radius:9px;text-decoration:none;
+    font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;white-space:normal;
+    background:transparent;border:1px solid transparent;
+  }
+  .quicknav .qdrop-in a:hover,.quicknav .qdrop-in a:focus-visible{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;outline:none}
+  .quicknav .qdrop-in a .qp{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .quicknav .qdrop-in .qall{margin-top:4px;border-top:1px dashed var(--line);padding-top:6px;font-size:12px;color:#1d4ed8}
+  .quicknav .qdrop-in .qall a{color:#1d4ed8;font-size:12px;background:transparent}
+  .quicknav .qdrop-in .qall a:hover{background:#eff6ff}
+  @media print{.quicknav .qdrop{display:none!important}}
 </style>
 </head>
 <body>
@@ -1023,5 +1045,111 @@ var Core = (function(){
 })();
 </script>
 
+<script>
+(function(){
+  var TOOLS = [
+    ["勞資與人事", [
+      ["labor-insurance/", "勞健保三合一保費試算"],
+      ["overtime/", "加班費＆休假出勤工資試算"],
+      ["annual-leave/", "特休天數＆未休折現試算"],
+      ["severance/", "資遣費＆預告工資＆謀職假試算"]
+    ]],
+    ["扣繳與健保", [
+      ["withholding/", "薪資所得扣繳稅額試算"],
+      ["rent/", "租金扣繳與補充保費試算"],
+      ["other-withholding/", "各類所得扣繳＆免扣繳門檻速查"],
+      ["supplementary/", "二代健保補充保費"]
+    ]],
+    ["個人稅務", [
+      ["income-tax/", "綜合所得稅申報指南與試算"],
+      ["estate/", "遺產稅與贈與稅"]
+    ]],
+    ["行政與登記", [
+      ["insure-unit/", "要不要成立勞健保投保單位？"],
+      ["newco/", "有限公司設立流程"],
+      ["newco-corp/", "股份有限公司設立流程"],
+      ["capinc/", "有限公司增資流程"],
+      ["capinc-corp/", "股份有限公司增資流程"]
+    ]]
+  ];
+  var nav = document.querySelector(".quicknav");
+  if (!nav) return;
+  var anchors = Array.prototype.slice.call(nav.querySelectorAll(":scope > a"));
+  if (!anchors.length) return;
+  anchors.forEach(function(a){
+    var item = document.createElement("div");
+    item.className = "qitem";
+    a.parentNode.insertBefore(item, a);
+    item.appendChild(a);
+    a.setAttribute("aria-haspopup", "true");
+    a.setAttribute("aria-expanded", "false");
+
+    var drop = document.createElement("div");
+    drop.className = "qdrop";
+    var inner = document.createElement("div");
+    inner.className = "qdrop-in";
+    var html = '<a href="../" style="font-weight:800">← 工具列表</a>';
+    TOOLS.forEach(function(g){
+      html += '<div style="font-size:11px;color:#64748b;font-weight:800;letter-spacing:.04em;margin:6px 10px 2px">' + g[0] + '</div>';
+      g[1].forEach(function(t){
+        html += '<a href="../' + t[0] + '">' + t[1] + '<span class="qp">/' + t[0] + '</span></a>';
+      });
+    });
+    inner.innerHTML = html;
+    drop.appendChild(inner);
+    item.appendChild(drop);
+  });
+
+  function fitDrop(it){
+    var inner = it.querySelector(".qdrop-in");
+    if (!inner) return;
+    var bar = document.querySelector(".sticky");
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var avail = window.innerHeight - it.getBoundingClientRect().bottom - 10 - barH - 14;
+    inner.style.maxHeight = Math.max(140, Math.min(Math.round(window.innerHeight * 0.7), Math.floor(avail))) + "px";
+  }
+  function closeAll(except){
+    Array.prototype.forEach.call(nav.querySelectorAll(".qitem"), function(it){
+      if (it === except) return;
+      it.classList.remove("open");
+      var a = it.querySelector(":scope > a");
+      if (a) a.setAttribute("aria-expanded", "false");
+    });
+  }
+  Array.prototype.forEach.call(nav.querySelectorAll(".qitem"), function(it){
+    var trigger = it.querySelector(":scope > a");
+    var drop = it.querySelector(".qdrop");
+    if (!trigger || !drop) return;
+    function open(){
+      closeAll(it);
+      it.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+      fitDrop(it);
+    }
+    function close(){
+      it.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+    it.addEventListener("mouseenter", open);
+    it.addEventListener("mouseleave", close);
+    it.addEventListener("focusin", open);
+    it.addEventListener("focusout", function(e){
+      if (!it.contains(e.relatedTarget)) close();
+    });
+    drop.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest("a")) close();
+    });
+  });
+  window.addEventListener("resize", function(){
+    Array.prototype.forEach.call(nav.querySelectorAll(".qitem.open"), fitDrop);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeAll(null);
+  });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest || !e.target.closest(".quicknav")) closeAll(null);
+  });
+})();
+</script>
 </body>
 </html>
