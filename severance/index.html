@@ -230,26 +230,6 @@
   .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
   @media print{.quicknav{display:none!important}}
 
-  /* ---------- 頁首懸停選單：游標移到最上方就顯示 ---------- */
-  .topdock{position:fixed;top:0;left:0;right:0;z-index:300;height:0}
-  .topdock-trigger{position:fixed;top:0;left:0;right:0;height:16px;z-index:299}
-  .topdock-panel{
-    position:fixed;top:0;left:0;right:0;z-index:300;
-    background:rgba(15,23,42,.97);backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(15,23,42,.4);
-    transform:translateY(-110%);transition:transform .18s ease;
-    padding:12px 16px calc(12px + env(safe-area-inset-top));
-  }
-  .topdock.open .topdock-panel{transform:translateY(0)}
-  .topdock-inner{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-  .topdock-inner a{
-    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
-    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
-    border:1px solid rgba(255,255,255,.18);transition:.15s;
-  }
-  .topdock-inner a:hover,.topdock-inner a:focus-visible{background:rgba(255,255,255,.24);color:#fff;outline:none}
-  .topdock-inner a.topdock-home{background:rgba(255,255,255,.18)}
-  @media print{.topdock{display:none!important}}
 </style>
 </head>
 <body>
@@ -826,44 +806,5 @@ var Core = (function(){
 })();
 </script>
 
-<div class="topdock" id="topdock">
-  <div class="topdock-trigger" aria-hidden="true"></div>
-  <nav class="topdock-panel" aria-label="頁首快速選單">
-    <div class="topdock-inner">
-      <a class="topdock-home" href="../">← 工具列表</a>
-      <a href="#calc">試算</a>
-      <a href="#deadline">合規期限</a>
-      <a href="#detail">明細</a>
-      <a href="#ref">法源說明</a>
-    </div>
-  </nav>
-</div>
-<script>
-(function(){
-  var dock = document.getElementById("topdock");
-  if (!dock) return;
-  var panel = dock.querySelector(".topdock-panel");
-  var trigger = dock.querySelector(".topdock-trigger");
-  if (!panel || !trigger) return;
-  var timer = null;
-  function open(){ clearTimeout(timer); dock.classList.add("open"); }
-  function close(){ timer = setTimeout(function(){ dock.classList.remove("open"); }, 220); }
-  trigger.addEventListener("mouseenter", open);
-  panel.addEventListener("mouseenter", open);
-  trigger.addEventListener("mouseleave", close);
-  panel.addEventListener("mouseleave", close);
-  panel.addEventListener("focusin", open);
-  panel.addEventListener("focusout", function(e){
-    if (!panel.contains(e.relatedTarget)) close();
-  });
-  trigger.addEventListener("click", function(){ open(); });
-  panel.addEventListener("click", function(e){
-    if (e.target.closest && e.target.closest("a")){
-      clearTimeout(timer);
-      setTimeout(function(){ dock.classList.remove("open"); }, 120);
-    }
-  });
-})();
-</script>
 </body>
 </html>
