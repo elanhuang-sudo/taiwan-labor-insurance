@@ -153,6 +153,16 @@
     .tool .ic svg{width:22px;height:22px}
     .tool h3{font-size:16px}
   }
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  @media print{.quicknav{display:none!important}}
 </style>
 </head>
 <body>
@@ -162,9 +172,15 @@
     <div class="year-tag">tool.kscpb.com</div>
     <h1>小工具</h1>
     <p>勞動法規與行政相關的快速試算，以及公司設立、增資流程指引。資料取自政府公開資料，不需登入、不需安裝。</p>
+    <nav class="quicknav" aria-label="分類導覽">
+      <a href="#cat-hr">勞資與人事試算</a>
+      <a href="#cat-tax">扣繳與健保補充保費</a>
+      <a href="#cat-ind">個人稅務試算</a>
+      <a href="#cat-flow">行政與登記流程</a>
+    </nav>
   </header>
 
-  <div class="sechead">
+  <div class="sechead" id="cat-hr">
     <h2>勞資與人事試算</h2>
     <span class="count" id="hrCount">4</span>
   </div>
@@ -259,7 +275,7 @@
 
   </div>
 
-  <div class="sechead">
+  <div class="sechead" id="cat-tax">
     <h2>扣繳與健保補充保費</h2>
     <span class="count" id="taxCount">4</span>
   </div>
@@ -354,7 +370,7 @@
 
   </div>
 
-  <div class="sechead">
+  <div class="sechead" id="cat-ind">
     <h2>個人稅務試算</h2>
     <span class="count" id="indCount">2</span>
   </div>
@@ -404,7 +420,7 @@
 
   </div>
 
-  <div class="sechead">
+  <div class="sechead" id="cat-flow">
     <h2>行政與登記流程</h2>
     <span class="count" id="flowCount">5</span>
   </div>

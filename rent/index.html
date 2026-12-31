@@ -235,6 +235,16 @@
     details .body{display:block}
   }
   .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  @media print{.quicknav{display:none!important}}
 </style>
 </head>
 <body>
@@ -246,10 +256,17 @@
     <div class="year-tag">116 年適用 ・ 扣繳 10% ＋ 補充保費 2.11%</div>
     <h1>租金扣繳與二代健保補充保費試算</h1>
     <p>公司向個人承租房屋，給付租金時要代扣所得稅與補充保費。選好情境、輸入金額，立刻算出扣多少、房東實拿多少、公司實際支出多少。</p>
+
+    <nav class="quicknav" aria-label="頁面導覽">
+      <a href="#calc">試算</a>
+      <a href="#detail">明細</a>
+      <a href="#options">進階選項</a>
+      <a href="#ref">法源說明</a>
+    </nav>
   </header>
 
   <!-- 輸入 -->
-  <section class="card pad">
+  <section class="card pad" id="calc">
     <h2 class="sec">步驟 1 ・ 選擇情境</h2>
 
     <div class="modes">
@@ -301,7 +318,7 @@
   </section>
 
   <!-- 明細 -->
-  <section class="card pad" style="margin-top:16px">
+  <section class="card pad" id="detail" style="margin-top:16px">
     <div class="sechead">
       <h2 class="sec">費用明細 <span class="hint" id="detailHead"></span></h2>
       <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
@@ -322,7 +339,7 @@
   </section>
 
   <!-- 進階 -->
-  <section class="card pad">
+  <section class="card pad" id="options">
     <h2 class="sec">進階選項 <span class="hint">選填，一般情況用預設即可</span></h2>
     <div class="opts">
       <div class="opt">
@@ -353,7 +370,7 @@
   </section>
 
   <!-- 說明 -->
-  <details>
+  <details id="ref">
     <summary>
       <span>計算方式與法源說明</span>
       <span class="arw">▾</span>

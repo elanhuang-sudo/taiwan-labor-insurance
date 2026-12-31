@@ -288,6 +288,16 @@
     details .body{display:block}
   }
   .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  @media print{.quicknav{display:none!important}}
 </style>
 </head>
 <body>
@@ -303,10 +313,17 @@
     </div>
     <h1>薪資所得扣繳稅額試算</h1>
     <p>每月發薪水要扣多少所得稅？先選居住者或非居住者，再依身分選擇扣繳方式，立即算出應扣繳稅額與實領金額。</p>
+
+    <nav class="quicknav" aria-label="頁面導覽">
+      <a href="#calc">試算</a>
+      <a href="#detail">明細</a>
+      <a href="#forms">表單下載</a>
+      <a href="#ref">法源說明</a>
+    </nav>
   </header>
 
   <!-- 輸入 -->
-  <section class="card pad">
+  <section class="card pad" id="calc">
     <h2 class="sec">步驟 1 ・ 選擇納稅義務人身分</h2>
 
     <div class="ids">
@@ -402,7 +419,7 @@
   </section>
 
   <!-- 明細 -->
-  <section class="card pad" style="margin-top:16px">
+  <section class="card pad" id="detail" style="margin-top:16px">
     <div class="sechead">
       <h2 class="sec">扣繳明細 <span class="hint" id="detailHead"></span></h2>
       <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
@@ -423,7 +440,7 @@
   </section>
 
   <!-- 表單下載 -->
-  <section class="card pad">
+  <section class="card pad" id="forms">
     <h2 class="sec">表單與官方資料下載 <span class="hint">財政部北區國稅局</span></h2>
     <div class="dl">
       <div class="dlcard">
@@ -449,7 +466,7 @@
   </section>
 
   <!-- 說明 -->
-  <details>
+  <details id="ref">
     <summary>
       <span>扣繳方式說明與法源</span>
       <span class="arw">▾</span>

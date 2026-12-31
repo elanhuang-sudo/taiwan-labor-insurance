@@ -271,6 +271,16 @@
   @media print{.backwrap{display:none!important}}
   @media print{.yearbar{display:none!important}}
   .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  @media print{.quicknav{display:none!important}}
 </style>
 </head>
 <body>
@@ -286,10 +296,17 @@
     </div>
     <h1>勞健保保費試算：單位應繳 與 員工應繳</h1>
     <p>輸入月薪資（或直接選投保級距），立即看出單位（雇主）與員工（勞工）每月各自要負擔多少勞保、健保與勞退。級距介於兩級之間時，以「較高級數」計算。</p>
+
+    <nav class="quicknav" aria-label="頁面導覽">
+      <a href="#calc">試算</a>
+      <a href="#detail">明細</a>
+      <a href="#options">進階選項</a>
+      <a href="#refBox">級距對照表</a>
+    </nav>
   </header>
 
   <!-- 輸入 -->
-  <section class="card pad" aria-label="投保金額輸入">
+  <section class="card pad" id="calc" aria-label="投保金額輸入">
     <h2 class="sec">輸入投保金額 <span class="hint">鍵入全薪，自動對應投保級距</span></h2>
 
     <div class="field">
@@ -363,7 +380,7 @@
   </div>
 
   <!-- 明細 -->
-  <section class="card pad">
+  <section class="card pad" id="detail">
     <div class="sechead">
       <h2 class="sec">費用明細 <span class="hint" id="detailHead"></span></h2>
       <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
@@ -383,7 +400,7 @@
   </section>
 
   <!-- 進階 -->
-  <section class="card pad">
+  <section class="card pad" id="options">
     <h2 class="sec">進階選項 <span class="hint">選填，不影響上方基本試算</span></h2>
     <div class="opts">
       <div class="opt">

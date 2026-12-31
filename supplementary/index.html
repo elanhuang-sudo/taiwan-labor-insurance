@@ -271,6 +271,16 @@
     details .body{display:block}
   }
   .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+  /* ---------- 快速導覽 ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:2}
+  .quicknav a{
+    color:#dbeafe;font-size:12.5px;font-weight:700;text-decoration:none;
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);transition:.15s;
+  }
+  .quicknav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  @media print{.quicknav{display:none!important}}
 </style>
 </head>
 <body>
@@ -286,10 +296,17 @@
     </div>
     <h1>二代健保補充保費試算</h1>
     <p>補充保費分兩邊算：<b>單位</b>是薪資總額超過投保金額的差額，<b>個人</b>是五項所得就源扣取。選好身分與所得類型，立即算出應繳金額。租金請用租金專頁。</p>
+
+    <nav class="quicknav" aria-label="頁面導覽">
+      <a href="#calc">試算</a>
+      <a href="#detail">明細</a>
+      <a href="#limits">六項所得</a>
+      <a href="#ref">法源說明</a>
+    </nav>
   </header>
 
   <!-- 主分頁 -->
-  <section class="card pad">
+  <section class="card pad" id="calc">
     <h2 class="sec">步驟 1 ・ 要算哪一邊</h2>
     <div class="tabs">
       <button class="tab unit on" id="tabUnit" type="button">
@@ -410,7 +427,7 @@
   </section>
 
   <!-- 明細 -->
-  <section class="card pad" style="margin-top:16px">
+  <section class="card pad" id="detail" style="margin-top:16px">
     <div class="sechead">
       <h2 class="sec">計算明細 <span class="hint" id="detailHead"></span></h2>
       <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
@@ -431,7 +448,7 @@
   </section>
 
   <!-- 六項所得一覽 -->
-  <section class="card pad">
+  <section class="card pad" id="limits">
     <h2 class="sec">六項所得的下限與上限 <span class="hint">健保署公告</span></h2>
     <div class="tbl-wrap">
       <table>
@@ -454,7 +471,7 @@
   </section>
 
   <!-- 說明 -->
-  <details>
+  <details id="ref">
     <summary>
       <span>計算方式、工會投保規則與法源</span>
       <span class="arw">▾</span>
