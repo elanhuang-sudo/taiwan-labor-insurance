@@ -1,11 +1,11 @@
-# 用官方檔案核對 index.html 的 ROWS
-#  勞保：勞保局 ODS「勞工保險普通事故及就業保險合計之保險費分擔金額表」(115.1.1)
-#  健保：健保署「全民健康保險保險費負擔金額表(三)」(115.1.1)
-import json, re, io, sys, os
+# 用官方檔案核對 labor-insurance/index.html 的 ROWS（116 年度）
+#  勞保：勞保局 ODS「勞工保險普通事故及就業保險合計之保險費分擔金額表」(116.1.1)
+#  健保：健保署「全民健康保險保險費負擔金額表(三)」(116.1.1 正式版)
+import json, re, io, sys, os, math
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ODS_JSON = os.path.join(BASE, "verify", "official-bli-115.json")
-NHI_TXT = os.path.join(BASE, "verify", "official-nhi-115.txt")
+ODS_JSON = os.path.join(BASE, "verify", "official-bli-116.json")
+NHI_TXT = os.path.join(BASE, "verify", "official-nhi-116.txt")
 HTML = os.path.join(BASE, "labor-insurance", "index.html")
 REPORT = os.path.join(BASE, "verify", "report.txt")
 
@@ -14,6 +14,10 @@ err = 0
 
 def log(s=""):
     lines.append(s)
+
+def half_up(x):
+    """台灣慣例四捨五入（0.5 進位）。"""
+    return int(math.floor(x + 0.5))
 
 # ---------- 讀官方勞保 ----------
 bli = json.load(open(ODS_JSON, encoding="utf-8"))
@@ -41,88 +45,80 @@ F = {"no": 0, "lv": 1, "li": 2, "le": 3, "wf": 4, "hi": 5, "he": 6, "lp": 7, "ti
 log(f"網頁 ROWS：{len(rows)} 列")
 log()
 
-# ---------- 比對勞保 ----------
-log("=== 勞保（含就保）比對 ===")
-for r in rows:
-    lv = r[F["lv"]]
-    if lv not in bli:
-        continue
-    w = bli[lv]["worker"]
-    e = bli[lv]["employer"]
-    ok = (w == r[F["li"]]) and (e == r[F["le"]])
-    if not ok:
-        log(f"✗ {lv}：網頁 {r[F['li']]}/{r[F['le']]} vs 官方 {w}/{e}")
-        err += 1
-bli_ok = sum(1 for r in rows if r[F["lv"]] in bli)
-log(f"比對 {bli_ok} 級 → " + ("全部相符 ✔" if err == 0 else f"{err} 筆不符 ✘"))
-log()
+# ---------- 勞保（含就保）：依級距對照，含就保 48,200/50,600 ----------
+def expected_bli(lv):
+    if lv <= 11100:
+        return bli[11100]
+    if lv in bli:
+        return bli[lv]
+    if lv <= 48200:
+        return bli[48200]
+    return bli[50600]
 
-# ---------- 比對健保 ----------
-log("=== 健保（本人 / 投保單位）比對 ===")
+log("=== 勞保／就保比對 ===")
 err2 = 0
-nhi_ok = 0
 for r in rows:
     lv = r[F["lv"]]
-    if lv not in nhi:
-        continue
-    nhi_ok += 1
-    w = nhi[lv]["worker"]
-    e = nhi[lv]["employer"]
-    if w != r[F["hi"]]:
-        log(f"✗ {lv} 健保-勞工：網頁 {r[F['hi']]} vs 官方 {w}")
+    e = expected_bli(lv)
+    if e["worker"] != r[F["li"]] or e["employer"] != r[F["le"]]:
+        log(f"✗ {lv}：網頁 {r[F['li']]}/{r[F['le']]} vs 官方 {e['worker']}/{e['employer']}")
         err2 += 1
-    if e != r[F["he"]]:
-        log(f"✗ {lv} 健保-單位：網頁 {r[F['he']]} vs 官方 {e}")
-        err2 += 1
-log(f"比對 {nhi_ok} 級 → " + ("全部相符 ✔" if err2 == 0 else f"{err2} 筆不符 ✘"))
+log(f"比對 {len(rows)} 列 → " + ("全部相符 ✔" if err2 == 0 else f"{err2} 筆不符 ✘"))
 log()
 
-# ---------- 比對勞退（公式：min(max(工資,1500),150000) × 6%）----------
-log("=== 勞退 6%（下限 1,500／上限 150,000）比對 ===")
+# ---------- 健保：低於 30,900 者用第 1 級 ----------
+log("=== 健保（本人 / 投保單位）比對 ===")
 err3 = 0
 for r in rows:
     lv = r[F["lv"]]
-    base = min(max(lv, 1500), 150000)
-    expect = round(base * 0.06)
-    if expect != r[F["lp"]]:
-        log(f"✗ {lv}：網頁 {r[F['lp']]} vs 公式 {expect}")
+    key = lv if lv >= 30900 else 30900
+    e = nhi[key]
+    if e["worker"] != r[F["hi"]] or e["employer"] != r[F["he"]]:
+        log(f"✗ {lv}：網頁 {r[F['hi']]}/{r[F['he']]} vs 官方 {e['worker']}/{e['employer']}")
         err3 += 1
-log(f"比對 {len(rows)} 級 → " + ("全部相符 ✔" if err3 == 0 else f"{err3} 筆不符 ✘"))
+log(f"比對 {len(rows)} 列 → " + ("全部相符 ✔" if err3 == 0 else f"{err3} 筆不符 ✘"))
 log()
 
-# ---------- 比對墊償（勞保投保薪資 × 0.025%，四捨五入）----------
-log("=== 墊償基金 0.025% 比對（四捨五入，非銀行家捨入）===")
+# ---------- 勞退 ----------
+log("=== 勞退 6%（下限 1,500／上限 150,000）比對 ===")
 err4 = 0
+for r in rows:
+    lv = r[F["lv"]]
+    base = min(max(lv, 1500), 150000)
+    expect = half_up(base * 0.06)
+    if expect != r[F["lp"]]:
+        log(f"✗ {lv}：網頁 {r[F['lp']]} vs 公式 {expect}")
+        err4 += 1
+log(f"比對 {len(rows)} 列 → " + ("全部相符 ✔" if err4 == 0 else f"{err4} 筆不符 ✘"))
+log()
 
-def half_up(x):
-    """台灣慣例四捨五入（0.5 進位），避免 Python 內建 round 的銀行家捨入"""
-    import math
-    return int(math.floor(x + 0.5))
-
+# ---------- 墊償 ----------
+log("=== 墊償基金 0.025% 比對（四捨五入，非銀行家捨入）===")
+err5 = 0
 for r in rows:
     lv = r[F["lv"]]
     base = min(max(lv, 11100), 45800)
     expect = half_up(base * 0.00025)
     if expect != r[F["wf"]]:
         log(f"✗ {lv}：網頁 {r[F['wf']]} vs 公式 {expect}（原值 {base * 0.00025}）")
-        err4 += 1
-log(f"比對 {len(rows)} 級 → " + ("全部相符 ✔" if err4 == 0 else f"{err4} 筆不符 ✘"))
+        err5 += 1
+log(f"比對 {len(rows)} 列 → " + ("全部相符 ✔" if err5 == 0 else f"{err5} 筆不符 ✘"))
 log()
 
 # ---------- 合計一致性 ----------
 log("=== 合計＝各項加總 ===")
-err5 = 0
+err6 = 0
 for r in rows:
     if r[F["li"]] + r[F["hi"]] != r[F["ti"]]:
         log(f"✗ {r[F['lv']]} 勞工合計")
-        err5 += 1
+        err6 += 1
     if r[F["le"]] + r[F["wf"]] + r[F["he"]] + r[F["lp"]] != r[F["te"]]:
         log(f"✗ {r[F['lv']]} 單位合計")
-        err5 += 1
-log("全部相符 ✔" if err5 == 0 else f"{err5} 筆不符 ✘")
+        err6 += 1
+log("全部相符 ✔" if err6 == 0 else f"{err6} 筆不符 ✘")
 log()
 
-total = err + err2 + err3 + err4 + err5
+total = err + err2 + err3 + err4 + err5 + err6
 log("=" * 40)
 log("總錯誤數：" + str(total))
 log("結果：" + ("全部通過 ✔" if total == 0 else "有錯誤 ✘"))

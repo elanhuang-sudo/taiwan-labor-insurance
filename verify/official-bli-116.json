@@ -1,0 +1,122 @@
+{
+ "11100": {
+  "worker": 288,
+  "employer": 1010
+ },
+ "12540": {
+  "worker": 326,
+  "employer": 1141
+ },
+ "13500": {
+  "worker": 351,
+  "employer": 1229
+ },
+ "15840": {
+  "worker": 412,
+  "employer": 1442
+ },
+ "16500": {
+  "worker": 429,
+  "employer": 1502
+ },
+ "17280": {
+  "worker": 450,
+  "employer": 1573
+ },
+ "17880": {
+  "worker": 465,
+  "employer": 1627
+ },
+ "19047": {
+  "worker": 495,
+  "employer": 1733
+ },
+ "20008": {
+  "worker": 520,
+  "employer": 1821
+ },
+ "21009": {
+  "worker": 546,
+  "employer": 1912
+ },
+ "22000": {
+  "worker": 572,
+  "employer": 2002
+ },
+ "23100": {
+  "worker": 600,
+  "employer": 2102
+ },
+ "24000": {
+  "worker": 624,
+  "employer": 2184
+ },
+ "25250": {
+  "worker": 657,
+  "employer": 2298
+ },
+ "26400": {
+  "worker": 687,
+  "employer": 2403
+ },
+ "27600": {
+  "worker": 717,
+  "employer": 2511
+ },
+ "28590": {
+  "worker": 743,
+  "employer": 2602
+ },
+ "29500": {
+  "worker": 767,
+  "employer": 2685
+ },
+ "30900": {
+  "worker": 804,
+  "employer": 2812
+ },
+ "31800": {
+  "worker": 827,
+  "employer": 2894
+ },
+ "33300": {
+  "worker": 866,
+  "employer": 3030
+ },
+ "34800": {
+  "worker": 905,
+  "employer": 3167
+ },
+ "36300": {
+  "worker": 944,
+  "employer": 3303
+ },
+ "38200": {
+  "worker": 993,
+  "employer": 3476
+ },
+ "40100": {
+  "worker": 1042,
+  "employer": 3649
+ },
+ "42000": {
+  "worker": 1092,
+  "employer": 3822
+ },
+ "43900": {
+  "worker": 1142,
+  "employer": 3995
+ },
+ "45800": {
+  "worker": 1191,
+  "employer": 4168
+ },
+ "48200": {
+  "worker": 1195,
+  "employer": 4184
+ },
+ "50600": {
+  "worker": 1200,
+  "employer": 4201
+ }
+}

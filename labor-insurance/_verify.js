@@ -34,7 +34,7 @@ ROWS.forEach((r, i) => {
   if (eSum !== r[F.te]) { console.log(`✗ ${r[F.lv]} 雇主合計 ${r[F.te]} ≠ ${eSum}`); errors++; }
 });
 
-// 4. 級數編號 1..58 連續
+// 4. 級數編號 1..57 連續
 const withNo = ROWS.filter(r => r[F.no] > 0);
 withNo.forEach((r, i) => {
   if (r[F.no] !== i + 1) { console.log(`✗ 級數不連續：索引${i} → ${r[F.no]}`); errors++; }
@@ -46,9 +46,17 @@ const near = (a, b) => Math.abs(a - b) <= 1;
 ROWS.forEach(r => {
   const lv = r[F.lv];
   const insBase = Math.min(Math.max(lv, 11100), 45800);
-  const hiBase = Math.max(lv, 29500);
-  const li = insBase * 0.125 * 0.2;
-  const le = insBase * 0.125 * 0.7;
+  const hiBase = Math.max(lv, 30900);
+  let li, le;
+  if (lv > 45800) {
+    // 116 年起就保投保薪資分級表與勞保脫鉤：勞保上限 45,800、就保上限 50,600
+    const jiuBase = lv <= 48200 ? 48200 : 50600;
+    li = insBase * 0.12 * 0.2 + jiuBase * 0.01 * 0.2;
+    le = insBase * 0.12 * 0.7 + jiuBase * 0.01 * 0.7;
+  } else {
+    li = insBase * 0.12 * 0.2 + insBase * 0.01 * 0.2;
+    le = insBase * 0.12 * 0.7 + insBase * 0.01 * 0.7;
+  }
   const hi = hiBase * 0.0517 * 0.3;
   const he = hiBase * 0.0517 * 0.6 * 1.56;
   const lp = Math.min(lv, 150000) * 0.06;
@@ -76,7 +84,7 @@ cases.forEach(([w, exp]) => {
 });
 
 // 7. 抽樣對照原文
-const samples = [[29500, 1196, 5787], [36300, 1471, 7120], [45800, 1855, 8983], [150000, 3472, 20278], [313000, 6000, 28165]];
+const samples = [[30900, 1283, 6169], [36300, 1507, 7247], [45800, 1901, 9143], [150000, 3527, 20471], [313000, 6055, 28358]];
 samples.forEach(([lv, ti, te]) => {
   const r = ROWS.find(x => x[F.lv] === lv);
   const ok = r && r[F.ti] === ti && r[F.te] === te;
