@@ -258,6 +258,7 @@
     .tab.on{display:block;border-color:#94a3b8}
     details .body{display:block}
   }
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -299,7 +300,7 @@
         <label for="estateTotal">遺產總額</label>
         <div class="money">
           <span class="cur">NT$</span>
-          <input id="estateTotal" type="number" inputmode="numeric" min="0" step="1" value="20000000" autocomplete="off" />
+          <input id="estateTotal" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
         </div>
       </div>
       <div class="chips" id="estChips"></div>
@@ -317,7 +318,7 @@
           <label for="giftTotal">本次贈與總額</label>
           <div class="money">
             <span class="cur">NT$</span>
-            <input id="giftTotal" type="number" inputmode="numeric" min="0" step="1" value="5000000" autocomplete="off" />
+            <input id="giftTotal" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
           </div>
         </div>
         <div class="field">
@@ -668,14 +669,36 @@
 
   function renderEstate(Y){
     var total = parseFloat(el.estateTotal.value) || 0;
-    var r = calcEstate(total, Y);
-    state.last = r;
 
     el.taxTitle.textContent = "應納遺產稅";
-    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
     el.netTitle.textContent = "課稅遺產淨額";
     el.netSub.textContent = "總額 − 不計入 − 免稅額 − 扣除額";
     el.barTaxK.textContent = "應納遺產稅";
+
+    if (!(total > 0)){
+      state.last = null;
+      el.copyBtn.disabled = true;
+      el.taxSub.textContent = "請輸入遺產總額";
+      el.taxAmt.innerHTML = "—<small>元</small>";
+      el.netAmt.innerHTML = "—<small>元</small>";
+      el.taxBrk.innerHTML = "";
+      el.netBrk.innerHTML = "";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>請輸入遺產總額後顯示試算結果</td></tr>';
+      el.detailHead.textContent = "尚未輸入金額";
+      el.estNote.innerHTML = "請輸入遺產總額後顯示試算結果。";
+      el.estNote.style.display = "";
+      el.warnBox.style.display = "none";
+      el.barTax.textContent = "—";
+      el.barLv.textContent = "—";
+      el.barNet.textContent = "—";
+      return;
+    }
+
+    var r = calcEstate(total, Y);
+    state.last = r;
+    el.copyBtn.disabled = false;
+
+    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
 
     el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
     el.netAmt.innerHTML = money(r.net) + "<small>元</small>";
@@ -734,14 +757,36 @@
   function renderGift(Y){
     var total = parseFloat(el.giftTotal.value) || 0;
     var used = parseFloat(el.giftUsed.value) || 0;
-    var r = calcGift(total, used, Y);
-    state.last = r;
 
     el.taxTitle.textContent = "應納贈與稅";
-    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
     el.netTitle.textContent = "課稅贈與淨額";
     el.netSub.textContent = "贈與 − 可用免稅額";
     el.barTaxK.textContent = "應納贈與稅";
+
+    if (!(total > 0)){
+      state.last = null;
+      el.copyBtn.disabled = true;
+      el.taxSub.textContent = "請輸入贈與總額";
+      el.taxAmt.innerHTML = "—<small>元</small>";
+      el.netAmt.innerHTML = "—<small>元</small>";
+      el.taxBrk.innerHTML = "";
+      el.netBrk.innerHTML = "";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>請輸入本次贈與總額後顯示試算結果</td></tr>';
+      el.detailHead.textContent = "尚未輸入金額";
+      el.giftNote.innerHTML = "請輸入本次贈與總額後顯示試算結果。";
+      el.giftNote.style.display = "";
+      el.warnBox.style.display = "none";
+      el.barTax.textContent = "—";
+      el.barLv.textContent = "—";
+      el.barNet.textContent = "—";
+      return;
+    }
+
+    var r = calcGift(total, used, Y);
+    state.last = r;
+    el.copyBtn.disabled = false;
+
+    el.taxSub.textContent = "稅率 " + Math.round(r.rate * 100) + "%";
 
     el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";
     el.netAmt.innerHTML = money(r.net) + "<small>元</small>";

@@ -270,6 +270,7 @@
     .tab.on{display:block;border-color:#94a3b8}
     details .body{display:block}
   }
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -311,14 +312,14 @@
           <label for="payrollTotal">每月給付薪資所得總額</label>
           <div class="money unit">
             <span class="cur">NT$</span>
-            <input id="payrollTotal" type="number" inputmode="numeric" min="0" step="1" value="600000" autocomplete="off" />
+            <input id="payrollTotal" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
           </div>
         </div>
         <div class="field">
           <label for="insuredTotal">受僱者當月投保金額總額</label>
           <div class="money unit">
             <span class="cur">NT$</span>
-            <input id="insuredTotal" type="number" inputmode="numeric" min="0" step="1" value="550000" autocomplete="off" />
+            <input id="insuredTotal" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
           </div>
         </div>
       </div>
@@ -349,7 +350,7 @@
           <label for="incomeAmt" id="incomeLabel">單次給付金額</label>
           <div class="money">
             <span class="cur">NT$</span>
-            <input id="incomeAmt" type="number" inputmode="numeric" min="0" step="1" value="30000" autocomplete="off" />
+            <input id="incomeAmt" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
           </div>
         </div>
         <div class="chips" id="chips"></div>
@@ -362,7 +363,7 @@
             <label for="monthlyInsured">月投保金額</label>
             <div class="money">
               <span class="cur">NT$</span>
-              <input id="monthlyInsured" type="number" inputmode="numeric" min="0" step="1" value="45800" autocomplete="off" />
+              <input id="monthlyInsured" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
             </div>
           </div>
           <div class="field">
@@ -377,7 +378,7 @@
           <label for="bonusThis">本次獎金金額</label>
           <div class="money">
             <span class="cur">NT$</span>
-            <input id="bonusThis" type="number" inputmode="numeric" min="0" step="1" value="200000" autocomplete="off" />
+            <input id="bonusThis" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
           </div>
         </div>
         <div class="chips" id="bonusChips"></div>
@@ -702,6 +703,24 @@
     };
   }
 
+  /* ---------- 空狀態 ---------- */
+  function setEmpty(noteEl, msg){
+    state.last = null;
+    el.copyBtn.disabled = true;
+    el.payAmt.innerHTML = "—<small>元</small>";
+    el.keepAmt.innerHTML = "—<small>元</small>";
+    el.payBrk.innerHTML = "";
+    el.keepBrk.innerHTML = "";
+    el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>' + msg + '</td></tr>';
+    el.detailHead.textContent = "尚未輸入金額";
+    el.barPay.textContent = "—";
+    el.barLv.textContent = "—";
+    el.barKeep.textContent = "—";
+    el.warnBox.style.display = "none";
+    noteEl.innerHTML = msg;
+    noteEl.style.display = "";
+  }
+
   /* ---------- 渲染 ---------- */
   function render(){
     if (state.side === "unit"){
@@ -714,12 +733,19 @@
   function renderUnit(){
     var payroll = parseFloat(el.payrollTotal.value) || 0;
     var insured = parseFloat(el.insuredTotal.value) || 0;
-    var r = calcUnit(payroll, insured);
-    state.last = r;
 
     el.paySub.textContent = "單位負擔";
     el.keepSub.textContent = "差額留在公司";
     el.barKeepK.textContent = "計費差額";
+
+    if (!(payroll > 0) || !(insured > 0)){
+      setEmpty(el.unitNote, "請輸入「每月給付薪資所得總額」與「受僱者當月投保金額總額」後顯示試算結果。");
+      return;
+    }
+
+    var r = calcUnit(payroll, insured);
+    state.last = r;
+    el.copyBtn.disabled = false;
 
     el.payAmt.innerHTML = money(r.fee) + "<small>元／月</small>";
     el.keepAmt.innerHTML = money(r.diff) + "<small>元</small>";
@@ -784,22 +810,31 @@
     var isUnion = el.unionMember.checked;
     var r, amount;
 
+    el.paySub.textContent = "扣費單位代扣";
+    el.keepSub.textContent = "所得人實拿";
+    el.barKeepK.textContent = "所得人實拿";
+
     if (state.type === "bonus"){
       var mi = parseFloat(el.monthlyInsured.value) || 0;
       var paid = parseFloat(el.bonusPaid.value) || 0;
       var now = parseFloat(el.bonusThis.value) || 0;
+      if (!(mi > 0) || !(now > 0)){
+        setEmpty(el.personNote, "請輸入「月投保金額」與「本次獎金金額」後顯示試算結果。");
+        return;
+      }
       r = calcBonus(mi, paid, now);
       amount = now;
     } else {
       amount = parseFloat(el.incomeAmt.value) || 0;
+      if (!(amount > 0)){
+        setEmpty(el.personNote, "請輸入單次給付金額後顯示試算結果。");
+        return;
+      }
       r = calcPerson(amount, state.type, isUnion);
     }
 
     state.last = r;
-
-    el.paySub.textContent = "扣費單位代扣";
-    el.keepSub.textContent = "所得人實拿";
-    el.barKeepK.textContent = "所得人實拿";
+    el.copyBtn.disabled = false;
 
     el.payAmt.innerHTML = money(r.fee) + "<small>元</small>";
     el.keepAmt.innerHTML = money(r.keep) + "<small>元</small>";

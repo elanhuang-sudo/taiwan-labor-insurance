@@ -287,6 +287,7 @@
     .mode.on{display:block;border-color:#94a3b8}
     details .body{display:block}
   }
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -353,7 +354,7 @@
         <label for="salary" id="salaryLabel">每月薪資總額</label>
         <div class="money">
           <span class="cur">NT$</span>
-          <input id="salary" type="number" inputmode="numeric" min="0" step="1" value="100000" autocomplete="off" />
+          <input id="salary" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
         </div>
       </div>
       <div class="field" id="depField">
@@ -752,8 +753,31 @@
     var mode = state.mode;
     var identity = state.identity;
 
+    if (!(salary > 0)){
+      state.last = null;
+      el.taxAmt.innerHTML = "—<small>元／月</small>";
+      el.netAmt.innerHTML = "—<small>元／月</small>";
+      el.taxBrk.innerHTML = "";
+      el.netBrk.innerHTML = "";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>請輸入每月薪資總額後顯示扣繳明細</td></tr>';
+      el.detailHead.textContent = "尚未輸入金額";
+      el.pickNote.innerHTML = "請輸入每月薪資總額（全月給付總額），即可即時查表試算應扣繳稅額與實領金額。";
+      el.pickNote.style.display = "";
+      el.warnBox.style.display = "none";
+      el.barTax.textContent = "—";
+      el.barNet.textContent = "—";
+      el.barRate.textContent = "—";
+      if (identity === "nonResident"){
+        el.nrBox.innerHTML = '<div class="nrl"><span class="nrt">請輸入全月給付總額</span><span class="nrd">未超過基本工資 1.5 倍（' + money(NR_THRESHOLD) + ' 元）適用 6%，超過適用 18%。</span></div>';
+      }
+      el.copyBtn.disabled = true;
+      Array.prototype.forEach.call(el.chips.children, function(b){ b.classList.remove("on"); });
+      return;
+    }
+
     var r = calc(salary, mode, dep, identity);
     state.last = r;
+    el.copyBtn.disabled = false;
 
     el.taxAmt.innerHTML = money(r.tax) + "<small>元／月</small>";
     el.netAmt.innerHTML = money(r.net) + "<small>元／月</small>";

@@ -270,6 +270,7 @@
   .backlink:hover{background:rgba(255,255,255,.18);color:#fff}
   @media print{.backwrap{display:none!important}}
   @media print{.yearbar{display:none!important}}
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -295,7 +296,7 @@
       <label for="wage">月薪資總額（全薪）</label>
       <div class="money">
         <span class="cur">NT$</span>
-        <input id="wage" type="number" inputmode="numeric" min="0" step="1" value="36300" autocomplete="off" />
+        <input id="wage" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
       </div>
     </div>
 
@@ -799,6 +800,10 @@
   function buildSelect(){
     el.gradeSel.innerHTML = "";
     var frag = document.createDocumentFragment();
+    var first = document.createElement("option");
+    first.value = "-1";
+    first.textContent = "請選擇級距（或直接輸入月薪）";
+    frag.appendChild(first);
     ROWS.forEach(function(r, i){
       var o = document.createElement("option");
       var lv = r[F.lv], no = r[F.no];
@@ -866,11 +871,35 @@
 
   /* ---- 主渲染 ---- */
   function render(){
-    var r = ROWS[selIdx];
-    var lv = r[F.lv];
     var wageVal = parseFloat(el.wage.value);
     var dep = parseInt(el.dep.value, 10) || 0;
     var mult = depMult(dep);
+
+    if (!(wageVal > 0) || selIdx < 0 || selIdx >= ROWS.length){
+      el.workerAmt.innerHTML = "—<small>元／月</small>";
+      el.employerAmt.innerHTML = "—<small>元／月</small>";
+      el.workerBrk.innerHTML = "";
+      el.employerBrk.innerHTML = "";
+      el.totalAmt.textContent = "NT$ —";
+      el.stripWorker.textContent = "—";
+      el.stripEmployer.textContent = "—";
+      el.barWorker.textContent = "—";
+      el.barEmployer.textContent = "—";
+      el.barLv.textContent = "尚未輸入";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>—</td></tr>';
+      el.detailHead.textContent = "尚未輸入金額";
+      el.pickNote.innerHTML = "請輸入月薪資總額（或直接選擇投保級距），即可即時試算員工與單位的勞保、健保、勞退負擔。";
+      el.pickNote.style.display = "";
+      var prevRow = el.refBody.querySelector("tr.sel");
+      if (prevRow) prevRow.classList.remove("sel");
+      Array.prototype.forEach.call(el.chips.children, function(b){ b.classList.remove("on"); });
+      el.copyBtn.disabled = true;
+      last = null;
+      return;
+    }
+
+    var r = ROWS[selIdx];
+    var lv = r[F.lv];
 
     // 員工：勞保 + 健保（× 眷屬倍數）
     var wIns = r[F.li];
@@ -994,6 +1023,7 @@
       wIns: wIns, wHi: wHi, wTotal: wTotal,
       eIns: eIns, eWf: eWf, eHi: eHi, eLp: eLp, eOa: eOa, eTotal: eTotal
     };
+    el.copyBtn.disabled = false;
   }
 
   /* ---- 複製試算結果 ---- */
@@ -1071,8 +1101,8 @@
     if (isFinite(v) && v > 0){
       selIdx = findLevel(v);
     }
-    if (selIdx < 0 || selIdx >= ROWS.length) selIdx = 0;
-    el.gradeSel.value = selIdx;
+    if (selIdx >= ROWS.length) selIdx = ROWS.length - 1;
+    el.gradeSel.value = selIdx < 0 ? "-1" : selIdx;
     render();
   }
 
@@ -1081,7 +1111,12 @@
   el.yb116.addEventListener("click", function(){ setYear(116); });
   el.wage.addEventListener("input", function(){
     var v = parseFloat(el.wage.value);
-    if (!isFinite(v)) return;
+    if (!isFinite(v) || v <= 0){
+      selIdx = -1;
+      el.gradeSel.value = "-1";
+      render();
+      return;
+    }
     selIdx = findLevel(v);
     el.gradeSel.value = selIdx;
     render();
@@ -1094,7 +1129,14 @@
   });
 
   el.gradeSel.addEventListener("change", function(){
-    selIdx = parseInt(el.gradeSel.value, 10) || 0;
+    var idx = parseInt(el.gradeSel.value, 10);
+    if (!isFinite(idx) || idx < 0){
+      selIdx = -1;
+      el.wage.value = "";
+      render();
+      return;
+    }
+    selIdx = idx;
     el.wage.value = ROWS[selIdx][F.lv];
     render();
   });
@@ -1110,8 +1152,8 @@
 
   el.copyBtn.addEventListener("click", copyResult);
 
-  /* ---- 啟動（預設 116 年度） ---- */
-  selIdx = findLevel(36300);
+  /* ---- 啟動（預設 116 年度，尚未輸入金額） ---- */
+  selIdx = -1;
   setYear(116);
 })();
 </script>

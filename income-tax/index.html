@@ -254,6 +254,7 @@
     header.hero p{color:#334155}
     details .body{display:block}
   }
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -317,7 +318,7 @@
     <div class="grid">
       <div class="field">
         <label for="salarySelf">本人薪資收入（全年）<small>以全年各月薪資合計填入（含加班費、獎金等應税薪資）</small></label>
-        <div class="money"><span class="cur">NT$</span><input id="salarySelf" type="number" inputmode="numeric" min="0" step="1" value="900000" autocomplete="off" /></div>
+        <div class="money"><span class="cur">NT$</span><input id="salarySelf" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
       </div>
       <div class="field" id="spouseSalaryField">
         <label for="salarySpouse">配偶薪資收入（全年）<small>限有配偶者填寫</small></label>
@@ -934,11 +935,38 @@
 
   function render(){
     var Y = YEARS[state.year];
-    var r = calc(Y);
-    state.last = r;
+    var hasIncome =
+      num(el.salarySelf.value) + num(el.salarySpouse.value) + num(el.salaryDep.value)
+      + num(el.interest.value) + num(el.otherIncome.value) > 0;
 
     el.calcYearLabel.textContent = Y.label;
     el.guideYearHint.textContent = Y.label + "（" + Y.filing + " 申報）";
+
+    if (!hasIncome){
+      state.last = null;
+      el.taxSub.textContent = "請輸入所得";
+      el.taxAmt.innerHTML = "—<small>元</small>";
+      el.netAmt.innerHTML = "—<small>元</small>";
+      el.taxBrk.innerHTML = "";
+      el.netBrk.innerHTML = "";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入所得</span></td><td>—</td><td>請輸入薪資、利息或其他所得後顯示試算結果</td></tr>';
+      el.detailHead.textContent = "尚未輸入所得";
+      el.exemptionNote.innerHTML = "請先輸入所得，再顯示免稅額與扣除額說明。";
+      el.deductNote.innerHTML = "";
+      el.calcWarn.style.display = "none";
+      el.warnBox.style.display = "none";
+      el.barTax.textContent = "—";
+      el.barLv.textContent = "—";
+      el.barNet.textContent = "—";
+      el.copyBtn.disabled = true;
+      if (el.copyBtn2) el.copyBtn2.disabled = true;
+      return;
+    }
+
+    var r = calc(Y);
+    state.last = r;
+    el.copyBtn.disabled = false;
+    if (el.copyBtn2) el.copyBtn2.disabled = false;
 
     el.taxSub.textContent = "適用稅率 " + (r.net > 0 ? Math.round(r.rate * 100) + "%" : "未達門檻");
     el.taxAmt.innerHTML = money(r.tax) + "<small>元</small>";

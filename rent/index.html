@@ -234,6 +234,7 @@
     .mode.on{display:block;border-color:#94a3b8}
     details .body{display:block}
   }
+  .btn-copy:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 </style>
 </head>
 <body>
@@ -269,7 +270,7 @@
       <label for="amount" id="amountLabel">房東每月實拿金額</label>
       <div class="money">
         <span class="cur">NT$</span>
-        <input id="amount" type="number" inputmode="numeric" min="0" step="1" value="20000" autocomplete="off" />
+        <input id="amount" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" />
       </div>
     </div>
 
@@ -548,8 +549,29 @@
     var shRate = shRatePct / 100;
     var months = parseInt(el.months.value, 10) || 1;
 
+    if (!(amount > 0)){
+      state.last = null;
+      el.netAmt.innerHTML = "—<small>元／月</small>";
+      el.costAmt.innerHTML = "—<small>元／月</small>";
+      el.netBrk.innerHTML = "";
+      el.costBrk.innerHTML = "";
+      el.detailBody.innerHTML = '<tr><td>—<span class="rate">尚未輸入金額</span></td><td>—</td><td>請輸入租金金額後顯示試算結果</td></tr>';
+      el.detailHead.textContent = "尚未輸入金額";
+      el.pickNote.innerHTML = "請輸入" + (mode === "net" ? "房東每月實拿金額" : "租約租金（含稅）") + "，即可即時試算扣繳、補充保費與公司支出。";
+      el.pickNote.style.display = "";
+      el.warnBox.style.display = "none";
+      el.periodNote.style.display = "none";
+      el.barNet.textContent = "—";
+      el.barCost.textContent = "—";
+      el.barTax.textContent = "—";
+      el.copyBtn.disabled = true;
+      Array.prototype.forEach.call(el.chips.children, function(b){ b.classList.remove("on"); });
+      return;
+    }
+
     var r = calc(amount, mode, whRate, shRate);
     state.last = r;
+    el.copyBtn.disabled = false;
 
     // 主數字
     el.netAmt.innerHTML = money(r.net) + "<small>元／月</small>";
