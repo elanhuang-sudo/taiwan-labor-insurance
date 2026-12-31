@@ -253,10 +253,10 @@
   <header class="hero">
     <button class="btn-print" onclick="window.print()">列印／存 PDF</button>
     <div class="backwrap"><a class="backlink" href="../">← 回工具列表</a></div>
-    <div class="year-tag" id="yearTag">115 年度 ・ 申報期間 116 年 5 月</div><div class="yearbar" role="group" aria-label="年度切換">
+    <div class="year-tag" id="yearTag">116 年度 ・ 申報期間 117 年 5 月</div><div class="yearbar" role="group" aria-label="年度切換">
       <span class="lb">年度</span>
-      <button class="yb on" id="yb115" type="button">115</button>
-      <button class="yb" id="yb116" type="button">116</button>
+      <button class="yb" id="yb115" type="button">115</button>
+      <button class="yb on" id="yb116" type="button">116</button>
     </div>
     <h1>綜合所得稅申報指南與試算</h1>
     <p>依財政部公告的免稅額、扣除額與課稅級距試算。可切換 115 年度（2026 年所得）與 116 年度（2027 年所得）；兩年度稅率級距與扣除額相同，差別在基本生活費公告進度。</p>
@@ -271,10 +271,10 @@
 
   <!-- 快速資訊 -->
   <section class="card pad" style="margin-top:18px">
-    <h2 class="sec">申報前先看 <span class="hint" id="quickHint">115 年度（2026 年所得）</span></h2>
+    <h2 class="sec">申報前先看 <span class="hint" id="quickHint">116 年度（2027 年所得）</span></h2>
     <div class="quickfacts">
-      <div class="fact"><span class="k">所得年度</span><span class="v" id="factYear">115 年度（2026 年所得）</span></div>
-      <div class="fact"><span class="k">申報期間</span><span class="v" id="factPeriod">116 年 5 月 1 日～5 月 31 日</span></div>
+      <div class="fact"><span class="k">所得年度</span><span class="v" id="factYear">116 年度（2027 年所得）</span></div>
+      <div class="fact"><span class="k">申報期間</span><span class="v" id="factPeriod">117 年 5 月 1 日～5 月 31 日</span></div>
       <div class="fact"><span class="k">申報方式</span><span class="v">網路申報・稅額試算・人工申報</span></div>
       <div class="fact"><span class="k">稅率級距</span><span class="v">5%～40%（5 級）</span></div>
     </div>
@@ -288,7 +288,7 @@
   <!-- 試算器 -->
   <section class="card pad" id="calc">
     <div class="sechead">
-      <h2 class="sec">綜合所得稅試算 <span class="hint" id="calcYearLabel">115 年度</span></h2>
+      <h2 class="sec">綜合所得稅試算 <span class="hint" id="calcYearLabel">116 年度</span></h2>
       <button class="btn-copy" id="copyBtn" type="button">複製試算結果</button>
     </div>
 
@@ -424,7 +424,7 @@
 
   <!-- 申報指南 -->
   <section class="card pad" id="guide">
-    <h2 class="sec">申報指南 <span class="hint" id="guideYearHint">115 年度（116 年 5 月申報）</span></h2>
+    <h2 class="sec">申報指南 <span class="hint" id="guideYearHint">116 年度（117 年 5 月申報）</span></h2>
 
     <h3 class="subhead">申報期間與年度對照</h3>
     <div class="tbl-wrap">
@@ -1047,7 +1047,7 @@
   if (el.copyBtn2) el.copyBtn2.addEventListener("click", function(){ copyResult(); });
 
   setMarried(false);
-  setYear(115);
+  setYear(116);
 })();
 </script>
 </body>

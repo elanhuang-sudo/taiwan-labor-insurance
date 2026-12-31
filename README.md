@@ -135,15 +135,29 @@ python verify\verify_official.py
 node labor-insurance\_verify.js
 ```
 
+## 年度切換（115／116）
+
+`labor-insurance/index.html` 內有兩個年度的保費表：
+
+| 變數 | 年度 | 目前 | 說明 |
+|---|---|---|---|
+| `ROWS_116` | 116（2027） | 預設 | 勞保 13%、健保下限 30,900、就保上限 50,600 |
+| `ROWS_115` | 115（2026） | 可切換回顧 | 勞保 12.5%、健保下限 29,500 |
+
+- 年度切換器在頁首 `yearbar`（`yb115`／`yb116`），預設 `setYear(116)`。
+- 各年度參數在 `YMETA`：費率字樣、健保／職災下限、chips、健保負擔表連結。
+- 切換年度時會重建級距下拉、chips、完整級距表，並更新頁面年度文字。
+
 ## 更新資料（換年度時）
 
-1. 打開 `labor-insurance/index.html`，找到 `var ROWS = [`。
+1. 打開 `labor-insurance/index.html`，找到 `var ROWS_116 = [`（新年度）或 `var ROWS_115 = [`（舊年度）。
 2. 每列格式：
    `[級數, 投保級距, 勞保-勞工, 勞保-雇主, 墊償-雇主, 健保-勞工, 健保-雇主, 勞退-雇主, 合計-勞工, 合計-雇主, "備註"]`
    級數填 `0` 表示「低薪／部分工時級」（無級數編號）。
-3. 存檔後執行 `node labor-insurance\_verify.js`。
-4. 換年度時同步更新 `verify/` 內的官方快照，重跑 `python verify\verify_official.py`。
-5. 更新頁尾費率、`<title>`、頁首年份，以及首頁的「115 年適用」標籤。
+3. 在 `YMETA` 調整該年度參數（費率、健保下限、職災下限、chips、健保連結）。
+4. 存檔後執行 `node labor-insurance\_verify.js`（會驗 115 與 116 兩年）。
+5. 換年度時同步更新 `verify/` 內的官方快照，重跑 `python verify\verify_official.py`（驗兩年）。
+6. 預設年度在初始化 `setYear(116)`；新增年度時再補一個年度鍵與 `ROWS_117`。
 
 ## 注意
 
