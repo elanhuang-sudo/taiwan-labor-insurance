@@ -24,6 +24,7 @@ console.log("=== 一、115 年度金額（財政部 2025-11-27 公告）===");
 const Y115 = YEARS[115];
 check("免稅額（一般）", Y115.exemption, 101000);
 check("免稅額（70 歲以上）", Y115.exemption70, 151500);
+check("免稅額（受扶養未成年子女，115 年度起 +50%）", Y115.exemptionMinor, 151500);
 check("標準扣除額（單身）", Y115.standardSingle, 136000);
 check("標準扣除額（有配偶）", Y115.standardCouple, 272000);
 check("薪資所得特別扣除額", Y115.salaryDed, 227000);
@@ -45,6 +46,7 @@ const Y116 = YEARS[116];
   check("  " + k + " 與 115 年度相同", Y116[k], Y115[k]);
 });
 check("116 年度基本生活費尚未公告（null）", Y116.basicLiving === null ? 1 : 0, 1);
+check("116 年度未成年子女免稅額與 115 同", Y116.exemptionMinor, 151500);
 console.log();
 
 console.log("=== 三、課稅級距與累進差額 ===");
@@ -117,7 +119,7 @@ function makeCalcSelf() {
   // 需要提供 el 與 state 的替身
   const fakeEl = {};
   const fields = ["salarySelf","salarySpouse","salaryDep","salaryDepCount","interest","otherIncome",
-    "dependents","over70","itemized","saving","disabilityCount","educationCount","preschoolCount",
+    "dependents","minor","over70","itemized","saving","disabilityCount","educationCount","preschoolCount",
     "longcareCount","rent","propertyLoss"];
   const vals = {};
   fields.forEach(f => { vals[f] = { value: "0" }; });
@@ -175,6 +177,19 @@ check("夫妻+2 扶養（4 人）基本生活費差額", r.basicDiff, 220000 * 4
 // 70 歲以上免稅額 151,500
 r = run(true, 115, { salarySelf: 300000, over70: 1 });
 check("夫妻+1 位 70 歲以上 → 免稅額", r.exemption, 151500 + 101000);
+
+// 115 年度新制：受扶養未成年子女免稅額加 50%（151,500）
+r = run(false, 115, { salarySelf: 300000, dependents: 1, minor: 1 });
+check("單身+1 未成年子女 → 免稅額 101,000+151,500", r.exemption, 252500);
+r = run(true, 115, { salarySelf: 300000, dependents: 2, minor: 2 });
+check("夫妻+2 未成年子女 → 免稅額 2×101,000+2×151,500", r.exemption, 505000);
+// 未成年子女與 70 歲以上不可重複計入；超過可列報人數會 clamp
+r = run(false, 115, { salarySelf: 300000, dependents: 1, minor: 2 });
+check("未成年子女超過扶養親屬人數 → clamp 後免稅額", r.exemption, 252500);
+// 6 歲以下幼兒學前特別扣除額可與未成年子女加計免稅額同時適用
+r = run(true, 115, { salarySelf: 1000000, salarySpouse: 1000000, dependents: 2, minor: 2, preschoolCount: 2 });
+check("未成年子女免稅額與幼兒學前扣除可並用（免稅額）", r.exemption, 505000);
+check("  幼兒學前特別扣除 150,000+225,000", r.preschoolDed, 375000);
 
 // 儲蓄投資上限 270,000
 r = run(false, 115, { salarySelf: 500000, saving: 500000 });

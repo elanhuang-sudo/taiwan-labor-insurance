@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>綜合所得稅申報指南與試算（115／116 年度）｜tool.kscpb.com</title>
-<meta name="description" content="綜合所得稅申報指南與試算。依財政部公告的免稅額、扣除額與課稅級距計算，可切換 115 年度（116 年 5 月申報）與 116 年度（117 年 5 月申報）。含扶養親屬、標準／列舉扣除額、特別扣除額與基本生活費差額。" />
+<meta name="description" content="綜合所得稅申報指南與試算。依財政部公告的免稅額、扣除額與課稅級距計算，可切換 115 年度（116 年 5 月申報）與 116 年度（117 年 5 月申報）。含扶養親屬、未成年子女免稅額加 50%、社會保險費全額列舉、標準／列舉扣除額、特別扣除額與基本生活費差額。" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
 <style>
   :root{
@@ -356,6 +356,10 @@
         <div class="money count"><span class="cur">人</span><input id="dependents" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
       </div>
       <div class="field">
+        <label for="minor">受扶養未成年子女數<small>未滿 18 歲子女（已含在扶養親屬人數內）；免稅額 151,500 元（115 年度起加 50%）</small></label>
+        <div class="money count"><span class="cur">人</span><input id="minor" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
+      </div>
+      <div class="field">
         <label for="over70">70 歲以上人數<small>本人、配偶或受扶養直系尊親屬；免稅額 151,500 元</small></label>
         <div class="money count"><span class="cur">人</span><input id="over70" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
       </div>
@@ -365,7 +369,7 @@
     <h3 class="subhead">步驟 3 ・ 扣除額</h3>
     <div class="grid">
       <div class="field">
-        <label for="itemized">列舉扣除額（選填）<small>捐贈、保險費、醫藥及生育費、購屋借款利息等；未填者用標準扣除額</small></label>
+        <label for="itemized">列舉扣除額（選填）<small>捐贈、保險費（健保、勞保、農保、國保、軍公教保全額；商業人身保險每人上限 24,000）、醫藥及生育費、購屋借款利息等；未填者用標準扣除額</small></label>
         <div class="money"><span class="cur">NT$</span><input id="itemized" type="number" inputmode="numeric" min="0" step="1" value="0" autocomplete="off" /></div>
       </div>
       <div class="field">
@@ -398,6 +402,9 @@
       </div>
     </div>
     <p class="note" id="deductNote"></p>
+    <p class="note">
+      <b>保險費列舉（115 年度起）：</b>勞工保險、農民健康保險、國民年金保險及軍、公、教保險之保險費，比照全民健康保險費<b>全額列舉扣除，不受每人每年 24,000 元上限</b>；商業人身保險費仍以每人每年 24,000 元為限。本頁「列舉扣除額」欄請直接填入可列舉總額（本頁不會再套 24,000 元上限，也不會自動加計）。
+    </p>
     <div class="warn" id="calcWarn" style="display:none"></div>
   </section>
 
@@ -524,6 +531,7 @@
         <tbody>
           <tr><td>免稅額（一般）</td><td>101,000</td><td>101,000</td><td>不變</td></tr>
           <tr><td>免稅額（年滿 70 歲）</td><td>151,500</td><td>151,500</td><td>不變</td></tr>
+          <tr><td>免稅額（受扶養未成年子女，未滿 18 歲）</td><td>151,500</td><td>151,500</td><td>115 年度起 +50%</td></tr>
           <tr><td>標準扣除額（單身）</td><td>136,000</td><td>136,000</td><td>不變</td></tr>
           <tr><td>標準扣除額（有配偶）</td><td>272,000</td><td>272,000</td><td>不變</td></tr>
           <tr><td>薪資所得特別扣除額</td><td>227,000</td><td>227,000</td><td>不變</td></tr>
@@ -542,6 +550,9 @@
       115 年度金額依財政部 2025-11-27 公告：免稅額由 97,000 調高至 <b>101,000</b>、標準扣除額由 131,000 調高至 <b>136,000</b>（有配偶 272,000）、薪資及身心障礙特別扣除額由 218,000 調高至 <b>227,000</b>、課稅級距同步調整。
       116 年度依財政部 2026-12-01 公告：CPI 累計上漲 1.87% 未達 3% 標準，免稅額、標準扣除額、薪資及身心障礙特別扣除額、課稅級距<b>均不調整</b>，與 115 年度相同。
       基本生活費 115 年度為 <b>220,000 元</b>（2026-12-01 公告，適用 116 年 5 月申報的 115 年度所得）；<b>116 年度基本生活費尚未公告</b>，本頁 116 年度試算未計入基本生活費差額。<b>不要拿 115 年度的 22 萬元套用到 116 年度。</b>
+    </p>
+    <p class="note">
+      <b>115 年度修法：</b>依 115 年 9 月 11 日修正公布之《所得稅法》第 17 條、第 126 條（自 115 年 1 月 1 日施行，116 年 5 月申報 115 年度所得首次適用），受扶養之未成年子女免稅額增加 50%（每人 <b>151,500 元</b>）；勞工保險、農民健康保險、國民年金保險及軍、公、教保險費比照健保費<b>全額列舉扣除，不受每人每年 24,000 元上限限制</b>。
     </p>
 
     <h3 class="subhead">綜合所得稅速算公式（115、116 年度相同）</h3>
@@ -567,11 +578,23 @@
         <p>依所得稅法第 17 條，納稅義務人可減除本人、配偶及合於下列規定扶養親屬之免稅額：</p>
         <ul>
           <li><b>直系尊親屬</b>（父母、祖父母等）：年滿 60 歲，或無謀生能力，受納稅義務人扶養者。年滿 70 歲者，免稅額增加 50%。</li>
-          <li><b>子女</b>：未滿 20 歲，或滿 20 歲以上而因在校就學、身心障礙或無謀生能力受扶養者。</li>
-          <li><b>兄弟姊妹</b>：未滿 20 歲，或滿 20 歲以上而因在校就學、身心障礙或無謀生能力受扶養者。</li>
+          <li><b>子女</b>：未成年（未滿 18 歲），或已成年而因在校就學、身心障礙或無謀生能力受扶養者。受扶養之未成年子女，免稅額增加 50%（151,500 元，115 年度起）；此項加成只限「子女」，未成年兄弟姊妹或其他親屬不適用。</li>
+          <li><b>兄弟姊妹</b>：未成年（未滿 18 歲），或已成年而因在校就學、身心障礙或無謀生能力受扶養者。</li>
           <li><b>其他親屬或家屬</b>：合於民法規定，未成年或已成年而因在校就學、身心障礙或無謀生能力，確係受納稅義務人扶養者。</li>
         </ul>
         <p>同一扶養親屬只能由一位納稅義務人申報，不能重複列報。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>115 年度新制：未成年子女免稅額加 50%、社會保險費全額列舉</span><span class="arw">▾</span></summary>
+      <div class="body">
+        <p>依 115 年 9 月 11 日修正公布之《所得稅法》第 17 條、第 126 條（自 115 年 1 月 1 日施行，116 年 5 月申報 115 年度所得首次適用）：</p>
+        <ul>
+          <li><b>未成年子女免稅額增加 50%</b>：受納稅義務人扶養之未成年子女（未滿 18 歲）每人免稅額由 101,000 元提高為 <b>151,500 元</b>。只限「子女」，未成年兄弟姊妹及其他親屬不適用。6 歲以下子女仍可同時列報幼兒學前特別扣除額（第 1 名 150,000 元、第 2 名起 225,000 元），兩者不衝突，可同時適用。</li>
+          <li><b>社會保險費全額列舉扣除</b>：勞工保險、農民健康保險、國民年金保險及軍、公、教保險之保險費，比照全民健康保險費<b>全額列舉扣除，不受每人每年 24,000 元上限限制</b>。商業人身保險費仍維持每人每年 24,000 元上限。</li>
+        </ul>
+        <p>本頁已新增「受扶養未成年子女數」欄位，填入後會自動以 151,500 元計算免稅額；「列舉扣除額」欄請自行填寫可列舉總額（本頁不會替你套 24,000 元上限，也不會自動加計）。</p>
       </div>
     </details>
 
@@ -581,6 +604,7 @@
         <p><b>標準扣除額</b>：單身 136,000 元、有配偶 272,000 元（115、116 年度相同），免檢附憑證。</p>
         <p><b>列舉扣除額</b>：捐贈、保險費、醫藥及生育費、災害損失、自用住宅購屋借款利息等，須檢附證明文件；列舉金額高於標準扣除額時才划算。</p>
         <p><b>房屋租金支出</b>：自 114 年度起已從列舉扣除額改列<b>特別扣除額</b>，每戶每年上限 180,000 元，<b>不要重複填在列舉扣除額</b>。本頁已放在特別扣除區。</p>
+        <p><b>保險費列舉（115 年度起）：</b>勞工保險、農民健康保險、國民年金保險及軍、公、教保險之保險費，比照全民健康保險費<b>全額列舉扣除，不受每人每年 24,000 元上限</b>；商業人身保險（人壽、健康、傷害、年金等）仍以每人每年 24,000 元為限。</p>
         <p>本頁會自動比較標準與列舉，取較高者作為一般扣除額。</p>
       </div>
     </details>
@@ -612,6 +636,8 @@
       <summary><span>常見錯誤與年度注意事項</span><span class="arw">▾</span></summary>
       <div class="body">
         <ul>
+          <li><b>漏填未成年子女免稅額：</b>115 年度起受扶養之未成年子女（未滿 18 歲）免稅額增加 50%（151,500 元），記得在步驟 2 的「受扶養未成年子女數」填入；6 歲以下子女另可列報幼兒學前特別扣除額，兩者可同時適用。</li>
+          <li><b>社會保險費列舉：</b>115 年度起勞保、農保、國保、軍公教保險費全額列舉，不受 24,000 元上限；商業人身保險仍以每人每年 24,000 元為限。</li>
           <li><b>報錯年度：</b>5 月申報的是「上一年度」所得。115 年度所得於 116 年 5 月申報；116 年度所得於 117 年 5 月申報。</li>
           <li><b>房租填錯位置：</b>114 年度起房屋租金支出為特別扣除額，不是列舉扣除額，不可重複填列。</li>
           <li><b>夫妻分開申報：</b>原則上應合併申報；除法定例外，分開申報可能被要求補稅。</li>
@@ -633,6 +659,8 @@
           <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
           <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" target="_blank" rel="noopener noreferrer">財政部：公告 116 年度綜合所得稅相關免稅額、扣除額、課稅級距</a></li>
           <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" target="_blank" rel="noopener noreferrer">財政部：公告 115 年度每人基本生活所需費用 22 萬元</a>（適用 116 年 5 月申報；116 年度尚未公告）</li>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83" target="_blank" rel="noopener noreferrer">財政部：總統公布《所得稅法》第 17 條、第 126 條條文（未成年子女免稅額、社會保險費列舉）</a></li>
+          <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=126cc2678691450f91c430b70086307d" target="_blank" rel="noopener noreferrer">財政部：「育兒家庭再減稅，社會保險費全額扣除！」</a></li>
           <li><a href="https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2" target="_blank" rel="noopener noreferrer">財政部臺北國稅局：適用稅率（累進稅率）</a></li>
           <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=17&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 17 條</a></li>
           <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=71&pcode=G0340003" target="_blank" rel="noopener noreferrer">全國法規資料庫：所得稅法第 71 條（申報期間）</a></li>
@@ -677,6 +705,7 @@
       tag: "115 年度 ・ 申報期間 116 年 5 月",
       exemption: 101000,
       exemption70: 151500,
+      exemptionMinor: 151500,
       standardSingle: 136000,
       standardCouple: 272000,
       salaryDed: 227000,
@@ -702,6 +731,7 @@
       tag: "116 年度 ・ 申報期間 117 年 5 月",
       exemption: 101000,
       exemption70: 151500,
+      exemptionMinor: 151500,
       standardSingle: 136000,
       standardCouple: 272000,
       salaryDed: 227000,
@@ -746,6 +776,7 @@
     mSingle: document.getElementById("mSingle"),
     mCouple: document.getElementById("mCouple"),
     dependents: document.getElementById("dependents"),
+    minor: document.getElementById("minor"),
     over70: document.getElementById("over70"),
     itemized: document.getElementById("itemized"),
     saving: document.getElementById("saving"),
@@ -805,11 +836,17 @@
 
     var deps = int(el.dependents.value);
     var over70Raw = int(el.over70.value);
+    var minorRaw = int(el.minor.value);
     var totalPersons = 1 + (married ? 1 : 0) + deps;
     var over70 = Math.min(over70Raw, totalPersons);
     var over70Clamped = over70Raw > totalPersons;
+    // 受扶養未成年子女（未滿 18 歲）：必為扶養親屬，且不可與 70 歲以上重複計入
+    var minor = Math.min(minorRaw, deps, Math.max(0, totalPersons - over70));
+    var minorClamped = minorRaw > minor;
 
-    var exemption = Y.exemption * (totalPersons - over70) + Y.exemption70 * over70;
+    var exemption = Y.exemption * (totalPersons - over70 - minor)
+                  + Y.exemption70 * over70
+                  + Y.exemptionMinor * minor;
 
     var salaryTotal = selfSalary + spouseSalary + depSalary;
     var depSalCountEff = depSalary > 0 ? Math.max(1, depSalCount) : depSalCount;
@@ -864,6 +901,7 @@
     return {
       year: state.year, married: married, totalPersons: totalPersons,
       dependents: deps, over70: over70, over70Raw: over70Raw, over70Clamped: over70Clamped,
+      minor: minor, minorRaw: minorRaw, minorClamped: minorClamped,
       selfSalary: selfSalary, spouseSalary: spouseSalary, depSalary: depSalary,
       salaryTotal: salaryTotal, salaryDed: salaryDed, depSalCount: depSalCount,
       depSalCountEff: depSalCountEff,
@@ -924,7 +962,7 @@
     rows += row("其他所得", "股利、租金、執行業務及其他", money(r.otherIncome), "—");
     rows += row("綜合所得總額", "薪資收入 + 利息 + 其他所得", money(r.gross), "計稅基礎");
 
-    rows += row("免稅額", "申報戶 " + r.totalPersons + " 人（70 歲以上 " + r.over70 + " 人）", money(r.exemption), "每人 101,000；70 歲以上 151,500");
+    rows += row("免稅額", "申報戶 " + r.totalPersons + " 人（70 歲以上 " + r.over70 + " 人、未成年子女 " + r.minor + " 人）", money(r.exemption), "一般 101,000；70 歲以上／未成年子女 151,500");
     rows += row("標準扣除額", r.married ? "有配偶 272,000" : "單身 136,000", money(r.standard), "免檢附憑證");
     rows += row("列舉扣除額", "捐贈、保險、醫藥、購屋利息等", money(r.itemized), r.usingItemized ? "採用列舉扣除額" : "未採用");
     rows += row("一般扣除額（採用）", r.usingItemized ? "列舉扣除額" : "標準扣除額", money(r.general), r.usingItemized ? "列舉較高" : "標準較高");
@@ -946,9 +984,13 @@
 
     // 步驟提示
     el.exemptionNote.innerHTML =
-      "免稅額：申報戶 " + r.totalPersons + " 人（含本人" + (r.married ? "、配偶" : "") + (r.dependents ? "及扶養親屬 " + r.dependents + " 人" : "") + "），其中 70 歲以上 " + r.over70 + " 人 → <b>" + money(r.exemption) + " 元</b>。";
+      "免稅額：申報戶 " + r.totalPersons + " 人（含本人" + (r.married ? "、配偶" : "") + (r.dependents ? "及扶養親屬 " + r.dependents + " 人" : "") + "），其中 70 歲以上 " + r.over70 + " 人、受扶養未成年子女 " + r.minor + " 人 → <b>" + money(r.exemption) + " 元</b>"
+      + "（一般 101,000 × " + (r.totalPersons - r.over70 - r.minor) + " 人；70 歲以上及未成年子女 151,500 × " + (r.over70 + r.minor) + " 人）。";
     if (r.over70Clamped){
       el.exemptionNote.innerHTML += " 70 歲以上人數已超過申報戶人數，已以申報戶人數計算。";
+    }
+    if (r.minorClamped){
+      el.exemptionNote.innerHTML += " 受扶養未成年子女數高於扶養親屬人數（或與 70 歲以上合計超過申報戶人數），已以可列報人數計算。";
     }
 
     el.deductNote.innerHTML =
@@ -968,6 +1010,9 @@
     }
     if (r.over70Clamped){
       warns.push("70 歲以上人數高於申報戶人數，已以申報戶人數計算。");
+    }
+    if (r.minorClamped){
+      warns.push("受扶養未成年子女數高於扶養親屬人數（或與 70 歲以上合計超過申報戶人數），已以可列報人數計算。");
     }
     warns.push("本頁僅試算「應納稅額」，未計入股利及盈餘 28% 分開計稅、基本所得額（最低稅負）、投資抵減、可扣抵稅額與已扣繳稅額；實際應繳（或退）稅額請以國稅局核定為準。");
     setWarn(el.warnBox, warns);
@@ -1012,7 +1057,7 @@
     lines.push("利息所得：" + money(r.interest) + " 元");
     lines.push("其他所得：" + money(r.otherIncome) + " 元");
     lines.push("綜合所得總額：" + money(r.gross) + " 元");
-    lines.push("免稅額：" + money(r.exemption) + " 元");
+    lines.push("免稅額：" + money(r.exemption) + " 元" + (r.minor ? "（含受扶養未成年子女 " + r.minor + " 人加計 50%）" : ""));
     lines.push("一般扣除額：" + money(r.general) + " 元（" + (r.usingItemized ? "列舉" : "標準") + "）");
     lines.push("特別扣除額合計：" + money(r.specialTotal) + " 元");
     lines.push("基本生活費差額：" + money(r.basicDiff) + " 元" + (Y.basicLiving ? "" : "（" + Y.label + "基本生活費尚未公告，未計入）"));
@@ -1061,7 +1106,7 @@
   el.mSingle.addEventListener("click", function(){ setMarried(false); });
   el.mCouple.addEventListener("click", function(){ setMarried(true); });
   [el.salarySelf, el.salarySpouse, el.salaryDep, el.salaryDepCount, el.interest, el.otherIncome,
-   el.dependents, el.over70, el.itemized, el.saving, el.disabilityCount, el.educationCount,
+   el.dependents, el.minor, el.over70, el.itemized, el.saving, el.disabilityCount, el.educationCount,
    el.preschoolCount, el.longcareCount, el.rent, el.propertyLoss].forEach(function(node){
     node.addEventListener("input", render);
   });
